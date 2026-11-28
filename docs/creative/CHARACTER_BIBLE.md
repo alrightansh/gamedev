@@ -799,7 +799,7 @@ There is no date. Hollin Marsh's tally: *"The Lector. Paid me a year's coin to w
 | `pq.necromancer.05` | **Named Pits** | II | Kesh-Amaruth. A whole people, and not one legible. He tries anyway. | Attempt to rebuild a single Keshite name from physical evidence (a long optional puzzle chain), or accept that some entries cannot be corrected. |
 | `pq.necromancer.06` | **The Chair of Mortuary Letters** | III | Vessarine. Hesper Lune offers reinstatement in exchange for silence. Livia will see him once. | Take the Chair; refuse it; ask Livia to describe their daughter, or find he has no right to ask. |
 | `pq.necromancer.07` | **The Unwept** | III | Vhal. The Letters were a warning. The whole descent is recovered. | Publish what the Grain is; withhold it; or give it to one institution (Canopy, Lectorate, Marginalia) and let them decide. |
-| `pq.necromancer.08` | **The Lector Who Did Not Descend** | IV | His Remembered still holds the Chair, the marriage, the face. | Destroy the last complete memory of the true Linnet with him; yield; or ask him to describe her, once, and then decide. |
+| `pq.necromancer.08` | **The Lector Who Did Not Descend** | IV | His Remembered still holds the Chair, the marriage, the face. | Tell him the shelf is empty and watch a believer break; let him go on looking; or search beside him, once, to be sure. |
 | `pq.necromancer.09` | **Comma** | V | The last entry. | Determines his ending variant (5.1 §24). |
 
 ## 5.5 Unique NPC relationships
@@ -838,7 +838,7 @@ His losses are distinct in kind: most of what he has lost was taken before he di
 
 ## 5.8 The Remembered — **the Chair**
 
-The Tree's Isidore Kell is recorded as he was on the stair: before the sight, before the note. He is still, in his own mind, a wronged scholar on the brink of vindication — and because the Grain keeps a life entire, he holds every memory of Linnet that existed in Isidore at the *moment of recording*… which is to say, the hole is in him too, since the raising came before. What he does have is everything since: the cup, the handwriting, the memorised words — and the certainty that the Grain is the Index made perfect. He is the last true believer in Vessarine's creed, and he has been set to *guard the stacks*. His offer is the cruellest of the four, because it is false and he does not know it: "Come back in, colleague. She is here. I have not found the shelf yet, but she is here. Help me look."
+The Tree's Isidore Kell is recorded to his last breath — with one excision. The Grain does not keep the sight of its own reader; the descent is as blank in him as in the living Kell, and he has no note on his arm to warn him. He is still, in his own mind, a wronged scholar on the brink of vindication — and because the Grain keeps a life entire, he holds every memory of Linnet that existed in Isidore at the *moment of recording*… which is to say, the hole is in him too, since the raising came before. What he does have is everything since: the cup, the handwriting, the memorised words — and the certainty that the Grain is the Index made perfect. He is the last true believer in Vessarine's creed, and he has been set to *guard the stacks*. His offer is the cruellest of the four, because it is false and he does not know it: "Come back in, colleague. She is here. I have not found the shelf yet, but she is here. Help me look."
 
 (The quest title *The Lector Who Did Not Descend* is the Chair's description of himself. The player's Kell knows better: nothing is on that shelf.)
 
@@ -863,3 +863,250 @@ The Tree's Isidore Kell is recorded as he was on the stair: before the sight, be
 **Mechanics as narrative.** Law 5 — *reading consumes* — is the Necromancer's entire kit. Every minion is someone's last minute spent; every kept Reading is a person the player wears down by finding them useful. It is the Kernel's relation to the world in miniature, placed in the hands of a man who is going to be horrified by the Kernel. The Erasure branch exists so that the player can, if they choose, play the argument against necromancy from inside it.
 
 ---
+
+# PART 6 — ONE EVENT, FOUR READINGS
+
+The core campaign is identical for every class. What differs is what each character *makes* of it. For each shared moment below, the four readings are authored as: one or two unique lines at the moment, a distinct Ledger entry, and (where noted) a class-only optional follow-up. None is required to progress.
+
+### 6.1 Your own grave (`mq.a1.01`, *The Man Who Buried You*)
+
+| | Reading |
+|---|---|
+| **Maelis** | Reads the epitaph as a verdict — *She kept the Silence* — and the cant-mark as evidence. Her first question is tactical: who carried me, and why did they want me facing the door? She treats being dead as a change of posting. |
+| **Liath** | Reads the ground. The roots lean away from her. Being dead frightens her less than being *refused* by the earth; among the Kindred, the worst fate is not to be taken in. |
+| **Dregan** | Reads the bolt in his hand. He is less interested in being dead than in the evidence that he went back, which he cannot make fit his opinion of himself. "Twelfth man. Fair enough." |
+| **Isidore** | Reads the absence. He tries to Read himself and gets nothing, and so is the first of the four to grasp the metaphysics: *I am not entered.* For a Vessarine this is the real death, and it has already happened. |
+
+### 6.2 Receiving the Ledger from Orrin Tallow (`mq.a1.02`, *Emberwick*)
+
+| | Reading |
+|---|---|
+| **Maelis** | Recognises a debrief when she sees one. Approves of records; notes that he never asks her to sign. |
+| **Liath** | The Kindred do not write. She finds the idea of a life held in marks faintly indecent — "like keeping someone's breath in a jar" — and notices he has no scent. |
+| **Dregan** | Cannot read it. Asks what it says about him; Orrin reads a passage aloud; Dregan asks him not to do that again. (His Ledger UI is voiced/illustrated in tally-runes with Orrin's transcription beneath.) |
+| **Isidore** | Professional admiration, then professional unease: the hand has no drift, the ink no fade, and one entry concerns a conversation he has not yet had. He says nothing. He begins keeping his own notes in the margins. (Supports reveal-ladder step 1.) |
+
+### 6.3 The holy root bears the Briar (`mq.a1.04`, *The Under-Vault*)
+
+| | Reading |
+|---|---|
+| **Maelis** | It is the Under-Shrine. She swore on that wood. The Briar is not an enemy at the gate; it is the thing the gate was for. Guilt, exact and personal. |
+| **Liath** | Relief, and then shame at the relief: the Briar is *older* than her Rootspeech — it was being fed here for a thousand years. She did not wake it. Then: what, in that case, did she do? |
+| **Dregan** | A tithe is a tithe. The south fed its own to a tree and called northerners savages for eating a god who asked. He is angrier about the hypocrisy than the horror — until the root draws back from his feet. |
+| **Isidore** | The tithe-dead in the root are the best-preserved records he has ever read. The Tree is not *destroying* them; it is *filing* them. He is briefly, appallingly, impressed. He will remember being impressed. |
+
+### 6.4 The Unspoken Glade — the first Hush (`mq.a1.05`, *The Thousand-Leaf*)
+
+| | Reading |
+|---|---|
+| **Maelis** | A village with no one to protect and no one who was ever there. She walks the perimeter anyway. "Someone should have been on watch." She cannot say who. |
+| **Liath** | Names it: stillrot. This is what took Low Tarn's edges. First character to say aloud that it is *not the Briar* and does not behave like it — and to feel the thing inside her go rigid with terror. |
+| **Dregan** | The Hunger goes silent for the first time since he was nine. He stands in the glade longer than is safe and has to be called twice. "It's quiet." He means it as praise. |
+| **Isidore** | Tries to Read a body. Blank. Tries the houses, the hearth-stones, a child's toy. Blank. "This is not death. Death leaves an entry." The most frightened he is in Age I. |
+
+### 6.5 A goddess in the water (`mq.a1.06`, *Salt and Memory*)
+
+| | Reading |
+|---|---|
+| **Maelis** | If Mereth Vey is dead, the prayers she said with her helmet under her arm went nowhere. She is surprised by how little this changes what she thinks she owes people. |
+| **Liath** | Understands at once, and wishes she did not: a god who hid by dissolving. The Wood hid by shattering. *They were running from the same thing.* |
+| **Dregan** | No shock at all. "Ours died too. We just didn't lie about it." Then, drinking from the Mere, the Hunger *reaches* — god-flesh knows god-flesh — and he spits it out. |
+| **Isidore** | The League does with a goddess what he did with a child: takes a record and puts it in bodies. Memory-salt is commercial Grainreading. He had thought himself a singular criminal. He is a small practitioner of a large trade. |
+
+### 6.6 Buying back the memory of your death (`mq.a1.06`)
+
+| | Reading |
+|---|---|
+| **Maelis** | Receives the flight through the burning wards — the false memory, sold by no one, because it is hers alone. A second salt, sold by a Vigil deserter, shows a shield-captain on a stair from *behind*. She does not recognise her own back. Not yet. |
+| **Liath** | Receives the three days' walk and the pull. A pilgrim's salt shows her at the Rood-Root from outside: a woman kneeling, and the root *bending toward her*. |
+| **Dregan** | His own memory is true and he does not want it. The salt worth buying is Vara's (`pq.ravager.03`). |
+| **Isidore** | Receives the stair, in shards, and one image from the bottom he cannot hold: something vast, attentive, and turning a page. |
+
+### 6.7 The fate of Tobren (`mq.a1.07`, *The Wake*)
+
+| | Reading |
+|---|---|
+| **Maelis** | Her ward. Every option is a clause of the oath. This is the decision her whole Age I has been walking toward. |
+| **Liath** | A child with something planted in him by people who called it protection. She knows precisely what he is. |
+| **Dregan** | A boy on a chain. (And, if he knows: his sister's son.) He does not care about thrones; he cares that someone goes back for this one. |
+| **Isidore** | A child who is partly record and partly growth and is still, demonstrably, a person. Whatever is decided for Tobren, he will have to be able to defend for Linnet-Who-Is-Not. |
+
+### 6.8 The page dated the day before (Age I coda)
+
+| | Reading |
+|---|---|
+| **Maelis** | An intelligence failure. Someone knew the battle plan. She begins, quietly, to treat the Ledgerhouse as a position that may need watching. |
+| **Liath** | "He wrote it before it grew." She has known one thing in her life that knew her before she arrived. She does not say which. |
+| **Dregan** | Has it read to him, and laughs, once, without humour. "Then he knew who'd die and he poured me a drink the night before." Guest-right makes this a specific kind of crime. |
+| **Isidore** | Compares the hand against a rubbing from Kesh in Wick's satchel. Says nothing to Orrin. Writes to Perpetua Sorn that night: *"I believe I can now offer you what you asked for in 1,175."* |
+
+---
+
+# PART 7 — THE PARTY
+
+The four are not a fellowship by temperament. They were buried in the same catacomb by the same man and woke within the same season; that is all. What binds them is that each is the only kind of person the others cannot lie to: someone else with a year missing.
+
+## 7.1 Relationship matrix
+
+*(Row regards column.)*
+
+| | Maelis | Liath | Dregan | Isidore |
+|---|---|---|---|---|
+| **Maelis** | — | Protective by reflex; unsettled by how little Liath seems to need it. Comes to trust her read of the ground absolutely. | Wary: he is the kind of man she used to escort in chains — and then learns she may have. Sees the brow and cannot place it. Grows into a rough, wordless trust. | Respects the mind, distrusts the art, and recognises a fellow keeper of a terrible institutional secret. |
+| **Liath** | Finds her restful — "like a big tree" — and pities the oath as a kind of root-binding. | — | Hears two voices in him. Is the only one who talks to *him* rather than the Hunger. Slightly afraid of him and never shows it. | The Kindred give their dead to the Wood; he takes them back out. She finds it obscene and finds him kind, and cannot reconcile the two. |
+| **Dregan** | A crown's dog, at first. Then the only person he knows who also failed at a door. Would die for her; would never say so (he doesn't say such things). | Trusts her as he would a good tracker. Tells her things he tells no one because she does not answer. | — | "The grave-robber." Baits him constantly. Privately awed that a man would break the world's rules for a child, and privately furious that it didn't work. |
+| **Isidore** | A study in institutional conscience; he wants to cite her. Honours her with unusual plainness of speech. | The most interesting specimen he has met and the first person he is ashamed to have thought of as one. Treats her like a brilliant student. | Enjoys him enormously and would never admit it. Recognises a man organised entirely around a single date. | — |
+
+**Latent tensions for writers:** Maelis/Dregan — she escorted tithe-carts; he died on one; he is her prince's uncle and a claimant. Liath/Isidore — both made by, and makers of, something planted in a dead child. Maelis/Isidore — both kept a secret that kept an institution alive. Dregan/Liath — the two who carry a god inside them unwillingly.
+
+## 7.2 Banter samples
+
+Banter triggers on travel between encounters when the relevant pair is present, gated by chapter and flags. Maximum one per zone.
+
+**Maelis & Dregan** (early)
+> **Dregan:** You walk like someone's behind you.
+> **Maelis:** Someone usually was. That was the job.
+> **Dregan:** And now?
+> **Maelis:** Now I check anyway.
+
+**Maelis & Dregan** (after the Under-Vault, `flag.ravager_blood_known` unset)
+> **Maelis:** Stand still a moment. Turn your head.
+> **Dregan:** If you're about to tell me I look like someone, the last man who said it is under a tree.
+> **Maelis:** …Yes. He is.
+
+**Liath & Isidore**
+> **Isidore:** When your people are — given. Do they go willingly?
+> **Liath:** They walk.
+> **Isidore:** That is not what I asked.
+> **Liath:** No. It's what we answer.
+
+**Liath & Isidore** (after `pq.druid.03`)
+> **Liath:** She put a seed in a dead child and called what grew by the child's name.
+> **Isidore:** …Yes.
+> **Liath:** I wasn't speaking of you, Lector.
+> **Isidore:** I know. That is rather the difficulty.
+
+**Dregan & Isidore**
+> **Dregan:** Could you raise me? If I went down proper.
+> **Isidore:** No. There is nothing of you to read. Nor of me.
+> **Dregan:** Hah. First good news all year.
+> **Isidore:** I thought so too, for about a day.
+
+**Liath & Dregan**
+> **Liath:** It's quieter in you this morning.
+> **Dregan:** Counted them twice.
+> **Liath:** You said them in a different order.
+> **Dregan:** …Did I.
+
+**Maelis & Liath**
+> **Maelis:** You don't flinch when they come at you.
+> **Liath:** Things have been deciding whether to eat me since I was born. You learn the look.
+> **Maelis:** That's the saddest thing anyone's said to me this week.
+> **Liath:** It's only Tuesday.
+
+**Maelis & Isidore**
+> **Isidore:** Your third clause interests me. *Keep the Silence.* An oath to not-know.
+> **Maelis:** An oath to not-say.
+> **Isidore:** Captain. With respect. For how many years were those different?
+
+**All four** (rare; Emberwick gate, after Ch. 4)
+> **Dregan:** So. A forsworn knight, a hedge-witch who talks to dirt, a corpse-thief, and me.
+> **Isidore:** And you are?
+> **Dregan:** Still working on it.
+> **Maelis:** Good. That makes four.
+
+## 7.3 Writing rules for party content
+
+- No character ever explains another's secret for them. Revelations belong to their owner; others may *notice* (Maelis the brow, Liath the two voices, Isidore the hand).
+- Banter must still make sense if the listener's personal quests have not been played; gate anything that assumes them behind the relevant flag.
+- With Echoes present, banter selects one speaker per class; an Echo never banters with itself outside the dedicated Echo barks.
+- Dregan never swears an oath in banter. Liath never names the leaf-given. Isidore never says "passed". Maelis never says she is sure.
+
+---
+
+# PART 8 — MAJOR SUPPORTING CAST
+
+Short dossiers. Bosses among them are detailed mechanically in `BOSS_BIBLE.md`; factions in `FACTIONS_AND_RELIGIONS.md`. Ages are as of 1,187 YC.
+
+### Orrin Tallow — Ledger-Keeper of Emberwick (`npc.orrin_tallow`)
+*Appears:* a soft, ink-stained man of about sixty with kind eyes, a clerk's stoop and a habit of tilting his head as you speak, as if the words were something to drink. Runs the Ledgerhouse; keeps the refugee rolls; gives each Unrooted a Ledger "so you'll have something to hold on to." *Wants:* to hear everything, and for you to be safe. *Truth:* CANON_CORE §9 — the Witness. *Writing rules:* never sinister, never knowing-winks. He is the warmest person in the hub. He asks questions only about feelings, never facts (he has the facts). He cannot lie in writing and avoids being asked direct questions aloud. He has no scent, no Quick-sound, and his pen does not wear. He is fond of Father Emeric, and gentle with Wick, who is hunting him. He has, at some point in the missing year, paid for at least one gravestone.
+
+### Captain Jessamy Roake — the Wakeful (`npc.jessamy_roake`)
+Forty-six. Former marcher sergeant of Harrowfield's levy; took command of a column of refugees on the Thornwake because no one else was shouting. Lean, hoarse, missing two fingers, sleeps in her boots. *Wants:* everyone alive at the end of the week. *Fault:* she has decided not to ask what the Unrooted are, because she needs them. *Secret:* she closed Emberwick's gate on the last of the refugees on the first night; there were more outside. She counts them. *Voice:* "I've four hundred mouths and a wall made of carts. Philosophy's Thursday."
+
+### Father Emeric Holloway — Canopy chaplain of Emberwick (`npc.emeric_holloway`)
+Fifty-eight. A parish priest of the Sevenfold Canopy from the Canopic country, on the Tithe Road by chance on the Thornwake. Stout, tired, unfailingly kind; buries the dead, hears confession from people of four faiths, and prays to Aurenthal every dawn with total sincerity. *Arc:* the priest who will learn his god is dead (Age III) — slowly, by honest steps, starting with small things the player characters tell him. *Writing rule:* his faith is never played for irony. It does real good. That is why losing it matters. *Fork:* may become ally, apostate reformer, or enemy; never a fool.
+
+### Tomasin "Wick" Wick — copyist (`npc.tomasin_wick`)
+Nineteen. A thin, quick, candle-pale Vessarine boy who came south "to copy parish registers" and stayed. Works for Orrin at the Ledgerhouse. *Truth:* a junior hand of the Marginalia, placed there by Perpetua Sorn to observe a clerk whose script matched something impossible. *Wants:* to be a real scholar; to be wrong about Orrin, whom he likes. *Questline:* *The Same Hand* — the side story that changes the meaning of the main one. *Voice:* fast, footnoted, apologises mid-sentence. *Danger:* everything he writes down, Orrin could read. He has started keeping his notes in his head. He is nineteen and it is too much to keep.
+
+### Iselde Aldervane — Princess-Regent (`npc.iselde_aldervane`)
+Thirty-eight. Aldric IV's only legitimate child; widow of **Lord Garrow Estmere** (d. 1,183); mother of Tobren. Holds a court-in-exile on the kingdom's western border. Straight-backed, fine-boned, formidable, and more tired than anyone is permitted to see. *Wants:* her son; her kingdom; in that order, she believes. *Does not know:* the Root-Tithe (her father kept it from her — she was to be told at her crowning); that Marr arranged the Salted Moot; that she has a half-brother. *Remembers:* "my shield-captain" — the role, the reliability, the shape in a doorway — and not the face, and it torments her. *Fault:* she trusts Marr because he has never once failed her.
+
+### Tobren Aldervane — the Thornling Prince (`npc.tobren_aldervane` / `boss.thornling_prince`)
+Nine when given; ten now, in the way that a tree is a year older. Heir of Veldrenn. A solemn, careful, funny child who was scrupulous about calling his shield *Ser* in public. He went through the Last Door alive. The root did not consume him; it *kept him growing* — Aldervane blood is bound to it — and Crayle carries him as a living conduit for the Great Tithe. He is briar and boy. He remembers the song. He is not a monster and is never written as one; he is a frightened child with a great deal of someone else's hunger running through him. *Outcomes* (Age I finale): freed, severed, taken by the root, or kept as he is — see `QUEST_ARCHITECTURE.md`.
+
+### Edmund Crayle — Vigil-Marshal (`npc.edmund_crayle`)
+Sixty-three. Thirty years the Oaken Vigil's master; the only living man before the Thornwake who knew the whole of the Tithe. Spare, upright, soft-voiced, immaculate even now with thorn growing through his gorget. He chose Maelis from a yard of forty, taught her everything, and gave the order at the Last Door — "Not her face." *Believes:* the Tithe kept a million people fed for eleven centuries at the price of a few each generation, and that everyone who condemns it has eaten its bread. Since the Thornwake: that the Mother has raised the price, and a faithful servant pays. *Why he is not simply wrong:* his arithmetic is correct. *Tragedy:* he loved her like a daughter, and gave the order anyway, and that is to him the proof of his virtue.
+
+### Maedra Hollowroot — Grove-Mother (`npc.maedra_hollowroot` / `boss.grove_mother`)
+Seventy-one. Eldest of the Greenoath; Grove-Mother of Low Tarn for forty years. Small, straight, bark-brown, with a voice like a hand on the back of your neck. She has buried no one and given forty-four to the Wood, each of whom she can still describe. She planted the seed in Liath on the Wood's instruction and has loved the result without confusion: one may love an orchard. *Believes:* the Kindreds exist because the Wood permits it, and permission is paid for. *Will not:* apologise, lie, or pretend the Wood is kind. *Fear:* that the Wood is frightened — she has heard it, and it has undone something in her.
+
+### Hale Thornless — Greenoath dissenter (`npc.hale_thornless`)
+Fifty-five. A broad, weathered fisher of Low Tarn; Corran Fenmoor's friend. Took the name *Thornless* in mockery of himself after he refused, alone, to sing Corran in. Argues that the Kindreds should walk out of the Wood and learn to bury their dead. Lives in Emberwick as the Kindreds' unwanted envoy. *Wants:* one grove to follow him. *Knows:* what Corran said the night before he was given. *Voice:* slow, plain, unembittered. "I'm not brave. I just couldn't make my mouth do the tune."
+
+### Vara Harrow (`npc.vara_harrow`)
+Thirty-one. Daughter of Thane Gorrim Harrow. Loved a Vosk in secret through a war; overheard her father's captains an hour before the feast; could save one person without being caught and chose him. Has lived five years knowing she sent him out and left forty-one inside — the mirror of his guilt, which neither knows the other carries. Fled south in 1,183; a Tally-House tide-clerk in Port Vey. Sold her memory of the Moot to stop dreaming it; she knows *that* something happened and that she is ashamed, and not what. *Wants:* nothing she can name, which is the price of the sale. *Writing rule:* she is not a prize or a redemption. She may refuse him.
+
+### Linnet-Who-Is-Not (`npc.linnet` / `boss.linnet`)
+In appearance a girl of eleven, grey-eyed, grave, wearing a lector's cut-down coat. Nine years in the world. Made in 1,178 from a few scraps of a dead child's record and a great deal of a living father's memory. Has the wit, the argumentativeness and the corrected Ysmaric; has never been sure they are hers. Left in 1,180 when she understood that every time he looked at her he was looking for someone else, and that she was holding that someone's face. Lives in Port Vey; takes memory-salt in careful doses because borrowed memories fade and she does not know what is under them. *Wants:* a name that was not someone else's first. *Fear:* that there is no one under the borrowing. *Writing rule:* she is a person. The game never rules on whether she is "really" Linnet; she has stopped asking and is tired of others asking for her.
+
+### Chancellor Ludovic Marr — the Quiet Hand (`npc.ludovic_marr`)
+Sixty-one. Chancellor of Veldrenn under Aldric and now under Iselde. A neat, grey, unremarkable man with excellent manners and a clerk's memory. Not cruel; *orderly*. He ended the Vosk line as one closes an account, because a bastard with god-blood was a risk to the succession the moment the king stopped paying attention. He believes kingdoms are names, that names can outlast the people who bear them, and that this is the whole of statecraft — which is what draws him to Kesh-Amaruth. *Age II antagonist.* In Age I he is a seal on a ledger and a courteous signature on Iselde's letters.
+
+### Perpetua Sorn — the Rubricator (`npc.perpetua_sorn`)
+Sixty-six. Publicly an emerita Reader in Diplomatics at Vessarine; privately the head of the Marginalia. Tiny, upright, sharp as a pen-knife; writes in red. Isidore Kell's oldest rival and most faithful correspondent. Has spent forty years proving one thing — that a single hand recurs across four millennia of documents — and is now old, certain, and afraid she has sent a boy of nineteen to sit beside it. *Wants:* the proof published before she dies. *Fault:* she values the proof above the people gathering it, and knows it.
+
+### Brenna Colt — smith of Emberwick (`npc.brenna_colt`)
+Thirty-seven. Armourer's daughter from Caer Aldren's lower ward; got out with her hammer, her mother and nobody else. Big-armed, soot-freckled, impatient, generous. Crafting and upgrade vendor. Hates Vigil plate and reworks it better than anyone. *Thread:* her brother was a Vigil man-at-arms; she does not know which side of the Thornwake he ended on (he is findable). *Voice:* "Hold still. No — *still.* You fight like you're paying by the dent."
+
+### Factor Piero Lank — the Tally-Houses (`npc.piero_lank`)
+Fifty. Emberwick agent of the Saltwrit League. Smooth, amused, beautifully dressed in a town of mud. Buys salvage, sells everything, and quietly purchases memories of the Thornwake from refugees who need bread — he considers this a kindness and half believes it. General vendor; route into Port Vey content. *Rule:* he never cheats and never forgives a debt. *Useful vice:* he will sell anyone's ledger to anyone, including his own masters'.
+
+### Sister Penitent Ruth (`npc.sister_ruth`)
+Thirty-three. A weaver from Harrowfield chosen for the Tithe in 1,184 and bought off the cart by her father with everything the family owned. After the Thornwake she joined the Thornwake Communion — if being taken was holy, then she had been *cheated* of it — and was pricked. She left when Mother Agnes Tarrow gave a child to a Briar-heart and the child did not go gladly. A thorn grows through her left hand; she keeps it bound. Tends Emberwick's sick. *Wants:* to know if the taken are all right. *Function:* the hub's conscience on the Briar-Sworn — she insists they are not mad, and that their doctrine is true as far as it goes. She is correct.
+
+---
+
+# PART 9 — NAMES INTRODUCED IN THIS DOCUMENT
+
+All are minor additions consistent with CANON_CORE. Add to the continuity ledger on approval.
+
+**People**
+- *Warden:* Hewell Corvane (father), Anwen Corvane (mother), Perrin Corvane (brother), Nessa Pryce (tithe victim of Stanmoor), Lord Garrow Estmere (Iselde's late husband).
+- *Druid:* Brae Fenmoor (mother), Corran Fenmoor (father, leaf-given), Wrenna Fenmoor (sister).
+- *Ravager:* Harl Vosk (foster-father/uncle, thane), Ysra Vosk (birth mother), Torv Vosk (brother), Kessa Vosk (sister), Old Mother Garrun (feast-warden).
+- *Necromancer:* Barnabas Kell (father), Octavia Kell (mother), Livia Kell née Sabine (wife).
+
+**Places**
+- Stanmoor (gate-village, Harrowfield march) · Voskgarth and the Antler Water (Clan Vosk's seat, southern Karrowmark) · the Rood-Root (exposed holy root beside Saint Edrec's Chapel) · the Tithe Stair and the Last Door (descent to the Under-Vault) · the Under-Shrine (Vigil name for the Caer Aldren root) · the Registry Ward (Vessarine).
+
+**Events, works, customs and terms**
+- The Candlemas Knives (1,176) · the Named Pits (1,172–73) · the Kell Concordance · hedge-companion (Veldrenn custom) · Vigil cant · the Vow system and the three clauses as skill branches · stillrot (Kindred name for early Hush) · speaker-name "Third-Breath" · the Three Listenings · feast-law's rule of *stating where one stood* · the silver-right (Aldric's payments to Clan Vosk) · penning (control of the Hunger) · the Index (Vessarine civic creed) · Reading / kept Reading (Necromancer mechanic) · Loss List.
+
+**The Remembered (individual titles)**
+- The Kept Captain (Maelis) · the One Who Listens (Liath) · the Sworn Vosk (Dregan) · the Chair (Isidore).
+
+**Items / lore ids**
+- `lore.sexton_tally` · `item.thorn_from_within` · `lore.vhalic_glosses`.
+
+**Flags**
+- `flag.warden_shield_origin` · `flag.iselde_knows_maelis` · `flag.druid_confessed` · `flag.ravager_owns_the_bolt` · `flag.ravager_blood_known` · `flag.necro_note_shared` · `flag.emeric_warned`.
+
+**Details stated here that other documents should confirm or adjust**
+- Ages: Iselde 38, Crayle 63, Marr 61, Maedra 71, Emeric 58, Roake 46, Wick 19, Vara 31, Sorn 66.
+- Ser Aldous Penn was Maelis's squire. Ser Wymond the Twice-Sworn was one of the four at the Last Door.
+- Dregan's mother was a Vosk hostage at Caer Aldren (so he carries the Red Inheritance by blood as well as Aldervane blood).
+- A "clerk with inky hands" paid for Maelis's gravestone — a hint only; the missing year remains unresolved.
+- Sibbeleth muffles downward speech within the Wood, which is why Liath's Rootspeech took place at the Tithe Road.
+- Isidore died in the Tithe Road Catacombs' deepest gallery; Hollin Marsh knew him.
