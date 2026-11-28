@@ -34,11 +34,11 @@ Working title **THORNWAKE: The Age of the Unrooted** — a free-to-play, browser
 
 ## Technical baseline (decided in Phase 0; details in `docs/technical/`)
 
-- **Monorepo:** pnpm workspaces + Turborepo, TypeScript strict everywhere. Layout: `apps/` (game-client, account-portal, admin-portal, game-server, platform-api), `packages/` (shared-types, game-definitions, combat-engine, narrative-engine, content-validation, ui-components), `content/`, `assets/`, `infrastructure/`, `docs/`.
+- **Monorepo:** pnpm workspaces + Turborepo, TypeScript strict everywhere. Layout: `apps/` (game-client, account-portal, admin-portal, game-server, platform-api), `packages/` (shared-types, config, game-definitions, combat-engine, dungeon-gen, narrative-engine, content-validation, ui-components), `content/`, `assets/`, `infrastructure/`, `docs/`.
 - **Client:** Phaser 3 + Vite; React for all out-of-game UI (menus, portals). Isometric 2.5D, 16-bit pixel art. Keyboard/mouse, gamepad-ready, touch.
 - **Simulation:** `packages/combat-engine` is a deterministic, framework-free TypeScript simulation shared by client (prediction, solo prototype) and server (authority).
 - **Game server:** Node.js + Colyseus; one room per dungeon instance; server-authoritative; Redis for presence/matchmaking only when scaling beyond one node.
-- **Platform API:** one modular monolith (Fastify) with hard module boundaries — account, player, character, inventory, commerce, admin — each owning its own PostgreSQL schema and DB role. Split into services only when load or team size justifies it.
+- **Platform API:** one modular monolith (Fastify) with hard module boundaries — bff, account, player, character, inventory, narrative, commerce, liveops, analytics, admin — each owning its own PostgreSQL schema and DB role. Split into services only when load or team size justifies it.
 - **Identity:** Keycloak (OIDC / OAuth 2.0). Authorization-code + PKCE. Web apps use a backend-for-frontend so tokens stay in HttpOnly, Secure, SameSite cookies; refresh tokens never reach browser JavaScript. Game-server join uses a short-lived, single-use session ticket.
 - **Data:** PostgreSQL 16, SQL migrations via Drizzle (drizzle-kit), UUIDv7 keys, append-only ledgers for currency/items/audit. Static definitions (content) are separate from player-owned instances.
 - **Content validation:** Zod schemas + a `content-validation` CLI run in CI.

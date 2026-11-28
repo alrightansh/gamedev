@@ -317,7 +317,7 @@ An ability definition is a timeline of *effects*; code implements effect types, 
 ```jsonc
 {
   "id": "ability.warden.shield_bash",
-  "cooldownMs": 6000, "cost": { "resource": "resolve", "amount": 20 },
+  "cooldownMs": 6000, "cost": { "resource": "oath", "amount": 20 },
   "cast": { "windupMs": 150, "activeMs": 100, "recoveryMs": 250,
             "movementLock": "windup+active", "cancelWindow": "recovery:dodge" },
   "effects": [
@@ -402,7 +402,7 @@ Every enemy attack that can deal more than a trivial hit is authored as a `teleg
 
 ### 6.10 Attributes, items, affixes, legendary effects
 
-- **Primary attributes:** `might`, `finesse`, `resolve`, `insight`. **Derived stats** computed from attributes + gear + passives + statuses through a single modifier pipeline: `(base + Σflat) × (1 + Σincreased) × Π(more)`, per stat key.
+- **Primary attributes:** `might`, `grace`, `resolve`, `insight`. **Derived stats** computed from attributes + gear + passives + statuses through a single modifier pipeline: `(base + Σflat) × (1 + Σincreased) × Π(more)`, per stat key.
 - **Modifier** = `{ stat, op: flat|increased|more, value, condition? }`. Everything — affixes, passives, skill-tree nodes, statuses, set bonuses — is a list of modifiers plus optional *triggers*.
 - **Affixes:** definition has `tiers[]` with level gates and roll ranges, `slotMask`, `group` (one per group per item), `weight`. An item instance stores the affix id, tier and the rolled integer — never a derived stat.
 - **Legendary effects:** `trigger` (`onHit`, `onCrit`, `onDodge`, `onPerfectDodge`, `onKill`, `onStatusApplied`, `onAbilityUsed{tag}`, `everyMs`) + `conditions` + `effects` (same vocabulary as abilities) + internal cooldown. A small set of *bespoke* effects may register an engine hook by id; each must have a deterministic test.
