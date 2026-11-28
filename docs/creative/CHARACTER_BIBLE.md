@@ -470,7 +470,7 @@ The Tree's Liath is the Liath of the last instant: kneeling, hands in the earth,
 
 **7. Family history.** Clan Vosk were middling thanes on the Veldrenn border: tough, indebted, proud of an unbroken seat at the Red Moot since the Red Supper.
 - **Harl Vosk** — the man who raised him; thane; in truth his uncle. Died at the Salted Moot with a meat-knife in his hand.
-- **Ysra Vosk** — Harl's younger sister, sent to Caer Aldren at seventeen as a peace-hostage after a border war. The young King Aldric noticed her. She died within a month of Dregan's birth, of childbed fever or of convenience. **She is his mother.** In the north he was told she was "a southern thrall-wife"; the lie was arranged so that no one would count the months.
+- **Ysra Vosk** — Harl's younger sister, sent to Caer Aldren at seventeen as a peace-hostage after a border war. The young Prince Aldric (not yet king) noticed her. She died within a month of Dregan's birth, of childbed fever or of convenience. **She is his mother.** In the north he was told she was "a southern thrall-wife"; the lie was arranged so that no one would count the months.
 - **Torv Vosk** — Harl's eldest son; brother in every way that matters; died at the Moot.
 - **Kessa Vosk** — Harl's daughter, sixteen at the Moot. She had saved him a seat.
 - **Aldric IV Aldervane** — his father. Paid Clan Vosk a silver-right for twenty years to keep the boy north and unremarked. The payments stopped in 1,180.

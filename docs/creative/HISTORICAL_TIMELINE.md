@@ -248,7 +248,7 @@ It matters now because every living character was formed by it, and because it e
 | T-97 | 1,139 YC | **Edmund Crayle** enters the Vigil as a squire. | — | `npc.edmund_crayle` |
 | T-98 | 1,146 YC | *Birth of Maelis Corvane*, a reeve's daughter of the Crownlands. | — | `pq.warden.*` |
 | T-99 | 1,151 YC | **Aldric IV crowned.** A dutiful, frightened king who inherits a root that wants more each year. | A steady reign. | `boss.rooted_king` |
-| T-100 | 1,153 YC | *Birth of Dregan*, bastard of Aldric IV by a Karrowmark hostage, **Asa Vosk**. The infant is sent north with his mother's clan under a fostering-truce. Chancellor's office seals the record. | Dregan is a trueborn Vosk. | `pq.ravager.*` hidden revelation; `npc.ludovic_marr` |
+| T-100 | 1,153 YC | *Birth of Dregan*, bastard of Aldric IV by a Karrowmark hostage, **Ysra Vosk**. The infant is sent north with his mother's clan under a fostering-truce. Chancellor's office seals the record. | Dregan is a trueborn Vosk. | `pq.ravager.*` hidden revelation; `npc.ludovic_marr` |
 | T-101 | 1,155 YC | *Birth of Iselde Aldervane*, the King's lawful daughter. | — | `npc.iselde_aldervane` |
 | T-102 | 1,158 YC | *Birth of Liath* at Low Tarn — stillborn. Grove-Mother Maedra Hollowroot plants a seed of the Wood in her. She breathes. | A hard birth, happily ended. | `pq.druid.*` hidden revelation; `boss.grove_mother` |
 | T-103 | 1,165 YC | **Maelis Corvane swears the Vigil oath** on the root at nineteen, sponsored by Crayle. | — | `pq.warden.*` |
@@ -402,7 +402,7 @@ New proper nouns not present in `CANON_CORE.md`. None renames or re-dates canon.
 **People**
 - *Old Ysmar:* Steward-Queen Ysmara the First; Ysmander the Measurer; Steward-Queen Ysmenne the Last.
 - *Shepherds:* Ilse of the Low Door.
-- *Karrowmark:* High Thane Harrow the First-Fed; Asa Vosk (Dregan's mother). (Vara Harrow and Gorrim Harrow are canon.)
+- *Karrowmark:* High Thane Harrow the First-Fed; Ysra Vosk (Dregan's mother). (Vara Harrow and Gorrim Harrow are canon.)
 - *Canopic See:* Canon-Elect / High Canon Maud Vauclaire; Grand Inquisitor Reynard Dour; High Canon Aubert VI.
 - *Veldrenn:* Aldric I; Aldric III; Queen Iselde I "the Bountiful"; Vigil-Marshal Ser Corwen Ashby.
 - *Kindreds:* Grove-Mother Eithne Deepmoss.

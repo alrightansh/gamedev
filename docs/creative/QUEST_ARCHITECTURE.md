@@ -133,9 +133,9 @@ The journal is diegetic: it is written in Orrin Tallow's hand (CANON §9, law 11
 |---|---|
 | Whose story does the instance stage? | The **party leader's** state at instance creation selects stage variants (`storyContext`). It is frozen for the life of the instance. |
 | Who gets quest credit? | Every member whose own state has the quest ACTIVE (or AVAILABLE with auto-accept) and satisfies prerequisites. Credit is evaluated per character on the server. |
-| Member is **ahead** (already completed) | Joins as a *Witness*: full combat loot, no duplicate unique quest rewards, a small repeatable "second telling" reward once per day. Votes do not count. Their flags are untouched. |
+| Member is **ahead** (already completed) | Joins as an *Onlooker*: full combat loot, no duplicate unique quest rewards, a small repeatable "second telling" reward once per day. Votes do not count. Their flags are untouched. |
 | Member is **behind** (lacks prerequisites) | Joins as a *Guest* after a spoiler warning. Combat loot yes; no quest credit; dialogue shown without choices. They must reach it in their own story. |
-| Chapter boundaries | Matchmaking groups by chapter by default. Private parties may mix freely under the Witness/Guest rules. |
+| Chapter boundaries | Matchmaking groups by chapter by default. Private parties may mix freely under the Onlooker/Guest rules. |
 | Kill/collect objectives | Shared: any eligible member's event credits all eligible members in the instance (within the room, no range check for kills; `reach`/`interact` are per player unless marked `shared`). |
 | Personal quests (`pq.*`) | Only the owning character advances. Others see the scene and get class-flavoured reaction barks. Two characters of the same class (Echoes, CANON law 10) each advance their own copy; dialogue acknowledges the doubling only in Hush-thinned locations. |
 
@@ -143,7 +143,7 @@ The journal is diegetic: it is written in Orrin Tallow's hand (CANON §9, law 11
 
 - `personal` — private dialogue; each player chooses for themselves; the scene does not change (e.g. what you tell Father Emeric).
 - `party` — one outcome is staged. Eligible members vote within 45 s; majority wins; the leader breaks ties; non-voters abstain. Before voting the UI states plainly: *"This will be written in your Ledger."* The outcome is recorded for every eligible member who did not opt out.
-- **Opt-out:** before the vote closes, an eligible member may "stand apart". Their quest remains at the pre-decision stage; they finish the instance as a Witness and may make the choice in their own run. Nobody can force a decision into another player's save, and nobody can veto the party's scene.
+- **Opt-out:** before the vote closes, an eligible member may "stand apart". Their quest remains at the pre-decision stage; they finish the instance as an Onlooker and may make the choice in their own run. Nobody can force a decision into another player's save, and nobody can veto the party's scene.
 - Solo players choose directly. Timers never auto-pick a morally weighted option; if no eligible votes are cast, the scene waits.
 
 `DecisionRecord` stores: decision id, chosen option, mode, instance id, party member character ids, whether the character voted with or against the outcome. Later writing may use that ("You argued against it. I wrote that down too.").
@@ -829,3 +829,492 @@ Per boss: `intro` (≤3 lines, skippable after first hearing), `phase[n]` (1 lin
 - **Decisions → flags:** *personal:* `flag.a1.coda_page` (`shown_to_wick|kept|confronted_orrin`). All three lead into Age II; they change who trusts whom at its start.
 - **Rewards:** Age I completion (account flag `flag.account.a1_complete`); endgame systems unlock (see §9.3); epilogue Ledger entry reflecting all major flags.
 - **Follow-up:** `mq.a2.01` (future). Hooks planted: the Glass Barrens inscription (Age II); the closed-hand device and "another boy, north" (Age II); Emeric's faith (Age III); the grey pilgrim and the Soundless Whistle (Age IV); Tobren, on every branch but `mercy` (Age II onward) — and on `mercy`, his kept record (Age IV).
+
+---
+
+## 4. Side quests
+
+**Design rule:** no side quest exists alone. Each one either (a) changes how a main-quest scene plays, (b) feeds a multi-step chain, (c) reveals one face of a boss or elite before you meet them, or (d) pays off a flag. Compact format: giver · availability · summary · decision → flag · reward · links.
+
+### 4.1 Emberwick (hub) — `sq.emberwick.*`
+
+**sq.emberwick.01 — The Same Hand, I: A Copyist's Eye** *(chain start — Wick)*
+- **Giver:** `npc.tomasin_wick` · **Available:** after `mq.a1.07`.
+- **Summary:** Wick copies letters for refugees and has a professional's irritation: he cannot place the Ledger-Keeper's handwriting. He asks you to bring him things to compare — "just old writing, anything dated." Samples: the chapel register (`mq.a1.04`), the porter's lodge day-book (`mq.a1.13`), the earliest tithe-roll (`mq.a1.16`; fallback if burned: a founder's plaque rubbing in the throne hall).
+- **Outcome:** Wick concludes only that Orrin writes "a very old clerk's hand, older than anyone living should have been taught", and is embarrassed to have made a fuss. He asks you not to mention it.
+- **Decision → flag:** tell Orrin that Wick is curious, or not → `flag.sq.emberwick.wick_exposed` (bool). If told, Orrin is merely delighted: "Is he? Good eye. I must give him something harder."
+- **Reward:** Wick's services (identify script-locked lore items). **Links:** `sq.emberwick.02`; reveal-ladder discipline — this step must not produce a *match*.
+
+**sq.emberwick.02 — The Same Hand, II: Margins**
+- **Giver:** Wick · **Available:** after `mq.a1.18` and `.01`.
+- **Summary:** Wick admits he was sent to Emberwick: he belongs to "a reading society" in Vessarine that collects what has been scraped out of old books. He will not name it (the Marginalia stay unnamed to the player until `fq.marginalia.01`). He wants the scraped heading on the earliest tithe-roll examined under raking light.
+- **Outcome:** the erased word begins "Th" and is five letters long. Wick writes to his society. A reply comes after Chapter 6 containing only a salt-trader's address in Port Vey.
+- **Decision → flag:** let Wick send the rubbing, or keep it → `flag.sq.emberwick.wick_rubbing_sent` (bool). **Reward:** `fq.marginalia.01` unlock. **Links:** `sq.saltwrit_mere.03` (the salt-trader), `mq.a1.34`.
+
+**sq.emberwick.03 — The Same Hand, III: What the Salt-Trader Sold**
+- **Giver:** Wick · **Available:** after `mq.a1.26` and `.02`.
+- **Summary:** In Port Vey a dealer in "dry goods and old impressions" sells Wick's society rubbings of inscriptions from the Glass Barrens. You collect a packet for him. You are not told what is in it. It is opened in `mq.a1.34`.
+- **Reward:** the packet (key item). **Links:** coda; Age II chain continues as `sq.emberwick.1x` (reserved ids 10–14).
+
+**sq.emberwick.04 — Vespers for a Cold Lamp** *(chain start — Father Emeric; three steps keyed to chapters)*
+- **Giver:** `npc.emeric_holloway` · **Available:** after `mq.a1.07`.
+- **Step 1 — the relic:** the chapel's Saint's-light, a relic of Aurenthal, was left in Saint Edrec's Chapel and he wants it brought to the tent. You find it. It no longer glows. He blames his own unworthiness.
+- **Step 2 (after `mq.a1.18`) — the root:** he asks to be taken to see holy root growing as Briar. He prays there for an hour while you hold the ground. Nothing answers. "He is only late. He is only late."
+- **Step 3 (after `mq.a1.30`) — the canticle:** he resolves to walk to Aurenhold and ask the Reliquarists why the lamp is cold. Whether he goes believing or already broken depends on what you told him.
+- **Decision → flag:** `flag.a1.emeric_faith` (`firm|shaken|told_all`) computed from `flag.a1.emeric_knows_unrooted`, `flag.a1.emberwick_told_root`, `flag.a1.emeric_told_mere`, and a final personal choice: encourage him to go, or ask him to stay with his flock → `flag.a1.emeric_departs` (bool).
+- **Reward:** the cold Saint's-light (trinket; inert — reserved for Age III). **Links:** Age III. He must not learn Aurenthal is dead in Age I.
+
+**sq.emberwick.05 — A Fair Price for Yesterday**
+- **Giver:** a refugee, Marta Dunn · **Available:** after `mq.a1.07`.
+- **Summary:** Factor Lank buys refugees' memories of the Thornwake for bread. Marta sold the night her husband died and now cannot understand why she is a widow. Lank has broken no law.
+- **Decision → flag:** `flag.sq.emberwick.lank` (`exposed|partnered|bought_back`): shame him publicly (Wakeful approve, prices rise); take a cut (leverage for `mq.a1.25`); or buy Marta's memory back and return it — she grieves again, from the beginning, and thanks you.
+- **Reward:** by branch: `rep.faction.wakeful`, coin, or a Ledger line that is the best-written in the hub. **Links:** `mq.a1.25`, `sq.saltwrit_mere.08`.
+
+**sq.emberwick.06 — Pricked Once**
+- **Giver:** `npc.sister_penitent_ruth` · **Available:** after `mq.a1.11`.
+- **Summary:** Ruth left the Communion; her daughter Nell did not. Ruth wants her out of Harrowfield's barn. Nell is seventeen, calm, and can hear her father in the hedge. She asks you what, exactly, you are offering her instead.
+- **Decision → flag:** `flag.sq.emberwick.nell` (`brought_out|left|ruth_returns`). On the third, Ruth goes back to the barn to be with her daughter and you lose a hub NPC and gain a Communion contact.
+- **Reward:** Ruth's thorn-salve recipe, or Communion hedge-paths. **Links:** `fq.briarsworn`; `mq.a1.31` Communion neutrality.
+
+**sq.emberwick.07 — What's Left of Pike**
+- **Giver:** `npc.jessamy_roake` · **Available:** after `mq.a1.08`.
+- **Summary:** Roake wants to know if a Hollow can come back. You gather Ansel Pike's things — a sergeant's whistle from the palisade, a letter at his sister's in Harrowfield, a tattoo's twin on a living comrade — and put them in front of him one at a time.
+- **Outcome (fixed; CANON §12 open mystery):** nothing, nothing, and then, at the letter, one word: a name that is not his and that nobody in Emberwick knows. He does not speak again. **The quest must not answer whether a Hollow can be restored.**
+- **Decision → flag:** Roake asks whether to keep him or end it → `flag.sq.emberwick.pike` (`kept|ended`). **Reward:** Pike's whistle (trinket). **Links:** Age IV.
+
+**sq.emberwick.08 — Roll Call**
+- **Giver:** Wakeful quartermaster Davy Rook · **Available:** after `mq.a1.22`.
+- **Summary:** The Wakeful muster roll has nine names nobody remembers enlisting, with pay drawn and bunks slept in. Investigating finds the bunks, the kit, and a patrol route that ran east toward the Wood. No bodies. No one who misses them.
+- **Outcome:** unexplained in Age I. The Ledger has all nine names. Orrin: "I had them down. I'm glad someone has."
+- **Reward:** nine sets of unclaimed kit (crafting materials). **Links:** first hint that the quiet is not only in the Wood; Age IV.
+
+**sq.emberwick.09 — Paid For, In Advance**
+- **Giver:** self (reading `lore.sexton.burial_book`) · **Available:** after `mq.a1.06`.
+- **Summary:** The Sexton's book says your burial was paid for. You trace it: the chapel's sexton-fees were paid by the purse, in full, for "such unclaimed as the road shall bring", by "a gentleman who gave no name", some weeks **before** the Thornwake. The witness is dead. The trail ends at a receipt.
+- **Outcome:** the missing year stays missing (CANON §12). The receipt is unsigned. Do not add a handwriting sample here.
+- **Reward:** Ledger entry; the blank marker in the Unpaid Niche (§5.2) becomes interactable. **Links:** Age IV.
+
+**sq.emberwick.10–14** reserved for *The Same Hand* IV–VIII (Age II+).
+
+### 4.2 The Briarmarch — `sq.briarmarch.*`
+
+**sq.briarmarch.01 — The Hedge-Reeve's Bounds**
+- **Giver:** Reeve Alys Cotter · **After:** `mq.a1.10`.
+- **Summary:** Old Tam Thistle was hedge-reeve of six parishes. He is still beating the bounds, and the Briar follows where he walks: he is why the villages are hedged *in* rather than overrun. Kill him and the hedges stop being walls. **Elite:** `elite.old_tam_thistle`.
+- **Decision → flag:** `flag.sq.briarmarch.tam` (`slain|left|rerouted`) — a Druid, or a player holding the Communion token, can persuade him to walk a new bound that takes in the Emberwick road. **Reward:** hedge-bill (weapon) or a safe road. **Links:** changes `we.briarmarch.01` frequency; `mq.a1.31`.
+
+**sq.briarmarch.02 — The Open Hand**
+- **Giver:** hungry refugees on the road · **After:** `mq.a1.10`.
+- **Summary:** Sister Oda feeds anyone who asks, on Briar-fruit. It is good, and it roots you a little each time. She knows. She was an Almoner of the Bough before she was Communion and sees no difference in the work. **Elite:** `elite.sister_oda`.
+- **Decision → flag:** `flag.sq.briarmarch.oda` (`slain|warned_refugees|let_be`). **Reward:** Almoner's ladle (off-hand) or `rep.faction.briarsworn`. **Links:** `fq.briarsworn`, `fq.canopy` (a churchwoman turned).
+
+**sq.briarmarch.03 — Twice-Sworn**
+- **Giver:** Ser Wymond (if `flag.a1.wymond = yielded`) or his squire's ghost-letter (if slain) · **After:** `mq.a1.12`.
+- **Summary:** Wymond swore to the Thorn to keep his men alive and wants one thing before he is taken fully: his first oath-token back from the Vigil chapel, to see which oath it answers to. It answers to neither. He laughs for some time.
+- **Decision → flag:** none new; requires/reads `flag.a1.wymond`. **Reward:** Vigil cant primer (non-Wardens can read cant-locked lore in Age I). **Links:** `mq.a1.32`; `pq.warden`.
+
+**sq.briarmarch.04 — Mercy**
+- **Giver:** found · **After:** `mq.a1.09`.
+- **Summary:** A Vigil rood-hound, thorned through, guards a culvert near Saint Edrec's and attacks everything. In the culvert is a dead kennel-boy, and behind him, alive, the two children he hid. The hound has been bringing them rats for a year. **Elite:** `elite.rood_hound_mercy`.
+- **Decision → flag:** `flag.sq.briarmarch.mercy` (`slain|calmed`) — calming needs a Druid, the kennel-boy's whistle, or patience (a `survive` objective without striking). **Reward:** the children reach Emberwick (two later Ledger lines); a hound companion cosmetic if calmed. **Links:** hub population.
+
+**sq.briarmarch.05 — The Beekeeper's Gold**
+- **Giver:** `npc.brenna_colt` · **After:** `mq.a1.10`.
+- **Summary:** Brenna's brother Jory kept the royal apiaries. The bees work the Briar blossom now and the pollen has taken his eyes; he tends hives the size of haystacks and will not leave them. The honey is gold, medicinal and mildly rooting. **Elite:** `elite.pollen_blind_jory`.
+- **Decision → flag:** `flag.sq.briarmarch.jory` (`slain|left|brought_home`). Bringing him home blind and half-rooted is the kind option and the hardest on Brenna. **Reward:** Brenna's master-tier crafting, or a honey consumable recipe. **Links:** smith upgrades; `we.briarmarch.03`.
+
+**sq.briarmarch.06 — Carts on the Tithe Road**
+- **Giver:** self (waybills from `mq.a1.09`) · **After:** `mq.a1.09`.
+- **Summary:** Follow the waybills back down the chain: a gaol at Harrow Cross, a magistrate's ledger, a standing order for "persons the Crown can spare" — debtors, vagrants, northerners, the inconvenient. The order is countersigned with the closed hand, by an office, not a name.
+- **Outcome:** the office is not identified in Age I. **Reward:** gaol keys (opens a small dungeon wing, §5.4). **Links:** `pq.ravager`; `fq.aldervane`; Age II (Marr). The name "Marr" may appear only as one signature among several court officers.
+
+**sq.briarmarch.07 — The Queen's Garden**
+- **Giver:** found (Almoners' Gate postern) · **After:** `mq.a1.12`.
+- **Summary:** One walled garden in Caer Aldren is untouched: no thorn, no blossom, ordinary roses gone wild. It was Princess Iselde's. In the summerhouse are letters — hers, and replies in a soldier's plain hand — and under the sundial a single tithe-receipt in the Princess's own name, dated the year her son was born. **Secret area.**
+- **Decision → flag:** `flag.sq.briarmarch.iselde_letters` (`taken|left|returned_to_iselde`). **Reward:** `lore.aldervane.garden_letters`; a rose-briar cosmetic. **Links:** `pq.warden`; `fq.aldervane` — what Iselde knew.
+
+**sq.briarmarch.08 — Thirty Rings In**
+- **Giver:** Hale Thornless (he reads wood) · **After:** `mq.a1.18`.
+- **Summary:** In the castle's oldest court stands the stump of the Founder's Oak, felled last year by the Briar. Hale counts rings with you. The oak was planted at the Covenant; about thirty rings in, every ring doubles in width and stays doubled for eleven centuries. Then one thin ring. Then the bark.
+- **Outcome:** physical proof the Tithe bought fat years, and that the last one was "paid late and wrong". **Reward:** a Founder's-oak haft (crafting core). **Links:** corroborates `mq.a1.16`; Hale's trust for Chapter 5.
+
+**sq.briarmarch.09 — The Harrowfield Count**
+- **Giver:** Reeve Alys Cotter · **After:** `mq.a1.10`, if the Tithe-Bearer survived.
+- **Summary:** The Tithe-Bearer of Harrowfield was the village's own tallyman. It still keeps a count-stick, and the count is wrong: it has been taking one more a month than agreed. Alys wants to know who is getting the difference.
+- **Outcome:** the extra go up the hill by a different path — to the Vigil, as recruits. **Decision → flag:** tell Harrowfield → `flag.sq.briarmarch.harrowfield_knows` (bool). **Reward:** the count-stick (trinket). **Links:** `mq.a1.31` (Harrowfield as ally).
+
+### 4.3 The Sibbelwood — `sq.sibbelwood.*`
+
+**sq.sibbelwood.01 — Grandmother Rushlight**
+- **Giver:** a Low Tarn family · **After:** `mq.a1.20`.
+- **Summary:** Their grandmother was leaf-given in spring. She has come back out: barked, antlered with candle-rush, calling the children by name from the tree-line every dusk. The Wood does not return what it takes. Something sent her back. **Elite:** `elite.grandmother_rushlight`.
+- **Decision → flag:** `flag.sq.sibbelwood.rushlight` (`slain|led_back|listened`). If you listen, she says only: "It's crowded. It's so crowded in there. She keeps counting us." **Reward:** rush-candle (light source that reveals Wood-hidden paths). **Links:** the Leaf-Given Host; `mq.a1.24`.
+
+**sq.sibbelwood.02 — What the Hart Keeps**
+- **Giver:** `npc.orrish_tarn` · **During:** `mq.a1.20`.
+- **Summary:** The sparing path for the Tarnwatch Hart. Follow its night-walk instead of fighting it. Its circuit touches seven stones; under the seventh is a cradle-board, very old. The village's tale is that it guards them. It is guarding *something here*, and the village grew up inside the circle.
+- **Outcome:** the reason remains its own (CANON: "for reasons nobody understood"); the quest gives the player one object and no explanation. Standing at the seventh stone without a weapon drawn lets you pass. **Sets:** `flag.a1.tarnwatch_hart = spared`. **Reward:** Hart-token. **Links:** `BOSS_BIBLE.md` owns the truth, if any is ever fixed.
+
+**sq.sibbelwood.03 — Unleafed**
+- **Giver:** Greenoath warden Ivo Reedmere · **After:** `mq.a1.21`.
+- **Summary:** A great stag is wandering out of the silent grove with no leaves in its antler-crown, no sound to its hooves, and no fear. Wood-beasts will not look at it. Where it lies down, moss greys. **Elite:** `elite.unleafed_stag`.
+- **Outcome:** killing it leaves no carcass. The Greenoath have no rite for this. **Reward:** a pale tine (crafting; "soundless" affix family). **Links:** shows the quiet harms the Wood as well as people; `mq.a1.22`.
+
+**sq.sibbelwood.04 — The Forsworn Speaker**
+- **Giver:** found, near Low Tarn · **After:** `mq.a1.21`.
+- **Summary:** Senna Mosswake, a Moss-Speaker, heard that someone spoke *down* a year ago and was answered. She has been trying it every night since. Nothing answers her. She has started to make the answers up, and other speakers are listening. **Elite:** `elite.senna_mosswake` (if confronted).
+- **Decision → flag:** `flag.sq.sibbelwood.senna` (`slain|silenced|told_truth`). `[D]` can tell her what it actually felt like; it is the only thing that stops her. **Reward:** a Rootspeech-themed focus (flavour: never a real Rootspeech ability before `pq.druid` allows). **Links:** `pq.druid`; Greenoath schism.
+
+**sq.sibbelwood.05 — Leaf-Giving**
+- **Giver:** an elder, Corwin Aldermoss · **After:** `mq.a1.20`.
+- **Summary:** It is Corwin's day to walk into the Wood. He asks for an escort as far as the giving-tree, which is custom. Halfway there he asks, very quietly, whether you would mind walking a bit slower.
+- **Decision → flag:** `flag.sq.sibbelwood.corwin` (`given|turned_back|fled_with_hale`). Turning back shames his kin; fleeing makes him one of Hale's leavers. **Reward:** his walking-staff. **Links:** `mq.a1.21` sympathy; `mq.a1.31` (leavers).
+
+**sq.sibbelwood.06 — The Hollow that Hums**
+- **Giver:** found · **After:** `mq.a1.21`.
+- **Summary:** An enormous dead beech hums. Inside is a lore chamber: generations of leaf-given names, sung in rounds by something that is not quite the Wood. The hum is an inventory. **Elite:** `elite.hollow_that_hums` wakes if names are struck from the bark.
+- **Outcome / lore:** `lore.sibbelwood.the_round` — the Wood keeps count of its people the way a shepherd does. **Reward:** tuning-knot (trinket). **Links:** `sq.sibbelwood.08`.
+
+**sq.sibbelwood.07 — Brackenjaw**
+- **Giver:** Low Tarn hunters · **After:** `mq.a1.20`.
+- **Summary:** A beast is taking people off the paths. The hunters want it dead. Its kills are not random: every one had spoken, in the week before, of leaving the Wood. **Elite:** `elite.brackenjaw`.
+- **Decision → flag:** tell the hunters what the pattern is → `flag.sq.sibbelwood.cull_known` (bool). **Reward:** bracken-hide armour piece. **Links:** Hale's argument; `fq.greenoath`.
+
+**sq.sibbelwood.08 — Orchard Rows**
+- **Giver:** Hale Thornless · **After:** `.06` and `.07`.
+- **Summary:** Hale has walked the Wood's edge for ten years mapping the oldest groves against Old Ysmaric survey stones. From one high crag he shows you: the first villages are not scattered. They are in rows.
+- **Outcome / lore:** `lore.sibbelwood.orchard` — the Kindreds were *planted*. Who planted them, and what the harvest is, he cannot say. **Reward:** Hale's map (reveals all Age I Sibbelwood secrets). **Links:** tier-1 statement of Greenoath's hidden truth, as inference only.
+
+**sq.sibbelwood.09 — A Village Called**
+- **Giver:** self · **After:** `mq.a1.22`.
+- **Summary:** Try to recover the Unspoken Glade's name. A Moot tally-cord has a gap where a knot should be. A Tally-House debt-book in Port Vey has a page for a grove-village, with a balance, and no heading. You write down what you find; next day the page is blank and you cannot recall what you wrote.
+- **Outcome:** failure by design. **Reward:** a Blank Page (item; reserved for Age IV). **Links:** teaches CANON law 1 and 7 by play.
+
+### 4.4 The Saltwrit Mere — `sq.saltwrit_mere.*`
+
+**sq.saltwrit_mere.01 — Bosun Hake Many-Lives**
+- **Giver:** a deckhand of the *Patient Debt* · **After:** `mq.a1.25`.
+- **Summary:** Hake drank the sealed memories of six drowned shipmates "so they'd not be lost". He answers to seven names and the crew cannot tell which of him is giving orders. **Elite:** `elite.bosun_hake`.
+- **Decision → flag:** `flag.sq.saltwrit_mere.hake` (`slain|purged|crewed`). Purging returns six memory-salts to six families and leaves Hake alone in his head for the first time in years. **Reward:** bosun's call (party-wide utility trinket). **Links:** removes him from `mq.a1.27`.
+
+**sq.saltwrit_mere.02 — The Pearl-Eyed Notary**
+- **Giver:** widow Elowen Trask · **After:** `mq.a1.26`.
+- **Summary:** She sold her wedding day to pay a debt and the contract, notarised, says she sold her *marriage*. The Notary witnessed it by tasting it; his eyes have gone to pearl from forty years of other people's signings. He cannot be bribed, because he remembers every attempt. **Elite:** `elite.pearl_eyed_notary` (only if you break into the registry).
+- **Decision → flag:** `flag.sq.saltwrit_mere.trask` (`contract_voided|upheld|registry_broken`). **Reward:** notarial seal (lets you seal one bind-on-equip item as tradeable-to-party; cosmetic-neutral). **Links:** `fq.tallyhouses`.
+
+**sq.saltwrit_mere.03 — Mistress Quill-and-Brine**
+- **Giver:** the Salt Exchange assay office · **After:** `mq.a1.26`.
+- **Summary:** A forger is composing Thornwake memories and selling them as vintage. Buyers now remember heroic nights that never happened. Her workroom has a draft of *your* death, better than the real one. She is also the dealer in "old impressions" Wick's society writes to. **Elite:** `elite.mistress_quill_and_brine`.
+- **Decision → flag:** `flag.sq.saltwrit_mere.forger` (`slain|turned_in|patronised`). Offered: take the better death. → `flag.sq.saltwrit_mere.false_death_taken` (bool; the Ledger quietly declines to record it — law 11). **Reward:** forger's kit (re-roll one affix; rate-limited). **Links:** `sq.emberwick.03`.
+
+**sq.saltwrit_mere.04 — The Low-Tide Choirmaster**
+- **Giver:** Tidal Rite celebrant Sabelo Ferris · **After:** `mq.a1.28`.
+- **Summary:** At lowest ebb the Drowned Quarter sings: the Tidewife's grief, the League says. The choir is kept at strength by a choirmaster who has been inviting the bereaved down to "join their voices". **Elite:** `elite.low_tide_choirmaster`.
+- **Outcome / lore:** the song has words, if you take the salt first: one phrase, over and over, in Mereth Vey's voice — "*not butchered, not butchered, given*". **Reward:** tide-bell (summons low tide in the Quarter once per run). **Links:** `mq.a1.29`; CANON §4 (her reason for dissolving).
+
+**sq.saltwrit_mere.05 — Debts of the Dead**
+- **Giver:** a ten-year-old, Pia Lowe · **After:** `mq.a1.25`.
+- **Summary:** Her father pledged memories against a loan and drowned before delivery. League law says pledged memory is an asset; the House is entitled to collect it from his heir — from *her* memories of him.
+- **Decision → flag:** `flag.sq.saltwrit_mere.pia` (`paid_off|collected|substituted`). You may substitute a memory of your own (an Unrooted's memories are legally "unsecured" — the clerk is not sure they count as property). **Reward:** Ledger line; `rep.faction.tallyhouses` ±. **Links:** `flag.a1.memory_price` echo.
+
+**sq.saltwrit_mere.06 — The Patient Debt**
+- **Giver:** self (cargo ledger) · **After:** `mq.a1.27`.
+- **Summary:** Brine's private log runs to a year of entries in a hand that deteriorates, and then to entries she has had the cabin-boy write *for* her, describing the previous day so she can read it each morning. The last instruction to him: "If I ask who Mam was, say she was kind. I don't need more than that."
+- **Outcome / lore:** a portrait of the road to Hollow, and of one way to keep a self without a Ledger. **Reward:** the cabin-boy, Kit Marrack, comes to Emberwick. **Links:** Orrin's reaction: "A boy with a notebook. Well. It's not *nothing*."
+
+**sq.saltwrit_mere.07 — First Water**
+- **Giver:** celebrant Sabelo Ferris · **After:** `mq.a1.25`.
+- **Summary:** Take the Tidal Rite as a guest: drink, and dream someone else's day. Rooted guests dream a stranger's wedding or harvest. An Unrooted dreams something older and much larger walking into cold water, weeping, and choosing it.
+- **Outcome / lore:** `lore.mere.first_water` — a first-person fragment of the Dissolution. The celebrant is shaken: guests do not get *that* one. **Reward:** Rite-cup (flask cosmetic and a minor out-of-combat regen charm). **Links:** foreshadows `mq.a1.29`.
+
+**sq.saltwrit_mere.08 — Salt for Emberwick**
+- **Giver:** `npc.piero_lank` or the Salt Exchange · **After:** `sq.emberwick.05` and `mq.a1.26`.
+- **Summary:** The Thornwake lots Lank bought in Emberwick are warehoused here. They can be bought back as a block, burned, or left to market. Buying them back means carrying a town's worst night home in a strongbox and deciding who gets theirs returned.
+- **Decision → flag:** `flag.sq.saltwrit_mere.emberwick_lots` (`returned|burned|sold`). **Reward:** by branch; `returned` adds a hub scene in `mq.a1.31`. **Links:** `flag.sq.emberwick.lank`.
+
+**sq.saltwrit_mere.09 — The Woman Who Sold Tuesday**
+- **Giver:** Hesta Quillan, a dock-clerk · **After:** `mq.a1.25`.
+- **Summary:** She sells every Tuesday in advance to a collector, cheerfully, and has for nine years. She would like you to find out what she does on Tuesdays. (She visits a grave. She set it up this way on purpose.)
+- **Decision → flag:** tell her or not → `flag.sq.saltwrit_mere.tuesday_told` (bool). **Reward:** small; a kind Ledger line. **Links:** tonal relief; memory-as-mercy counterpoint to the Brimming.
+
+---
+
+## 5. World events, secret areas, lore chambers, dungeon narratives
+
+### 5.1 World events
+
+Server-scheduled, region-instanced, optional, repeatable; rewards are materials, reputation and cosmetics on a weekly cap. Each has a first-time narrative beat and then runs without dialogue.
+
+| id | Name | What happens | First-time beat | Reads / sets |
+|---|---|---|---|---|
+| `we.emberwick.01` | Palisade Alarm | A Briar bloom strikes a random wall section; hold three waves and burn the heart-stem. | Taught in `mq.a1.07`. | Frequency ↓ if `flag.sq.briarmarch.tam = rerouted`. |
+| `we.briarmarch.01` | Briar Bloom | A field erupts; cut out root-heads before a Tithe-bearer fills its basket with villagers. | A rescued farmer asks to be put back. | Sets a per-week "rescued" counter for Wakeful rep. |
+| `we.briarmarch.02` | Tithe Procession | Intercept a Thorn Vigil convoy of "willing pilgrims" on the Tithe Road. | Some pilgrims fight you. | Disabled for a week after `mq.a1.33`. |
+| `we.briarmarch.03` | Pollen Night | Gold pollen fog: enemies are hidden, friendly barks come from the hedges in familiar voices. | A voice uses your character's name. | Honey consumable from `sq.briarmarch.05` grants clear sight. |
+| `we.sibbelwood.01` | The Wood Walks | Paths rearrange mid-run; reach the moving waystone. | Taught in `mq.a1.19`. | — |
+| `we.sibbelwood.02` | Leaf-Fall Cull | The Wood hunts a party of leavers; escort or abandon. | Hale leads the party the first time. | Requires `flag.a1.moot_side ≠ greenoath` to see the escort variant. |
+| `we.sibbelwood.03` | Silence Spreading | A pale patch opens; audio drops; drive off the Hushed and plant rush-candles to mark the edge. | No bark. Nameplates blank. | Unlocks after `mq.a1.22`. The patch is never "cleansed", only marked. |
+| `we.saltwrit_mere.01` | Spring Tide of Voices | The Mere rises singing; Brine-drunk surge the Causeway. | The song is recognisably a lament. | — |
+| `we.saltwrit_mere.02` | Run on the Tally-House | A panic at the Salt Exchange; protect or loot depositors' strongboxes (party vote; no flag, rep only). | Triggered first after `mq.a1.30`. | `rep.faction.tallyhouses` ±. |
+| `we.saltwrit_mere.03` | Wreck-Light | Wreckers lure a salt-barge; fight on a sinking deck. | The barge's cargo is unlabelled memory. | — |
+
+### 5.2 Secret areas (launch)
+
+| Location id | Where | How found | What it holds |
+|---|---|---|---|
+| `loc.tithe_road_catacombs.unpaid_niche` | Catacombs, Ossuary Walk | Breakable wall behind the third lantern | A prepared, empty grave with a blank marker. After `sq.emberwick.09` it can be examined: the niche is sized for one, and cut very recently. Reserved for Age IV. |
+| `loc.caer_aldren.queens_garden` | Almoners' Gate postern | `sq.briarmarch.07` | The untouched garden; Iselde's letters. |
+| `loc.caer_aldren.nursery` | Inner city | Optional door in `mq.a1.14` | Tobren's room; the folded captain's cloak. |
+| `loc.under_vault.clerks_cell` | Off the Roll Room | Pull the one roll shelved out of sequence | A clerk's cot, an ink-well still wet, a stool worn by long use. No name anywhere. (Ladder step 1 texture; do not caption.) |
+| `loc.sibbelwood.seventh_stone` | Low Tarn bounds | `sq.sibbelwood.02` | The cradle-board. |
+| `loc.sibbelwood.crag_of_rows` | Above the Eaves | `sq.sibbelwood.08` | The orchard view. |
+| `loc.port_vey.forgers_loft` | Memory market roofs | `sq.saltwrit_mere.03` | Drafts of invented memories, including yours. |
+| `loc.port_vey.first_cup` | Drowned Quarter, lowest ebb only | Tide-bell from `sq.saltwrit_mere.04` | The League founders' cup, and a tally of everyone who has ever drunk from the Mere, begun in one hand and continued in hundreds. |
+
+### 5.3 Lore chambers (procedural-dungeon room type, hand-authored content)
+
+Lore chambers are non-combat rooms injected into dungeon runs from a region pool; each run draws one the party has not all seen.
+
+- **Briarmarch pool:** the Roll Room annexe (a famine-year roll); the Vigil chapter-house oath wall (three clauses, with a fourth line chiselled away); a marcher lord's letter refusing to send "pilgrims" and the dated order replacing him; the Founder's-oak ring-count; a hedge with a recognisable face and a villager's chalked name below it.
+- **Sibbelwood pool:** a giving-tree with shoes left at its foot, sorted by size; a Grove-Mother's grafting tally; an Ysmaric survey stone; a hollow where the Wood has grown around a Canopy missionary's bell without touching it; a pale ring of mushrooms that makes no sound when stepped on.
+- **Saltwrit Mere pool:** a sealed-contract vault where you may taste one signing; a wall of pledged-memory tags; the Dissolution frieze (smaller copy); a child's first-salt cup; a ledger of people who sold their own names (the entries are numbers).
+
+### 5.4 Launch dungeons and their narratives
+
+| Dungeon | Region | Narrative purpose | Boss(es) |
+|---|---|---|---|
+| **Tithe Road Catacombs** | Briarmarch | Your grave. The Sexton's unfinished count. The burials paid in advance. | `boss.sexton` |
+| **Harrow Cross Gaol** | Briarmarch | Where the Tithe got its "persons the Crown can spare" (`sq.briarmarch.06`). Cells with tally-marks that stop on the same day. | elite rotation |
+| **Caer Aldren — Outer Wards** | Briarmarch | A garrison still on duty. Watch-rotas kept to the hour for a year. | `elite.ser_wymond`, `boss.gate_thorn` |
+| **The Tithe-Barn Cellars** | Briarmarch | The Communion's early days: the first willing, their letters home. | `boss.first_pricked` (gated; see `BOSS_BIBLE.md`) |
+| **The Under-Vault** | Briarmarch | The Tithe as an institution: stair, office, well. | `boss.rooted_king` |
+| **Low Tarn Hollows** | Sibbelwood | What the Wood does with the leaf-given. | `boss.leaf_given_host` |
+| **The Grafting-House** | Sibbelwood | Maedra's forty years of work, and its first subject. | `boss.grove_mother` |
+| **The Heartgrove** | Sibbelwood | A god trying to stay small. | `boss.thousand_leaf_choir` |
+| **The Unspoken Glade** | Sibbelwood | Not a dungeon in Age I: a short, fixed, silent space. It becomes one in Age IV. | none |
+| **The *Patient Debt*** | Saltwrit Mere | An Unrooted who made a different bargain with forgetting. | `boss.undrowned` |
+| **The Drowned Quarter** | Saltwrit Mere | The League's founding and what it drank. Tide-timer mechanics. | `boss.auditor_of_tides` |
+| **Cistern of Tallies** | Saltwrit Mere | One woman with too many people in her. | `boss.the_brimming` |
+| **The Tithing Field** | Emberwick | Staged finale instance. | Edmund Crayle; `boss.thornling_prince` only on paths defined in `BOSS_BIBLE.md` |
+
+Procedural endgame variants of each (difficulty tiers) reuse the room sets with shuffled encounters and one lore chamber per run; their framing device is the Ledger: "Orrin asks you to go back and make sure he has it right."
+
+---
+
+## 6. Faction and personal questline integration points
+
+### 6.1 Faction questlines (`fq.*`) — bodies owned by `FACTIONS_AND_RELIGIONS.md`
+
+| Faction id | First step unlocks at | Main-quest hooks this document provides | Flags it should read |
+|---|---|---|---|
+| `fq.wakeful` | `mq.a1.07` | Palisade defence; Pike; muster roll; the finale's order of battle. | `flag.a1.roake_first_answer`, `flag.a1.emberwick_told_root`, `flag.sq.emberwick.pike` |
+| `fq.briarsworn` | `mq.a1.11` (if not `attacked`) | Harrowfield; Agnes; Sister Oda; Ruth and Nell; Tobren `rooted` ending. | `flag.a1.agnes_parley`, `flag.a1.harrowfield`, `flag.sq.emberwick.nell`, `flag.a1.tobren_fate` |
+| `fq.aldervane` | `mq.a1.18` (Dame Petra Hallow) | The rolls; the Silence; Iselde's garden; the closed-hand device. | `flag.a1.tithe_rolls`, `flag.a1.emberwick_told_root`, `flag.sq.briarmarch.iselde_letters`, `flag.a1.tobren_fate` |
+| `fq.canopy` | `mq.a1.07` (via Emeric) | The cold lamp; holy root; the frieze. Canopy response to rumours from the Mere. | `flag.a1.emeric_faith`, `flag.a1.emeric_departs`, `flag.a1.emberwick_told_root` |
+| `fq.greenoath` | `mq.a1.21` | The Moot; the cull; orchard rows; Maedra's fate. | `flag.a1.moot_side`, `flag.a1.maedra`, `flag.a1.tarnwatch_hart`, `flag.sq.sibbelwood.cull_known` |
+| `fq.tallyhouses` | `mq.a1.25` | Lank's letter and debt; the Marlo succession; Emberwick lots. | `flag.a1.lank_letter`, `flag.a1.marlo_ledger`, `flag.sq.emberwick.lank`, `flag.sq.saltwrit_mere.emberwick_lots` |
+| `fq.marginalia` | `sq.emberwick.02` | *The Same Hand*; the scraped heading; the forger-dealer. | `flag.sq.emberwick.wick_exposed`, `flag.sq.emberwick.wick_rubbing_sent`, `flag.a1.coda_page` |
+| `fq.lastaxe` | after `mq.a1.18` if `flag.a1.emberwick_told_root = told`; otherwise after `mq.a1.34` | A recruiter arrives in Emberwick once the root's nature is public. One step only in Age I. | `flag.a1.emberwick_told_root` |
+| `fq.vigil` | — | Not joinable. Ser Wymond is the only friendly contact. | `flag.a1.wymond` |
+| `fq.quietists` | — | Not present in Age I beyond the grey pilgrim. No quest, no name. | `flag.a1.entered_unspoken_glade` (Age IV) |
+| `fq.lectorate`, `fq.redmoot`, `fq.nineanvils` | — | Post-launch. | — |
+
+Rule: Age I never forces a faction allegiance. Standing with one may cool another; the only hard locks are `flag.a1.agnes_parley = attacked` (Communion) and the Greenoath/leavers fork.
+
+### 6.2 Personal questlines (`pq.<class>.*`) — bodies owned by `CHARACTER_BIBLE.md`
+
+Each class chain has integration *slots* in the main quest. A slot is a place where the main quest guarantees a location, an object or an NPC line the personal chain can attach to. Slots fire only for the owning class; nothing in a slot is required to complete the main quest.
+
+| Slot | Main quest | Warden | Druid | Ravager | Necromancer |
+|---|---|---|---|---|---|
+| S1 Waking | `mq.a1.01`, `.04` | marker: "No one came for her" | marker names her grove | marker has a cart number, not a clan | marker gives his title, struck through |
+| S2 Recognition | `mq.a1.05`–`.08` | Roake served under a Vigil officer she half-recalls | Hale knows the name Fenmoor | Wakeful northerners know the word *Oathless* | Wick knows his monograph; Emeric knows his reputation |
+| S3 The road | `mq.a1.09` | the Vigil seal on the waybills | Briar growth is *directed* — she can read which way | **his own manacles** | he can read the last minutes of a dead prisoner |
+| S4 The hill | `mq.a1.12`–`.14` | Wymond; Penn's line; Crayle's "Maelis" | the blossom is all one plant | Crayle's "your mother's—" | court dead can be read: the King went down willingly |
+| S5 Below | `mq.a1.15`–`.17` | the song on the stair; the last door; the King's "you brought him" | the root answers Greenspeech — *up*, like a leaf | his name on a roll; the King's "another boy" | the rolls as an index; the root as a *reader* (he must not yet say of what) |
+| S6 The Wood | `mq.a1.19`–`.24` | Tobren's cloak-pin at Low Tarn | home; Maedra; the grafting record; the Choir's "little piece" | the Hunger is quiet in the Wood, and he sleeps | leaf-given records are unusually *thin* — much-read |
+| S7 The market | `mq.a1.26` | the stair, seen from above | the ground answering first | the manifest order | his daughter's face, for sale |
+| S8 The finale | `mq.a1.31`–`.33` | Crayle's confession; the new oath | Tobren carries Wood-stock: kin of a kind | Tobren is an Aldervane boy in chains of another sort *(he does not know why this is unbearable)* | a letter left for him in Port Vey, in a child's hand |
+
+**Reveal discipline per class at end of Age I:** Warden knows what she did (tier 1, complete). Druid knows she was grafted and that the ground answered first; she does **not** know the seed was Sibbeleth's own, beyond the Choir's phrase. Ravager knows he was specifically marked for the Tithe by the closed hand; he does **not** know his parentage. Necromancer knows Linnet is abroad and sold him his own memory; he does **not** know she was made from him — he believes he has simply forgotten, as the Unrooted do.
+
+---
+
+## 7. Decision / consequence register
+
+Every persistent flag introduced by this document. `P` = personal decision, `Y` = party decision, `S` = state (set by progress, not chosen). All are character scope unless noted. Tier is the reveal tier of the flag's *meaning*.
+
+### 7.1 Main campaign flags
+
+| Flag | Type / values | Kind | Set by | Expected readers (Age I) | Expected readers (later Ages) |
+|---|---|---|---|---|---|
+| `flag.a1.sexton_laid_down` | bool | S | `mq.a1.03` | `mq.a1.04`, Orrin idle lines | IV — the Catacombs revisited |
+| `flag.a1.grave_marker` | `rubbing\|broken\|left` | P | `mq.a1.04` | Orrin; `pq.*` S1 | IV — the Remembered reference your marker; V |
+| `flag.a1.roake_first_answer` | `truth\|lie\|silence` | P | `mq.a1.05` | `fq.wakeful`, `mq.a1.31` | II — Roake's trust when Orrin is questioned |
+| `flag.a1.has_ledger` | bool | S | `mq.a1.06` | UI; all `ledger` effects | — |
+| `flag.a1.emeric_knows_unrooted` | bool | P | `mq.a1.08` | `sq.emberwick.04` | III |
+| `flag.a1.tithe_prisoners` | `freed\|left\|carried` | Y | `mq.a1.09` | Ruth/Brenna scene; `fq.wakeful` | II — a survivor testifies (if `carried`) |
+| `flag.a1.harrowfield` | `broken\|permitted\|stood_in` | Y | `mq.a1.10` | `mq.a1.31`, `fq.briarsworn`, `sq.briarmarch.09` | IV — Harrowfield altered |
+| `flag.a1.agnes_parley` | `heard\|refused\|attacked` | P | `mq.a1.11` | `fq.briarsworn`, `mq.a1.31` | II, V — the Communion's stance on the endings |
+| `flag.a1.wymond` | `slain\|yielded` | Y | `mq.a1.12` | `sq.briarmarch.03`, `mq.a1.32` | II — Vigil remnant leadership |
+| `flag.a1.gate_open` | bool | S | `mq.a1.13` | fast travel | — |
+| `flag.a1.crayle_first_words` | `defiance\|question\|silence` | P | `mq.a1.14` | `mq.a1.33` | — |
+| `flag.a1.tithe_rolls` | `to_iselde\|to_wakeful\|to_wick\|burned` | Y | `mq.a1.16` | `mq.a1.18`, `mq.a1.31`, `sq.emberwick.01–02`, `fq.aldervane` | II — Marr's leverage; III — evidence before the Canopy; `burned` removes a proof others must replace |
+| `flag.a1.rooted_king_dead` | bool | S | `mq.a1.17` | world state | II — succession |
+| `flag.a1.emberwick_told_root` | `told\|kept_silence` | P+Y | `mq.a1.18` | `mq.a1.31`, `fq.canopy`, `fq.aldervane`, `fq.lastaxe`, Emeric | II — Court debt; III — whether Aurenhold already hunts you |
+| `flag.a1.tarnwatch_hart` | `slain\|spared` | Y | `mq.a1.20` / `sq.sibbelwood.02` | Low Tarn state, `fq.greenoath` | IV — Low Tarn's fate |
+| `flag.a1.moot_side` | `greenoath\|leavers\|neither` | Y | `mq.a1.21` | `mq.a1.23`, `mq.a1.31`, `fq.greenoath` | II+ — the Kindred diaspora |
+| `flag.a1.entered_unspoken_glade` | bool | S | `mq.a1.22` | Orrin; `we.sibbelwood.03` | IV — Quietists; the Whistle |
+| `flag.a1.maedra` | `slain\|spared` | Y | `mq.a1.23` | `mq.a1.31`, `pq.druid` | II–III — the only living grafter |
+| `flag.a1.choir_scattered` | bool | S | `mq.a1.24` | world state | IV — Sibbeleth's later waking |
+| `flag.a1.lank_letter` | `paid\|indebted\|leveraged` | P | `mq.a1.25` | `fq.tallyhouses` | II |
+| `flag.a1.memory_price` | `coin\|own_memory\|stolen` | P | `mq.a1.26` | `sq.saltwrit_mere.05`, Port Vey law state | IV — what the Remembered have that you do not |
+| `flag.a1.brine_met` | bool | S | `mq.a1.27` | `sq.saltwrit_mere.06` | II+ — Brine's return |
+| `flag.a1.brimming_dead` | bool | S | `mq.a1.29` | world state | II — League politics |
+| `flag.a1.emeric_told_mere` | bool | P | `mq.a1.30` | `sq.emberwick.04` | III |
+| `flag.a1.marlo_ledger` | `exchange\|lank\|kept` | Y | `mq.a1.30` | `mq.a1.31`, `fq.tallyhouses` | II — who runs Port Vey |
+| `flag.a1.allies` | set of `harrowfield\|communion\|greenoath\|leavers\|tallyhouses\|court` | S | `mq.a1.31` | `mq.a1.32`, epilogue | II — who is owed |
+| `flag.a1.emberwick_losses` | `light\|heavy` | S | `mq.a1.32` | epilogue tableau | II — hub population dressing |
+| `flag.a1.tobren_fate` | `freed\|rooted\|given_to_wood\|mercy` | Y | `mq.a1.33` | epilogue; all `fq.*` | **II–V.** Succession (II); Briar saint or Wood-ward (III–IV); `mercy` → his record among the Remembered (IV); ending availability (V) |
+| `flag.a1.coda_page` | `shown_to_wick\|kept\|confronted_orrin` | P | `mq.a1.34` | — | II — opening state of *The Same Hand* and Orrin's manner |
+| `flag.account.a1_complete` | bool (account) | S | `mq.a1.34` | endgame unlock, alt-character skip options | — |
+| `flag.a1.emeric_faith` | `firm\|shaken\|told_all` | S (derived) | `sq.emberwick.04` | Emeric dialogue | III — his role (ally, martyr, or antagonist's instrument) |
+| `flag.a1.emeric_departs` | bool | P | `sq.emberwick.04` | hub population | III — where he is found |
+
+### 7.2 Side-quest flags
+
+| Flag | Values | Set by | Later readers |
+|---|---|---|---|
+| `flag.sq.emberwick.wick_exposed` | bool | `sq.emberwick.01` | II — whether Orrin has been "helping" Wick |
+| `flag.sq.emberwick.wick_rubbing_sent` | bool | `sq.emberwick.02` | `fq.marginalia`; III |
+| `flag.sq.emberwick.lank` | `exposed\|partnered\|bought_back` | `sq.emberwick.05` | `mq.a1.25`, `sq.saltwrit_mere.08` |
+| `flag.sq.emberwick.nell` | `brought_out\|left\|ruth_returns` | `sq.emberwick.06` | `fq.briarsworn`; II |
+| `flag.sq.emberwick.pike` | `kept\|ended` | `sq.emberwick.07` | IV — the Hollow question |
+| `flag.sq.briarmarch.tam` | `slain\|left\|rerouted` | `sq.briarmarch.01` | `we.*` tuning; IV |
+| `flag.sq.briarmarch.oda` | `slain\|warned_refugees\|let_be` | `sq.briarmarch.02` | `fq.briarsworn`, `fq.canopy` |
+| `flag.sq.briarmarch.mercy` | `slain\|calmed` | `sq.briarmarch.04` | hub dressing |
+| `flag.sq.briarmarch.jory` | `slain\|left\|brought_home` | `sq.briarmarch.05` | Brenna's dialogue and tier |
+| `flag.sq.briarmarch.iselde_letters` | `taken\|left\|returned_to_iselde` | `sq.briarmarch.07` | `pq.warden`; II — Iselde's trust |
+| `flag.sq.briarmarch.harrowfield_knows` | bool | `sq.briarmarch.09` | `mq.a1.31` |
+| `flag.sq.sibbelwood.rushlight` | `slain\|led_back\|listened` | `sq.sibbelwood.01` | Leaf-Given Host barks |
+| `flag.sq.sibbelwood.senna` | `slain\|silenced\|told_truth` | `sq.sibbelwood.04` | `pq.druid`; II |
+| `flag.sq.sibbelwood.corwin` | `given\|turned_back\|fled_with_hale` | `sq.sibbelwood.05` | leavers roster |
+| `flag.sq.sibbelwood.cull_known` | bool | `sq.sibbelwood.07` | `fq.greenoath` |
+| `flag.sq.saltwrit_mere.hake` | `slain\|purged\|crewed` | `sq.saltwrit_mere.01` | `mq.a1.27` |
+| `flag.sq.saltwrit_mere.trask` | `contract_voided\|upheld\|registry_broken` | `sq.saltwrit_mere.02` | `fq.tallyhouses` |
+| `flag.sq.saltwrit_mere.forger` | `slain\|turned_in\|patronised` | `sq.saltwrit_mere.03` | `fq.marginalia`; II — source of Kesh rubbings |
+| `flag.sq.saltwrit_mere.false_death_taken` | bool | `sq.saltwrit_mere.03` | IV — you hold a memory the Remembered cannot match |
+| `flag.sq.saltwrit_mere.pia` | `paid_off\|collected\|substituted` | `sq.saltwrit_mere.05` | hub dressing |
+| `flag.sq.saltwrit_mere.emberwick_lots` | `returned\|burned\|sold` | `sq.saltwrit_mere.08` | `mq.a1.31` |
+| `flag.sq.saltwrit_mere.tuesday_told` | bool | `sq.saltwrit_mere.09` | — (flavour; recorded for a Ledger line) |
+
+### 7.3 Flags owned elsewhere but set from slots here
+
+`flag.<class>.death_memory_taken` (`mq.a1.26`), `flag.warden.new_oath` (`mq.a1.33`) — defined in `CHARACTER_BIBLE.md`.
+
+### 7.4 Register rules
+
+1. A flag is not shippable without at least one **reader** — in shipped content or in this register's "later Ages" column with an owner.
+2. Party decisions (`Y`) are limited to **twelve** in Age I (currently eleven plus the shared half of `emberwick_told_root`). Adding one requires removing one.
+3. `flag.a1.tobren_fate` is the only Age I decision that later Ages must branch *structure* on; all others branch dialogue, presence and tone. Later content must support all four values indefinitely.
+4. No flag may encode a tier-2+ fact in its id or values (ids are visible in tooling and can leak).
+
+---
+
+## 8. Future arcs — Ages II–V (outline only; **not in launch scope**)
+
+> Direction for continuity and hook-planting. Nothing below is committed scope, and none of it may be foreshadowed beyond the hooks listed in `mq.a1.34`.
+
+### Age II — The Forgotten Thrones (`mq.a2.*`) · Regions: Glass Barrens of Kesh-Amaruth, Karrowmark
+
+1. *The Hand in the Stone* — the Kesh inscription draws Wick, the Marginalia and the Court-in-Exile south for different reasons.
+2. *A Regent and Her Chancellor* — Hallowmere Keep; the succession after Aldric; Ludovic Marr as indispensable servant. The closed hand is his office's seal.
+3. *The Kingdom of One Name* — the Glass Barrens: a country where every monument names one man and nobody can name anyone else. The Vizier's Empty Robe.
+4. *North* — Karrowmark; the Thaneswar's wreckage; Gorrim Harrow, the Salt-Host; Vara Harrow.
+5. *The Red Moot* — Vorga Redmaw is feeding the Inheritance. Karrowmark's account of the Fellwar.
+6. *What Kesh Bought* — Othmar Kesh, the One Name. His ritual gave a whole people to the Grain so that one name would be all that was kept.
+7. *The Quiet Hand* — Marr means to do the same for Veldrenn with its refugees. Ravager's parentage lands here. Confrontation with Marr.
+- **Core revelation:** thrones are built on erased records; someone has been keeping them. *The Same Hand* (ladder step 3).
+- **Reads from Age I:** `tobren_fate`, `tithe_rolls`, `emberwick_told_root`, `coda_page`, `marlo_ledger`, `iselde_letters`.
+
+### Age III — The Godless Covenant (`mq.a3.*`) · Regions: Aurenhold, Vessarine
+
+1. *The Cold Lamps* — miracles fail in public. Emeric at Aurenhold (state by `emeric_faith`).
+2. *City of Indices* — Vessarine; the Lectorate; the Marginalia named and entered; Perpetua Sorn.
+3. *The Lamplit* — the Canopy hunts what you know. Clothilde Marne.
+4. *The Gilded Ossuary* — the Reliquarists; Benedek Soule, the Marrow-Miner.
+5. *Loom-Eyed* — Tessaly's Great Index; her murder; what she had indexed (ladder step 4). The question of who killed her is sharpened, not closed.
+6. *The Hierophant's Mercy* — Seraphine Vauclaire; Aurenthal's Husk.
+7. *The Letters of the Unwept* — the Vhalic account; paradise is a larder. The Abbot of No Name steps forward.
+- **Core revelation:** deicide; the Grain.
+
+### Age IV — The Hollowing (`mq.a4.*`) · Regions: Kharn Dorrach; altered Briarmarch, Sibbelwood, Mere
+
+1. *The Silent Gallery* — the Nine Anvils' seals fail. Gallery-Warden Hod the Unheard.
+2. *What We Called It* — Age I regions revisited, Hush-altered; quests whose givers do not remember giving them. The Soundless Whistle, the Blank Page, the Unpaid Niche pay off.
+3. *The Remembered* — your own record, sent back whole. Each class meets the self that was kept.
+4. *No Foundations* — the Ledgerhouse; the Page Who Reads Ahead (ladder step 5).
+5. *The Abbot's Argument* — Vhal as antagonist and as the only one telling the truth.
+6. *The Last Axe* — Bodrek Gant makes his attempt.
+- **Core revelation:** the Hush is healing; the "corruption" was always two things.
+
+### Age V — The Unrooted (`mq.a5.*`) · Region: the Underroot
+
+1. *Convergence* — every faction's final position, by accumulated flags.
+2. *Down* — the descent. Class resolutions.
+3. *The Kernel* — Orrin, entire (ladder step 6).
+4. *The Choice* — Keep the Root · Unroot · The Stillness · (hidden) The Graft; class-personal variants.
+- Ending availability and requirements are owned by a future revision of `MASTER_DESIGN_DOCUMENT.md` and `NARRATIVE_CONTINUITY.md`.
+
+---
+
+## 9. Pacing, playtime and anti-grind principles
+
+### 9.1 Estimates (design targets, to be validated by playtest — not promises)
+
+| Segment | Critical path | With side content |
+|---|---|---|
+| Ch. 1 The Man Who Buried You | 45–60 min | 1 h |
+| Ch. 2 Emberwick | 1.5–2 h | 4 h |
+| Ch. 3 The Crown of Thorns | 3–4 h | 7 h |
+| Ch. 4 The Under-Vault | 2.5–3 h | 4 h |
+| Ch. 5 The Thousand-Leaf | 4–5 h | 9 h |
+| Ch. 6 Salt and Memory | 4–5 h | 9 h |
+| Ch. 7 The Wake | 2–2.5 h | 3 h |
+| **Age I total** | **≈ 18–22 h** | **≈ 35–40 h** |
+
+One class replay with a different personal chain and decisions: ≈ 12–15 h with account-level skips (below). Four classes: roughly 70–90 hours of authored content before endgame.
+
+### 9.2 Session shape
+
+- Quests are cut for **20–40 minute sessions**: every main quest ends at a checkpoint with a Ledger entry.
+- Co-op is drop-in at checkpoint boundaries. No main quest requires a party; every main quest scales for four.
+- Travel friction falls as knowledge rises: fast-travel points, hedge-paths, Hale's map.
+
+### 9.3 Anti-grind principles (binding on quest design)
+
+1. **No kill-count gates on the critical path.** `kill` objectives above 12 need a narrative reason in the summary.
+2. **No level gates that the critical path cannot satisfy.** A player doing only main quests is on-level for the next main quest.
+3. **No fetch quests.** A `collect`/`deliver` objective must change someone's situation or the player's understanding.
+4. **No time-gated story.** World events and seasonal content may be scheduled; campaign quests never wait for a calendar. Daily/weekly caps apply only to repeatable rewards.
+5. **Repeatables are framed honestly** as repeatables (the "second telling"), with capped rewards, and are never required for story.
+6. **Alt-friendly:** after `flag.account.a1_complete`, new characters may skip Chapter 1's tutorial stages and start with fast-travel points revealed; decisions are never skipped or inherited.
+7. **Endgame unlock (after `mq.a1.34`)** introduces *mechanics*, not multipliers: dungeon tiers add room types, modifiers and elite combinations; named-boss hunting; reputation; collections. (System detail: `MASTER_DESIGN_DOCUMENT.md`.)
+8. **Missable is acceptable; unknowable is not.** Optional discoveries can be missed, but the Ledger keeps a discreet count per region ("there is more here than I have written") so curiosity has a signal.
+9. **Respect the reader.** No lore dump exceeds 120 words on screen at once. Long documents are split into found pages.
+
+---
+
+## 10. Names introduced in this document
+
+Not present in `CANON_CORE.md`; minor unless noted. All are subject to the continuity ledger.
+
+**People:** Ansel Pike (Wakeful sergeant, Hollow) · Reeve Alys Cotter (Harrowfield) · Dame Petra Hallow (envoy of the Court-in-Exile) · Orrish Tarn (grove-elder, Low Tarn; id `npc.orrish_tarn`) · Marta Dunn (refugee) · Nell (Sister Penitent Ruth's daughter) · Davy Rook (Wakeful quartermaster) · Ivo Reedmere (Greenoath warden) · Corwin Aldermoss (Kindred elder) · Elowen Trask (Port Vey widow) · Sabelo Ferris (Tidal Rite celebrant) · Pia Lowe (child debtor) · Kit Marrack (cabin-boy) · Hesta Quillan (dock-clerk). Jory is stated here to be Brenna Colt's brother.
+
+**Places / location ids (`loc.*` is a proposed id prefix):** Tithe Road Catacombs sub-areas (Lower Loculi, Ossuary Walk, Pilgrims' Rest, Sexton's Cut, Last Row, Unpaid Niche) · Emberwick sub-areas (South Gate, Market Cross, Ledgerhouse, North Palisade, Cooper's Yard, Chapel Tent, Tally Stall, Tithing Field) · Harrowfield's Tithe-Barn and Threshing Floor · Harrow Cross Gaol · Caer Aldren sub-areas (Outer Wards, Ward-Road, Almoners' Gate, Great Gate, Inner City, Throne Hall, Nursery, Queen's Garden, Founder's Oak) · Under-Vault sub-areas (Pilgrim Stair, Landing of the Blood, Roll Room, Clerk's Cell, the Well) · Sibbelwood sub-areas (the Eaves, the Green Road, Low Tarn bounds, Seventh Stone, Moot of Hollows site, Heartgrove, Grafting-House, Crag of Rows) · Port Vey sub-areas (Customs Stair, Salt Exchange, Memory Market, Low Harbour, Drowned Quarter, Cistern of Tallies, the Brim, Forger's Loft, First Cup) · the Causeway · Hallowmere Keep (seat of the Court-in-Exile — **needs confirmation by `WORLD_BIBLE.md`**).
+
+**Things / terms:** the Ledger's "pre-written entries" budget · the *Patient Debt* (ship) · House of Marlo (Corenza Marlo's Tally-House) · Saint's-light (relic lamp) · the closed-hand device (seal; tier-2 meaning) · Soundless Whistle, Blank Page (reserved items) · "second telling" (repeatable-run framing) · Onlooker/Guest roles (co-op UI terms; "Onlooker" chosen to avoid colliding with the canon term "the Witness").
+
+**Id prefixes proposed:** `loc.*`, `jrn.*`, `enc.*` (encounters), `rt.*` (reward tables), `flag.sq.*`, `flag.account.*`.
+
+**Decision defined here that sibling documents must match:** `flag.a1.tobren_fate` values `freed | rooted | given_to_wood | mercy`; `flag.a1.maedra`, `flag.a1.tarnwatch_hart`, `flag.a1.wymond` spare/slay outcomes; Tamsin Brine survives her Age I encounter.
