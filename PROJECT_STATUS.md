@@ -15,6 +15,12 @@ pnpm e2e            # browser tests (starts the dev server itself)
 
 Development URL options: `?seed=N` fixed dungeon · `?arena=boss` start in the boss arena · `?skip` skip title and cutscenes · `?autopilot&speed=8` let the scripted bot play (dev builds only).
 
+## Live build
+
+Every push to this branch (or `main`) builds the client and publishes it to the `gh-pages` branch (`.github/workflows/pages.yml`). GitHub Pages must be switched on once by the repository owner: Settings → Pages → Source "Deploy from a branch" → `gh-pages` / root. Address: `https://alrightansh.github.io/gamedev/` (`?rig` shows the animation sheet). CI on GitHub passes as of the zod upgrade.
+
+Since the report below: characters use a procedural 8-direction rig (idle, battle, run, attack) in place of static figures; phone layout and touch controls added (verified on emulated iPhones only, not on a device).
+
 ## Phase 1 report
 
 ### Work completed
@@ -54,7 +60,7 @@ See `docs/adr/0009-phase-1-implementation-deviations.md`. In short: plain-struct
 | Browser e2e (5) | Pass — opening cutscene and movement; skip and boss introduction; bot reaches the boss; boss kill → headboard → end card; Node/Chromium hash parity |
 | Lint, typecheck, production build | Pass |
 
-The CI workflow has not yet run on GitHub; it is unverified there.
+CI now passes on GitHub (lint, typecheck, tests, content validation, build, audit, browser tests).
 
 ### Deviations from the boss acceptance criteria
 
