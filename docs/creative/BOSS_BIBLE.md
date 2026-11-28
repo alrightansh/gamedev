@@ -1101,7 +1101,7 @@ He **is** it. Law 11 binds him: he cannot lie in writing. He omits; he writes ah
 |---|---|---|---|
 | 0 | I | He is the kindest person in the hub. The journal UI is his hand. | Nothing. |
 | 1 | I | Rarely, a Ledger entry appears for an objective a moment *before* completion; the game never comments. He was on a stool at the Tithing Field. The sealed consignment "for E." | NPCs: "the Clerk's a marvel." |
-| 2 | I finale | The pre-dated page. Its hand matches the founding tithe-stela and (Age II) a Kesh inscription. | Orrin: "I must have got ahead of myself." |
+| 2 | I finale | The pre-dated page. Its hand matches a 600-year-old Kesh inscription (a rubbing in Wick's keeping) — and, for those who looked, the founding tithe-stela. | Orrin: "I must have got ahead of myself." |
 | 3 | II | Wick's *The Same Hand*: samples across four millennia. Marr's quill-letters. The vizier's dustless desk. | Wick: "It's not a *school* of handwriting. It's a hand." |
 | 4 | III | Tessaly's index had an entry for him; the page is cut out. The scribe at Aurenthal's feet. The Covenant's minute-clerk. | Marginalia name "the Witness". |
 | 5 | IV | The Remembered speak in his phrases. The Ledgerhouse has no foundations in the Grain (Necromancer/Druid can perceive). The Ledger keeps two entries. | Vhal: "You have been living in his margin." |
@@ -1139,3 +1139,621 @@ No loot table. Each ending grants one account-wide keepsake and a Ledger state:
 The Ledger (everything, always) · the founding tithe-stela · the Kesh vizier's desk · Marr's letters · Wick's samples · Tessaly's cut index page · the Covenant minute-book · Vhal · the Remembered's diction · Sibbeleth's "It reads us" · the Necromancer's second descent · and, retroactively, every journal entry the player has read since the first hour.
 
 ---
+
+## 6. Secondary bosses
+
+### 6.1 Brother-Sexton Hollin Marsh — the Sexton of Thorns            id: `boss.sexton`
+
+**Region:** Briarmarch — Tithe Road Catacombs, the Unconsecrated Row · **Age I, chapter 1** · **PHASE 1 PROTOTYPE BOSS — implementation-ready** · Party 1–4 (prototype: solo Warden)
+
+#### Identity
+- **Full name:** Hollin Marsh; in religion, Brother-Sexton Hollin of Saint Edrec's.
+- **Titles:** Sexton of Saint Edrec's Chapel; *the Sexton of Thorns*; to the Wakeful, "Old Dig".
+- **Original identity:** A lay brother of the Canopy, sixty-eight, gravedigger on the Tithe Road for forty years. Not learned, not brave, not important. He buried the poor for nothing and the rich for what they would give, and he never once put two strangers in one grave.
+- **Physical description:** A big, stooped man in a sexton's leather apron and a rotted grey habit. Briar has come up through him the way it comes up through a neglected plot: thorn-canes through the back and shoulders, forming a hunched bower over his head, hung with small paper **grave-tags** on string that flutter as he moves. Hands like spades; and a spade — long-handled, iron-shod, the blade worn to a crescent — that he has not put down in a year. A hand-bell at his belt. His face is intact, tired and apologetic. He is the first Briar-taken *person* the player sees clearly, and he should look like someone's grandfather.
+
+#### History
+- **Background:** On the Thornwake the dead came down the Tithe Road faster than anyone could count. The chaplain fled. Marsh stayed and dug. On the third day a man in Vigil plate rode up with four bodies on a cart — a knight, a wood-witch, a northerner in chains, a scholar — paid in good coin for four proper plots "with names", and rode away. (Crayle. The Sexton never knew the name.) He buried them in the Unconsecrated Row because the consecrated ground was full. Then he went on digging, because there was no one else, and the Briar came up through the churned earth and through him, and he went on digging. A year on he is still at it. The Briar has an excellent use for a man who puts things in the ground.
+- **Family & relationships:** Wife **Nell Marsh**, d. 1,170, buried in the consecrated yard — the first grave he ever dug that he wept over; he tends it still. No children. **Father Emeric Holloway** was his chaplain's successor and thinks him dead. He knew the four player characters only as bodies; he washed them.
+- **Affiliations:** `faction.canopy` (lay brother).
+
+#### Mind
+- **Motivation:** Everyone gets a grave. Everyone gets a name on it. Nobody is left lying.
+- **Personal tragedy:** He is the last decent act of a fallen kingdom, performed on and on by a man who can no longer stop, in the service of a thing that is using his decency to stock its larder.
+- **Why an enemy:** The player has climbed out of one of his graves. In forty years no one has ever done that. To him it is the one unbearable disorder — a plot *emptied* — and he will, gently, put it right.
+- **Why justified:** "It's not *right*, lying about unburied. I'll not have it. I've never left a soul above ground and I'll not start with you."
+
+#### The Tree
+- **World Tree:** A believer in the simple version: the dead go up into the Canopy; the body goes down to the Mother. He helps with the second part.
+- **Corruption:** Briar-taken slowly, by habit rather than violence. Law 7: he is being kept, and so is everyone he buries; every grave he digs is a small tithe. He does not know. His graves are, from the Tree's side, *plantings*.
+
+#### Voice
+*Slow rural Veldrenn; kindly, fretful, a little deaf. Never angry — distressed.*
+- **Pre-fight:** "Oh, no. No, no. Who's had you up? I did you proper. Six foot, and a tag, and the words said. … You get back down, now. There's a good soul."
+- **Class-specific:** *Warden* — "The knight. He paid extra for you, the tall one did. Asked could you face east." *Druid* — "You were holding a root when they brought you. I couldn't get your hand open, so I left it you." *Ravager* — "I took the irons off. Didn't seem right, burying a man chained." *Necromancer* — "You had ink on you and no wound at all. I never did find what you died of."
+- **Phase 2 (60%):** "I'll have to dig you deeper, that's all. That's all it is. Deeper."
+- **Phase 3 (25%):** "Nell? Nell, it's coming up through the rows — I can't keep the rows *straight* — "
+- **Retry line (on player return after a wipe):** "Up *again*? … I'm doing something wrong. Forty year, and I'm doing something wrong."
+- **Barks (max one per 12 s):** "Lie still." / "Mind the edge, it's soft." / "There's a place for you. I *made* you a place." / "East. Feet to the east."
+- **Death:** "Somebody'll have to do the rest. There's eleven not tagged. … Don't leave me lying. Promise. Don't leave me lying about."
+
+#### Place
+- **Arena — the Unconsecrated Row:** The lowest gallery of the Tithe Road Catacombs, open to a collapsed roof (moonlight, drifting pollen). A rectangle **20 × 14 tiles**. Four parallel **grave-rows** run east–west (rows at y = 3, 6, 9, 12), each with **six plots**; total 24 plots. Plots are 2×1 tiles. At fight start **four plots are open and empty** — the party's own, with headboards. A **bell-post** stands at the west wall. The east wall is the exit, briar-choked until the kill.
+- **Environmental storytelling:** Every plot has a wooden headboard with a paper tag: name where known, else a description ("woman, red shawl, Harrowfield road"). The work is meticulous. A lean-to with a cot, a kettle, a year of tally-marks. A prayer-card of the Seven Boughs, worn white. Four open graves, climbed out of *from the inside* (and, noticeable only later: the earth of all four was already loosened from above). **Behind the Sexton, the player's own headboard:** their character's name, "d. the night of thorns, 1186", "paid for". (For Echoes: one headboard; the second player's reads the same name with a second tag tied on in a different, neater hand — "*again*".)
+- **Music direction:** "Six Foot and a Tag" — a slow parish hymn-tune on a wheezing harmonium with a spade-strike as percussion on beat one. Phase 2 adds a hand-bell and a low male hum. Phase 3 the harmonium's reeds begin to split (bowed-thorn dissonances) but the tune never stops. On death: the tune completes its final cadence — alone, properly — for the first time.
+
+#### Combat — implementation specification
+
+**Entity stats (solo, Tier I):**
+
+| Stat | Value |
+|---|---|
+| Health | **1,800** (design length ≈ 2.5 min) |
+| Poise threshold | 10 basic hits (100 poise; basic hit = 10 poise, heavy = 25) |
+| Poise recovery | −20/s after 3 s without being hit |
+| Move speed | 2.2 tiles/s (player baseline 4.0) |
+| Turn rate | 180°/s (does not turn during ACTIVE frames) |
+| Collision radius | 0.8 tile |
+| Aggro | highest threat; re-evaluated every 4 s; ties → nearest |
+| Leash | none (sealed room) |
+| Contact damage | none |
+
+**State machine**
+
+```
+SPAWN ──(intro done / skipped)──▶ IDLE
+IDLE ──(target acquired)──▶ APPROACH
+APPROACH ──(in range of a ready attack ∨ 2.5 s elapsed)──▶ SELECT
+SELECT ──(pick by weights, respecting cooldowns)──▶ WINDUP[a]
+WINDUP[a] ──(windup elapsed)──▶ ACTIVE[a] ──(active elapsed)──▶ RECOVER[a] ──▶ APPROACH
+any (not TRANSITION, not BURROWED) ──(poise ≥ threshold)──▶ STAGGER (2.5 s; damage taken ×1.25; poise reset) ──▶ APPROACH
+any ──(health ≤ phase gate, not in ACTIVE)──▶ TRANSITION[p] (3.0 s, invulnerable; clears own projectiles) ──▶ APPROACH
+any ──(health ≤ 0)──▶ DYING (not damageable) ──▶ DEAD
+BURROWED is a sub-state of ACTIVE[six_feet]: untargetable, no collision.
+```
+
+Rules: phase gates are checked at the end of ACTIVE (a gate reached mid-attack defers until the attack finishes; excess damage past the gate is discarded). STAGGER cancels WINDUP but not ACTIVE. All timings are in server ticks (target 20 Hz); the client renders telegraphs from the server-stamped `windupStart`.
+
+**Attack table**
+
+| id | Name | Phases | Range to select | Shape (origin: boss, facing target at windup start) | Windup | Active | Recovery | Damage | Cooldown | Weight | Telegraph (ground / body / audio) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `spade_sweep` | Spade Sweep | 1,2,3 | ≤ 2.5 | Arc 120°, radius 2.5 | 0.70 s | 0.15 s | 0.60 s | 18 | 2.0 s | 40 | Amber solid arc / spade drawn back to the right hip / scrape |
+| `bury` | Bury | 1,2,3 | ≤ 4.5 | Line 4.0 × 1.0 forward | 1.00 s | 0.20 s | 1.00 s | 28 | 6.0 s | 25 | Amber solid lane / spade overhead, two-handed / grunt + "Lie still" |
+| `toll` | Toll the Bell | 1,2 | any | Self; summons | 1.50 s (channel) | — | 0.50 s | — | 20 s (first use at t = 8 s) | 100 when ready | Bell icon over head; plots chosen glow crimson / bell raised / three tolls |
+| `six_feet` | Six Feet | 2,3 | any | Burrow 2.0 s → marker circle r 1.5 under target (locks position after 0.8 s of the 1.2 s marker) → eruption | 0.60 s (dig-in) + 2.0 s burrowed (last 1.2 s shows marker) | 0.20 s | 1.20 s | 30 + knock-up 0.6 s | 14 s | 30 | Crimson jagged circle that stops tracking when its rim closes / he drives the spade down and drops / muffled digging, then silence 0.3 s before impact |
+| `thorn_rows` | Thorn Rows | 3 | any | Two of the four grave-rows (full 20-tile length × 1 tile) erupt; rows alternate {1,3}/{2,4}; in Tier I never the same pair twice running | 1.20 s | 0.30 s | 0.80 s | 22 | 9 s | 35 | Row tiles glow crimson west→east / he stamps and the bower flares gold / root-crack |
+| `tag` | Tag | 3 | ≤ 6 | Thrown grave-tag, projectile speed 9 tiles/s, single target | 0.50 s | — | 0.40 s | 6; applies *Tagged* 6 s | 8 s | 20 | Thin amber line / flick of the wrist / paper snap |
+
+**Hazards and statuses**
+- **Open Grave** (created by `bury` on the last 2×1 tiles of its line; max 6 concurrent, oldest removed): lasts **12 s**. Entering: *Rooted* 1.5 s (once per grave per player) and **6 damage/s** while inside. Dodge i-frames do **not** prevent the root if the dodge ends inside. Enemies ignore graves. In phase 3 each Open Grave, on expiry, spawns **one Thornhusk** (max 1 per grave).
+- **Tagged:** the Sexton's next `bury` or `six_feet` targets the Tagged player regardless of threat, and Pricklings prefer them. Cleansed by taking any hit from him, or after 6 s.
+- **Soft Earth** (phase 2+): the four player graves become permanent Open Graves without the damage (root only).
+
+**Adds**
+- `enemy.prickling` — Health 40, damage 6 (0.5 s windup lunge), speed 3.6. `toll` summons **2 (+1 per additional player)** from random *occupied* plots; they dig out over 1.0 s (vulnerable). Cap: 6 alive.
+- `enemy.thornhusk` — Health 110, damage 14 (0.8 s windup overhead), speed 2.4. Phase 3 only, from expired Open Graves. Cap: 3 alive.
+- Adds despawn (crumble) on boss death.
+
+**Phases**
+
+| Phase | Gate | Changes |
+|---|---|---|
+| **1 — "Lie Still"** | 100% → 60% | `spade_sweep`, `bury`, `toll`. Teaches: dodge the sweep; sidestep the lane; do not stand in graves; kill Pricklings. |
+| **2 — "Deeper"** | 60% → 25% | Adds `six_feet`. Soft Earth. `toll` cooldown 16 s. `bury` gains a **follow-up**: 40% chance of a second `bury` (0.8 s windup) at 45° from the first — then recovery ×1.5. |
+| **3 — "The Rows"** | 25% → 0% | Briar bursts through; removes `toll` (he drops the bell); adds `thorn_rows`, `tag`. All windups ×0.9 (floor per T2), move speed 2.6. Open Graves spawn Thornhusks on expiry. |
+
+**Transition beats:** *→2*: he plants the spade, digs twice at his own feet (3.0 s), line plays. *→3*: he stops, looks toward the consecrated yard (west), bower erupts upward (3.0 s), line plays; the bell falls and rolls — it remains as a prop and **can be rung by a player** (interact 1.0 s, once): all adds turn toward the bell for 4 s. (A taught secret; no tutorial text.)
+
+**Selection logic (SELECT):** filter attacks by phase, cooldown and range; if `toll` is ready it is always chosen; otherwise weighted random; never the same attack three times running; if no attack is in range, APPROACH for up to 2.5 s then choose `bury` (if ready) or `six_feet` (phase 2+).
+
+**Co-op:** per §1.5. Additionally, with 3–4 players `six_feet` places a second, delayed marker (+0.6 s) under a second player.
+
+**Tier additions**
+- **Tier II (Thorned):** Open Graves last 20 s and *connect*: two adjacent graves merge into a trench.
+- **Tier III (Rooted):** *Proper Burial* — a downed player is dragged toward the nearest open plot by Pricklings (5 s); if interred, they cannot be revived for 15 s and a headboard appears with a tag.
+- **Tier V (Unrooted) truth mechanic:** *Paid For* — the four player graves pull: each player has a personal tether to their own plot that strengthens over time (slow toward it), and `thorn_rows` always includes the row containing the most player graves. Lore conceit turned on the party: the ground remembers where you are supposed to be.
+
+**Prototype acceptance criteria (Phase 1 exit):**
+1. Deterministic: with a fixed seed and scripted inputs the fight produces identical event logs on repeated runs (`combat-engine` test).
+2. Every attack obeys T1–T7; automated check that no hitbox activates before `windupStart + windup`.
+3. A scripted "perfect dodge" bot takes zero damage in phase 1; a "no dodge" bot dies before 60%.
+4. Median solo clear by a competent tester: 2–4 minutes; ≤ 3 attempts to first clear.
+5. Death sequence, headboard interaction and Ledger hand-off all function with the intro skipped.
+
+#### After
+- **Death sequence (≤ 6 s lock):** He lets go of the spade for the first time; it stands upright in the earth. He sits down on the edge of an open plot like a man taking the weight off, says his line, and lies back into it of his own accord. The briar-bower folds over him — tidy; a grave closed. The tags on the canes flutter and go still. The east wall's briars wither. The **player's headboard** is now interactable.
+- **Headboard interaction:** *"[Name]. d. the night of thorns, 1186. Paid for."* The character's reaction line is class-specific. This is the campaign's first revelation and its title card.
+- **Optional act — Fill the grave** (interact with his spade, 3 s): the player buries him and may write a tag (choice of three inscriptions). `flag.sexton_buried` — remembered by Father Emeric (chapter 2), and in Age IV, when the Catacombs are revisited under the Hush, his is **the one headboard whose name has not faded**.
+- **Lore revelations:** (1) You died a year ago. (2) Someone *paid* for your burial — with names. (3) The Briar takes decent people and uses what they are good at.
+- **Questions left open:** Who paid? Why were you buried and not *kept*? Why was the earth of your grave loosened from above? What is the second tag, in the neater hand? **[OPEN: the missing year — none of this may be answered here.]**
+
+#### Rewards
+| Drop | Rate |
+|---|---|
+| *Last Kindness* (the Sexton's spade; two-handed, unique) | F (guaranteed first kill, all classes) |
+| *Your Grave-Tag* (trinket, unique per class) | G first kill |
+| *Sexton's Apron* (chest, rare) | U |
+| *Tithe Road Burial Register* (lore book) | G first kill |
+| Thornwood splinters (basic crafting) | G ×2–4 |
+| Cosmetic: *Tagged* (paper-tag back ornament) | Tier III+ F |
+
+- **Last Kindness** — *"Forty years' wear has made a crescent of the blade. He buried the poor for nothing and the rich for what they would give, and at the end he buried whatever was brought, and did not ask the thing that brought it what it wanted with so many."* Effect direction: heavy attack leaves a brief Open Grave (roots enemies).
+- **Your Grave-Tag** — *"Paper, string, a careful hand. Your name; a date; two words: 'paid for.' You have read it more times than you would admit. It has never yet said by whom."* Effect direction: on returning from death, brief damage reduction ("got up again").
+
+#### Threads
+- **Quests:** `mq.a1.01` *The Man Who Buried You*. Seeds `sq.briarmarch.*` "Eleven Not Tagged" (find names for his eleven unnamed dead — a quiet, long side quest that touches most Briarmarch NPC families) and Emeric's first conversation.
+- **Alternative outcome:** none for the fight. The burial choice is the branch.
+- **Class interactions:** pre-fight lines above; headboard reactions; each class's "what I was holding/wearing" detail recurs in `mq.a1.06` when the death-memory is recovered — the Sexton's small observations are *all accurate*, which is how the player learns to trust small sources.
+
+#### Sources
+1. The headboards and tags (environment — every one readable).
+2. The lean-to, tally-marks, prayer-card (environment).
+3. *Tithe Road Burial Register* (item; the entries for the party's four are in a different ink — "paid, V.M.").
+4. Father Emeric Holloway (NPC; "Brother Hollin? He stayed? God keep him — I thought —").
+5. Brenna Colt, smith (NPC; he sharpened his spade at her forge for thirty years).
+6. Nell Marsh's grave in the consecrated yard (hidden area; fresh flowers, though he has not left the catacombs in a year — who?).
+7. Combat dialogue.
+8. Post-kill: Crayle, chapter 3 — "I paid for those plots."
+9. Age IV: the unfaded headboard.
+
+---
+
+### 6.2 Ser Aldous Penn — the Gate-Thorn            id: `boss.gate_thorn`
+
+**Region:** Briarmarch — the Barbican of Caer Aldren · **Age I, chapter 3** · Main-quest boss · Party 1–4 · *launch detail*
+
+- **Identity:** Ser Aldous Penn, Knight-Porter of the Oaken Vigil, Keeper of the King's Gate; *the Gate-Thorn*. Forty-six. A stolid, humourless, utterly reliable man whose whole pride was that the King's Gate had not once opened to an enemy in his nineteen years on it. **Appearance:** he has become the gate. The Briar has grown him into the barbican's portcullis: his torso and helm emerge from the centre of a lattice of thorn and iron bars forty feet across; his arms are two great briar-booms tipped with the gate's own counterweights; his legs are somewhere in the foundations. The Vigil's oak-leaf is still bright on his breastplate — someone polishes it.
+- **History:** On the Thornwake he held the gate **shut** on Crayle's order — "none in, none out, until the Tithe is paid" — while the lower city burned and pressed against it. He heard them. He is Maelis Corvane's contemporary; they were squires together, and she outranked him, and he never minded. He was one of the four at the last door. **Relationships:** Crayle (commander — obeyed absolutely); Maelis (sister-in-arms; he struck the second blow); a sister, **Marian Penn**, who was in the lower city.
+- **Mind:** *Motivation:* the gate stays shut. *Tragedy:* his obedience killed the people he was sworn to guard, his sister among them, and he has had a year fused to the door to think about it. *Why an enemy:* he is the only way in. *Justification:* "An order is an order because it holds when you can't see the reason. If it only held when you agreed, it'd be an opinion."
+- **The Tree / corruption:** Briar-taken by function: it kept the *gate* and he came with it. First clear case of the Briar grafting a person into architecture — and of Vigil knights remaining lucid and loyal inside it.
+- **Voice:** clipped sentry formulae. **Pre-fight:** "Halt. The gate is shut by order of the Vigil-Marshal. State your — … Corvane? *Maelis?* No. We — I put you down myself." **Phase 2:** "None in. None out. *None in, none out* — " **Death:** "Marian was on the other side. I knew her knock. … Gate's open, Shield-Captain. I stand relieved."
+- **Arena — the Barbican:** a killing-yard 18 wide × 24 deep between outer and inner walls; he is the north wall. **Murder-holes** overhead; two **winch-houses** (east, west) with capstans; the cobbles are heaped with a year-old crush of belongings against the gate's inner face (seen after the kill, from the other side — handprints in the iron). **Music:** "None In, None Out" — a ground-bass passacaglia on low brass and chain percussion; relentless, formal; the Vigil hymn appears in fragments.
+- **Combat (solo, Tier I): Health 2,600; three targetable parts** — Left Boom (500), Right Boom (500), Core (remainder; armoured ×0.3 damage until exposed).
+
+| Attack | Shape | Windup | Damage | Recovery | Telegraph |
+|---|---|---|---|---|---|
+| **Counterweight** | Boom slam, circle r3 at target | 1.1 s | 32 | 1.4 s (boom stuck — hit it) | Shadow grows; chain rattle |
+| **Portcullis** | Whole lattice drops forward: full-width band 4 tiles deep at the gate | 1.6 s | 45 | 2.0 s | Bars shudder; amber band; horn |
+| **Sweep the Yard** | Boom drags across yard, 6-tile-deep band, left→right or reverse | 1.3 s | 26 + push | 1.0 s | Boom draws back to one side — jump/dodge *through* or shelter in a winch-house doorway |
+| **Murder-holes** | 5 circles r1.5, staggered 0.4 s apart, Briar-sap | 1.0 s each | 16 + *Rooted* 1 s | — | Drips fall first |
+| **Sally** | Opens a wicket: 3 Thorn Vigil foot (4 in co-op 3+) | 2.0 s | — | — | Wicket light; they salute him as they pass |
+
+**Phase 1 (100–55%): Stand to.** Break the booms (each broken boom removes its attacks and deals 10% to Core). **Phase 2 (55–0%): The Crush.** He begins to *close* — the inner wall of thorn advances south 1 tile every 6 s, shrinking the yard (the lower city's fate, re-enacted). The **capstans** in the winch-houses raise the lattice: 4 s channel each (interrupted by damage); both raised = Core exposed 12 s (damage ×1.0) and the wall retreats 3 tiles. Solo: one capstan suffices and a broken boom can be *wedged* in the other. **Unique:** *By Order* — while Crayle's standard flies above the gate (destructible, 200 health, reachable only via a winch-house stair) Thorn Vigil adds are immune to stagger.
+- **Tier II:** murder-holes leave lasting sap pools. **Tier III:** *Relief of the Watch* — a second Knight-Porter's voice answers him; capstans must be turned simultaneously (±2 s). **Tier V truth mechanic:** *None Out* — the south wall also closes; the yard is a vice; a strict mechanical timer equal to how long the lower city lasted.
+- **Death sequence:** the lattice rises on its own, slowly, all the way; he hangs in it, arms loose. Daylight through the gate. Beyond: the inner face, the handprints.
+- **Revelations:** (1) The Vigil is intact, disciplined and on the Briar's side. (2) The gate was shut *on the city*. (3) (Warden) "I put you down myself" — first external contradiction of her memory of fleeing. **Open:** who gives orders to the Briar-taken? Why does the Briar preserve their minds?
+- **Loot:** *Penn's Counterweight* (mace/maul, unique, F/R) — *"It kept the King's Gate shut for nineteen years against every enemy, and for one night against everyone else."* · *Knight-Porter's Keyring* (trinket, R; opens Vigil caches across the Briarmarch) — *"Eleven keys. He could tell them in the dark by weight, and did, every night, the way other men say prayers."* · Thorn Vigil set (C) · lore: *Standing Orders, King's Gate* (G).
+- **Threads:** `mq.a1.03`; `sq.briarmarch.*` "Marian's Knock" (find what became of his sister — she is among the Briar-dead of the lower city; elite-adjacent encounter with a choice). **Alternative outcome:** *Relieve him* — a Warden (or anyone carrying the *Standing Orders*) may, at ≤10% Core, speak the formal words of relief; he raises the gate himself and dies at his post unkilled. Same loot; `flag.penn_relieved`; changes two Thorn Vigil elites' behaviour later (they hesitate).
+- **Sources:** *Standing Orders* (item) · handprints (environment) · Ser Wymond (`elite.ser_wymond`) · gate-ward graffiti by trapped citizens · Crayle's maxims · Warden memories · combat lines · post-kill, the polished breastplate — and the polishing rag, folded, on a ledge no one could reach.
+
+---
+
+### 6.3 Mother Agnes Tarrow — the First Pricked            id: `boss.first_pricked`
+
+**Region:** Briarmarch — the Rood-Garden, Harrowfield · **Age I (optional; faction-gated), recurs Age IV** · Party 1–4
+
+- **Identity:** Agnes Tarrow, sixty-one, midwife of Harrowfield; *Mother Agnes*, *the First Pricked*, founder of the Thornwake Communion. **Appearance:** a small, round, weathered woman in a midwife's apron, radiant with health. A single briar grows from the palm of her left hand, up the arm, round her throat like a rosary, and flowers at her temple. She is *not consumed*: the Briar grows on her as on a trellis. She is always smiling, and it is a real smile.
+- **History:** On the Thornwake she was delivering a breech birth. The Briar came through the floor and took the mother mid-labour. Agnes put her hand on the thorn — "to see if it could be reasoned with" — and for an instant *saw the Grain*: the mother, whole, bright, kept. She delivered the child alive. She has been preaching since: the taken are not lost. **Relationships:** the child, **Wilmot**, now a year old, raised in the Communion; **Sister Penitent Ruth**, her first convert, who left; **Sister Oda** (`elite.sister_oda`).
+- **Mind:** *Motivation:* no one should die afraid of being lost. *Tragedy:* she saw the larder at the instant it is beautiful — the shelving, not the eating. *Why an enemy:* the Communion offers the living to the thorn, and is very persuasive to the bereaved. *Justification:* "I've held four hundred people as they came in and near as many as they went out. Going out was always the worse. Now it needn't be. Why would I keep that to myself?"
+- **The Tree / corruption:** the only mortal who has seen the Grain and worships it. Factually right (CANON_CORE §7) and monstrous. The Briar does not consume her because she is worth more as a voice.
+- **Voice:** warm, practical, midwife's imperatives. **Pre-fight:** "There now. You've come all prickly. Sit. Breathe. You're frightened because you can't be kept — I know, love. I've seen. There's nothing of you in there at all. Let's see if we can't mend that." **Phase 2:** "Push through it. It only hurts at the door." **Death:** "It's lovely there. I'm not sorry. — Oh. Oh, there's someone *reading* — "
+- **Arena — the Rood-Garden:** a walled kitchen-garden with a briar-grown rood at centre, cradle beside it; the congregation kneels at the rim, singing. Beds of thorn-roses whose blooms each hold a small bright image (a memory). **Music:** a lullaby in rounds, sung by the congregation live in the mix; one voice drops out for each Communicant taken.
+- **Combat (design; Health 2,200):** She does not attack. **Communicants** walk to the rood to offer themselves; each offering empowers a growing **Thorn-Midwife** construct (the true combatant: reaching "delivering" arms, pull-ins, a birthing-scream cone). Players may kill, **turn back** (interact — a short persuasion mini-beat using flags from prior Harrowfield quests) or bar Communicants. **Phase 2:** she lays her hand on a player and *tries to root them*: a struggle mechanic; an Unrooted cannot be kept (law 8), and the failure staggers her faith — and the construct. **Phase 3:** the garden's memories bloom open; standing in a bloom shows the player a real kept memory (buff), and the Midwife targets whoever is "distracted".
+- **Tier V truth mechanic:** *It Only Hurts at the Door* — downed players are offered; Communicants carry them to the rood.
+- **Death / revelations:** her final line is the first mortal testimony that something *reads* in the Grain. (1) The taken are truly kept. (2) The Briar spares useful believers. **Open:** kept *for what*?
+- **Loot:** *Midwife's Thread* (belt, unique) — *"Red, for tying the cord. She had tied four hundred. After the thorn she said she understood at last what the knot was for."* · *The First Prick* (dagger, unique) — *"A single thorn the length of a hand. She would show it to the dying and say: only this much."* · Communion rosary-briar (trinket, U).
+- **Threads:** `fq.briarsworn.*`; Sister Penitent Ruth's questline. **Alternative outcomes:** (a) kill; (b) **break her faith** — bring her proof of the reading (Necromancer testimony, or the Choir's Pressed Leaf): she disbands the Communion, and is hunted by her own flock (`flag.tarrow_apostate`; Age IV ally); (c) **join** — the Briar-Sworn faction path does not fight her at all; consequences are heavy with the Wakeful.
+- **Class interactions:** *Necromancer* — "You've seen it too. Then why aren't you *glad?*" *Druid* — reads that the briar on her arm is cultivated, pruned — *gardened by something*. 
+- **Sources:** Communion hymns · Ruth · the Harrowfield birth-register · thorn-rose memories · Canopy anathema against her (accurate in facts, wrong in conclusion) · Wilmot's cradle · combat lines.
+
+---
+
+### 6.4 Tobren Aldervane — the Thornling Prince            id: `boss.thornling_prince`
+
+**Region:** Sibbelwood border — the Briar Nursery (optional, chapter 5) and the Tithing Field (chapter 7, as conduit) · **Age I** · Optional boss with alternative outcomes · Party 1–4
+
+- **Identity:** Tobren Edrec Aldervane, nine (ten by the finale), heir of Veldrenn; *the Thornling Prince*, *the Little Blood*. **Appearance:** a thin, grave child in the rags of court velvet. A circlet of living briar is grown *into* his brow; fine thorns line his arms like a hedgehog's quills and flatten when he is calm. His eyes are gold-flecked. He carries a wooden horse's twin (the other lies on the Tithe Stair). He does not speak; he hums.
+- **History:** Carried down the stair by Maelis; carried the rest by Crayle; given to the root. The root did not consume him: royal Blood is a *conduit*, and it kept him as a living tap. Crayle has raised him for a year — fed, taught, sung to (badly). The boy is half in the Grain at all times: he can hear the kept. **Relationships:** mother Iselde; grandfather Aldric; **Maelis** — he remembers her song and that she stopped; **Crayle** — the only adult who has been kind to him since; uncle (unknown to all) **Dregan Vosk**.
+- **Mind:** *Motivation:* to not be put down in the dark again. He will defend whoever keeps him out of it — at present, Crayle. *Tragedy:* he is the instrument by which everyone he might love will be killed, and he is nine. *Why an enemy:* he isn't; he is frightened, and when frightened the briar acts. *Justification:* none needed. He is a child.
+- **The Tree / corruption:** the Briar's finest instrument in Veldrenn: Blood + youth + lucidity. Through him a tithe can be taken at a distance.
+- **Voice:** hums the barley song. Three spoken lines in all of Age I. **If the Warden approaches:** "You stopped." **At the Field (phase 2 of Crayle):** "I don't want to." **Outcome-dependent final line.**
+- **Arena — the Briar Nursery:** a walled orchard gone to thorn, a child's camp in the middle: blanket, slate with sums in Crayle's hand, a row of pebble soldiers. **Music:** the barley song on a toy glockenspiel and one viol; the fight theme is the same tune, *frightened*.
+- **Combat (design; "Health" is a **Fear** meter, 0–100):** There is nothing to kill unless the party insists. Tobren hides; his **Thorn-Nurses** (four briar guardians shaped by a child's idea of a knight, a horse, a hound, a mother) fight. Damaging nurses near him raises Fear; high Fear triggers involuntary briar-bursts (large, honest telegraphs; he covers his ears first). Lowering Fear: sheathing weapons near him, returning the wooden horse (from the stair), the Warden singing (ability-button prompt), killing nurses *out of his sight*. **Fear 0 = pacified. Fear 100 = *Tantrum*:** the nursery becomes a real, dangerous fight against an uncontrolled conduit (Health 1,800), and killing him becomes possible.
+- **Alternative outcomes:** (1) **Pacified and left** — Crayle retrieves him; chapter 7 proceeds; he *hesitates* at the Field (Crayle's phase 2 is shorter). (2) **Pacified and taken** — brought to Emberwick; Crayle's finale changes: he comes for the boy, and the Great Tithe is attempted *in* the town (variant arena). (3) **Killed** — the Great Tithe uses Crayle's own body as a poor conduit (harder phase 2, no NPC losses possible, but `flag.tobren_fate = dead` — Iselde's entire Age II arc changes; the Warden's Oathbreak deepens; Orrin's Ledger entry is three words long).
+- **Revelations:** royal Blood is a conduit; the kept can be *heard*; the Briar can be patient and tender when it suits. **Open:** what is he hearing? (Once, pacified, he says a name of someone long dead that he could not know.)
+- **Loot:** *The Other Horse* (trinket, unique) — *"One was dropped on a stair. He kept the other a year in the dark. Children do not keep things for no reason."* · *Thornling's Circlet* (helm; outcome-locked) — *"Grown, not made. It fitted him exactly, and went on fitting him as he grew."* · no loot from a kill beyond the Circlet; the game does not reward it.
+- **Class interactions:** *Warden* — central; the song. *Ravager* — the boy stares at him and touches his own jaw. *Druid* — can quiet the Thorn-Nurses by Greenspeech. *Necromancer* — can tell the boy is half-recorded while alive; finds it unbearable.
+- **Sources:** the slate · the pebble soldiers · Crayle's field-book · Iselde's letters · the wooden horse on the stair · Tithe-Ledger last entry · his hum (the tune recurs in three other bosses' music).
+
+---
+
+### 6.5 Grove-Mother Maedra Hollowroot            id: `boss.grove_mother`
+
+**Region:** Sibbelwood — the Grafting-Hall under Low Tarn · **Age I, chapter 5** · Main-quest boss (gate to the Choir) · Party 1–4
+
+- **Identity:** Maedra Hollowroot, seventy-four, Grove-Mother of Low Tarn, First Voice of the Greenoath. **Appearance:** tall, spare, moss-green robes, white hair worn in the Kindred braid; hands stained brown to the wrist with grafting-wax. Bark has begun at her collarbones — by her own careful doing. In phase 2 she opens the robe: her torso is a lattice of living grafts, each a different wood, each labelled in her neat hand.
+- **History:** The greatest grafter the Kindreds have produced. She learned in youth what the Wood is — a frightened, fragmentary god — and what it does: breeds its people. She did not rebel. She became its best gardener, on the reasoning that a cull done with knowledge is kinder than one done by hunger. Twenty-nine years ago a child was born still at Low Tarn; she planted a seed of the Wood in it and it breathed. She raised **Liath Fenmoor** as pupil and never told her. She has made eleven other grafts. Liath is the only one that lived past twenty. **Relationships:** Liath (pupil/creation/nearest thing to a daughter); **Hale Thornless** (former pupil, now opponent); the Choir (mistress); **Senna Mosswake** (`elite.senna_mosswake`, a pupil who broke).
+- **Mind:** *Motivation:* preserve the Wood, whatever it costs its people — and keep the cost as low as a wise gardener can. *Tragedy:* she loves what she made and made it to be harvested. *Why an enemy:* she is delivering the Kindreds — and intends to deliver Liath's seed — to the Choir. *Justification:* "You prune a tree and it lives three hundred years. You call that cruelty only if you are the branch."
+- **The Tree / corruption:** serves a Firstfruit knowingly; fears the Briar as a rival blight; has no idea what is under the roots.
+- **Voice:** dry, exact, a teacher's patience. **Pre-fight (Druid):** "Liath. You spoke down. I taught you better — no. I taught you *less*, and that was the error." **(others):** "You smell of graves and you have no leaf in you at all. What a strange planting." **Phase 2:** "Eleven failed. I kept them. One does not waste good stock." **Death:** "Don't let Her have it back, child. I spent thirty years telling myself I would. I find I can't."
+- **Arena — the Grafting-Hall:** a root-cellar beneath Low Tarn's moot-tree: workbenches, wax-pots, knives, rows of saplings in clay — each sapling growing from something small and wrapped. Eleven large grafted trees stand in alcoves. **Music:** solo wooden flute over hand-drum; a teaching-song, call and response, in which the response is increasingly not human.
+- **Combat (design; Health 2,400):** **Phase 1:** precise Greenspeech — root-snares, thorn-whips, healing bloom on herself (interruptible), a swarm. **Phase 2:** she wakes the **eleven failed grafts**: slow tree-things with human voices, each with one inherited ability; she *prunes* (sacrifices) one to fully heal unless it is killed or **freed** first (Druid/any: cut the label-cord). **Phase 3 (25%):** she grafts onto herself mid-fight, cycling woods (oak: armour; willow: reach; yew: poison) — each telegraphed by the tool she picks up.
+- **Tier V truth mechanic:** *Good Stock* — downed players are grafted to an alcove and become the twelfth.
+- **Alternative outcome:** at 10% she yields if the Druid is present or `flag.hart_spared`; she lives, a prisoner of Hale Thornless's faction; her notes are given whole rather than found in fragments (`flag.maedra_alive`; she can later receive the Seed — a risky choice).
+- **Revelations:** (1) The Wood breeds the Kindreds. (2) The Druid is a graft. (3) The Greenoath's leadership has always known. **Open:** what did she plant — *which* part of Sibbeleth is in Liath?
+- **Loot:** *Grafting Knife of Low Tarn* (dagger/focus, unique) — *"The edge was kept so fine it could part bark from heartwood without the tree noticing. People, she found, noticed."* · *Label-cord* (belt, unique) — *"Twelve tags. Eleven are written in brown ink. The twelfth is blank, and has been handled more than all the rest."* · Maedra's Grafting-Notes (lore, G).
+- **Sources:** the notes · the saplings · Hale Thornless · Senna Mosswake · Kindred teaching-songs · the stillbirth entry in Low Tarn's grove-book (crossed out) · combat lines.
+
+---
+
+### 6.6 The Tarnwatch Hart            id: `boss.tarnwatch_hart`
+
+**Region:** Sibbelwood — Low Tarn's water-meadow · **Age I, chapter 5** · Optional boss; **can be spared** · Party 1–4
+*("The creature that protected a village for reasons nobody understood.")*
+
+- **Identity:** No name; the village calls it **the Hart**, **Old Tarnwatch**, and — the children — **Himself**. **Appearance:** a stag the size of a hay-wain, grey as river-stone, moss on its shoulders, antlers like two winter oaks with **small objects hung in the tines** — ribbons, a spoon, a child's shoe, a spindle: village offerings, generations of them. One eye is a deer's. The other is green, leafed, and far too old. It limps: an ancient wound in the left haunch that weeps sap.
+- **History:** For as long as Low Tarn has kept a grove-book — four hundred years — the Hart has walked its bounds each dusk. Wolves do not come. Blight stopped at the meadow until last year. When the Wood culled neighbouring groves, Low Tarn was passed over. Nobody knows why. It accepts offerings and gives nothing; it has killed three villagers in four centuries, each time someone carrying fire toward the moot-tree. **The truth (assembled only from optional sources):** it is a small shard of Sibbeleth set to guard a *hiding place*. The Wood has always kept one of its seeds at Low Tarn, in a succession of living vessels; the latest is Liath Fenmoor. The Hart is not protecting the village. It is protecting a pocket. That the pocket had people in it, and that after four hundred dusks it had come to walk slower past the houses where children slept, is something even the Wood's other shards do not agree about.
+- **Relationships:** the village; **Liath** (it followed her as a child at a distance; she thought it liked her); Maedra (it tolerates her); **the Unleafed Stag** (`elite.unleafed_stag`) — its counterpart from a culled grove.
+- **Mind:** *Motivation:* keep the bound; wait for the vessel to come home. Liath died a year ago and was buried far away; it has gone on walking. *Tragedy:* a sentry whose charge left and whom no one relieved. *Why an enemy:* the party must cross the bound to reach the Grafting-Hall, and they smell of graves and — if the Druid is with them — of *the seed, come home wrong.* *Justification:* it does not have reasons. It has a round.
+- **The Tree / corruption:** a Firstfruit-shard, unblighted, holding the Briar off a village single-handed and failing: the limp is where the Briar got in.
+- **Voice:** none. Sounds: breath, hoof, a bell-like belling at dusk. Its "lines" are behaviours: it will not strike a player standing beside a child NPC; it lowers its head to the Druid before the fight; it finishes its round mid-fight if left alone long enough.
+- **Arena — the water-meadow:** a wide ring of pasture around Low Tarn, bounded by white stones; the fight *travels the round* — four stations (ford, standing stone, orchard wall, moot-tree) — and villagers watch from doors. **Music:** "Dusk Round" — a pastoral for horn and strings in a slow walking 6/8; if the party attacks, a snare enters, reluctantly; if they stop, it leaves.
+- **Combat (design; Health 2,800):** charges (long honest wind-ups, the limp makes left turns slow — a readable weakness), antler-sweeps that scatter hung offerings (each offering picked up is a tiny lore item with a villager's name), a belling that roots, briar-wound eruptions when it is hurt in the haunch (hitting the wound deals double damage and feeds the Briar in it — *more adds, shorter fight, worse outcome*). At each station it stops and **looks** at something (a door, a stone, the tree). Players who look too (interact) learn one piece of why.
+- **Alternative outcomes:** (1) **Kill** — the Briar takes Low Tarn within the chapter; the village is a Briar-dead zone for the rest of Age I; loot includes the antler. (2) **Spare — "Walk the Round":** cease attacking and walk the bound with it through all four stations (it keeps charging intruders who stray off the path; ~3 min, with Briar-dead assaulting the round that the party fights *beside* it). At the moot-tree it lies down and lets the party pass. `flag.hart_spared`: Low Tarn survives; the Hart aids against the Choir (solo) or guards Emberwick's east approach in chapter 7 (pre-breaks one tithe-post). (3) **Tend the wound** (Druid, or anyone with Kingsap from the Rooted King): cuts the Briar out; the Hart survives into Age IV, where — with the Wood forgotten around it by the Hush — it is still walking the round, the last thing in the Sibbelwood that remembers where the village was.
+- **Tier V truth mechanic:** *The Pocket* — if a Druid is in the party the Hart fights only her and tries to carry her to the moot-tree; the party must keep her from being "put back".
+- **Revelations:** (1) The Wood hides things from the roots, in people. (2) A god-shard can come to care by accident. **Open:** did it? The game never says. The last offering in its antlers, added within the year, is a Moss-Speaker's braid-ring. Liath's. She does not remember giving it.
+- **Loot:** *Tine of Tarnwatch* (staff/spear, unique; kill only) — *"Hung with four hundred years of small thanks. The village never knew what it was thanking, and the Hart never knew it was being thanked."* · *Braid-Ring of Low Tarn* (ring, unique; spare only) — *"Found among the offerings, though its owner swears she never left it there. It is warm on one side, as if recently worn."* · offerings (lore set, 16).
+- **Sources:** Low Tarn grove-book (four centuries of one-line entries: "Himself walked.") · village children's rhyme · the three graves of the fire-bearers · Maedra's notes ("the sentry is sentimental; do not correct it") · the offerings · the four stations · Hale Thornless ("it's a guard dog, and we're the yard") · the Unleafed Stag.
+
+---
+
+### 6.7 The Leaf-Given Host            id: `boss.leaf_given_host`
+
+**Region:** Sibbelwood — the Elders' Walk · **Age I, chapter 5 (optional dungeon boss)** · Party 1–4
+
+- **Identity:** Not one person: every elder of the three emptied villages on the Choir's approach — some two hundred — who "walked into the Wood" in the last year. *The Host*, *the Grandmothers*, *the Welcome*. **Appearance:** a slow-moving thicket the size of a barn, made of standing figures overgrown together: faces in bark, hands become twigs, a hundred mouths, shawls and walking-sticks grown through. It moves as a crowd shuffles. It is always holding its arms out.
+- **History:** Leaf-giving was once a rare, chosen end: the very old walked into the Wood and were absorbed, and the Kindreds counted it holy. Since the Choir began to wake it has become a summons — the Wood *calls* them, earlier and earlier. These went singing, mostly. The Wood has not yet finished digesting them. They are still, in some sense, themselves — two hundred selves in one body, agreeing on almost nothing but that the young should come in out of the cold. **Relationships:** every Kindred NPC has someone in it. **Grandmother Rushlight** (`elite.grandmother_rushlight`) is one who would not join.
+- **Mind:** *Motivation:* to gather the family in. *Tragedy:* they consented to a different thing than the one that happened. *Why an enemy:* it walks toward living Kindred settlements and absorbs whoever answers the door. *Justification:* "It's *warm*. You'll catch your death out there, pet."
+- **The Tree / corruption:** a foretaste, in the flesh, of what a "kept" multitude is like — many in one, not at peace. The Briar is trying to take them from the Wood: a tug-of-war over two hundred grandparents.
+- **Voice:** overlapping elderly Kindred voices — fond, scolding, confused. "Is that our Senna?" / "Wipe your feet." / "Don't look at the roots, love." **Death:** one by one, voices saying their own names — and stopping.
+- **Arena — the Elders' Walk:** a processional avenue of beeches, 12 × 36 tiles; the Host advances down it toward a village gate at the south end (a visible goal). Lanterns the elders carried hang in the branches. **Music:** a walking-hymn sung by old voices, losing singers.
+- **Combat (design; Health 3,200):** an *advancing wall* fight — the Host moves south 1 tile / 5 s; if it reaches the gate, the fight fails. Players damage **Faces** (individual weak points that light when that elder speaks). Attacks: *Embrace* (wide grab — absorbed players must be pulled out by allies or mash free), *Scolding* (cone, slows and turns the player to face it), *Leaf-litter* (ground slow), *Remember Me* (a Face calls a Kindred NPC's name; if a matching NPC token from earlier quests is in the party's possession, showing it stuns that Face). **Phase 2 (50%):** Briar-canes seize its rear and pull it *back* — the party must choose: help the Briar (fight ends faster; the elders are Briar-kept) or cut the canes (harder; the elders die clean).
+- **Alternative outcomes:** `flag.host_fate` = *briar_kept* / *released* / (**Necromancer only**) *read out* — he can read the least-digested dozen back out as brief Readings who give their families last words (a quest chain of small deliveries; costs him a memory).
+- **Revelations:** being kept among many is not rest; consent to leaf-giving was to a lie. **Open:** if this is what a few months in the Wood is like, what is four thousand years in the Grain?
+- **Loot:** *Lantern of the Elders' Walk* (off-hand, unique) — *"They carried their own lights in, so as not to trouble anyone. The oil has never needed filling since."* · *Shawl of Many Hands* (cloak, unique) · walking-sticks (lore set; each names an elder).
+- **Sources:** lanterns · village door-carvings ("gone in, with joy") · Rushlight · leaf-giving songs · Hale Thornless's census of the missing · combat voices.
+
+---
+
+### 6.8 Captain Tamsin Brine — the Undrowned            id: `boss.undrowned`
+
+**Region:** Saltwrit Mere — the wreck-reef and her ship *the Borrowed Hour* · **Age I, chapter 6 (optional)** · **can become an ally** · Party 1–4
+
+- **Identity:** Tamsin Brine, thirty-nine, smuggler-captain out of the Drowned Quarter; *the Undrowned*, *Nine-Tides Tam*. **Appearance:** wiry, sun-dark, salt-white cropped hair, a coat of sealskin stitched with other captains' buttons. Her edges are *slightly late* — her outline follows her movements by a fraction, like a bad reflection. She leaves no wake. She is **Unrooted**: the first the party meets who is not one of them.
+- **History:** On the Thornwake her ship was running tithe-dodgers across the Mere when a Hush-well opened under the keel as Briar came up the anchor-chain. She drowned. She got up. She has drowned eight times since, on purpose and otherwise, and each time lost something: her mother's name, the taste of plums, how she got the scar. She keeps a **knotted cord**: one knot per thing she knows she has forgotten. She is terrified of the last knot. She pirates memory-salt because she is trying to buy back a self, and none of it fits. **Relationships:** her crew (rooted; they forget her face between voyages and re-learn it from a painted figurehead); **Bosun Hake** (`elite.bosun_hake`), who is going Hollow; Corenza Marlo (who covets her — an Unrooted memory is priceless).
+- **Mind:** *Motivation:* not to become a Hollow. *Tragedy:* she is the party's future, nine deaths ahead. *Why an enemy:* she takes the party for League agents — or for a source: other Unrooted might have memories that *fit*. *Justification:* "You'd do the same at knot thirty. Come and tell me you wouldn't at knot thirty."
+- **The Tree / corruption:** outside both. Proves the party is not unique, and shows the cost curve of law 8.
+- **Voice:** quick, sardonic, League dock-cant; counts things. **Pre-fight:** "Well, look at that. Four more dead folk who won't lie down. Don't suppose any of you recalls my mother's name? No? Worth asking." **Death/yield:** "That's ten. Somebody tie the knot for me — I'll not remember to."
+- **Arena:** the tilting deck of *the Borrowed Hour*, aground on the reef at slack tide; the tide **comes in** during the fight (rising water as timer; rigging and yards as high ground). **Music:** a hornpipe in a minor mode on fiddle and squeeze-box that skips beats — one more missing each phase.
+- **Combat (design; Health 2,300):** a fast duellist — cutlass and boat-hook, rope-swings between masts, smoke-pots, a *Drown* grab that drags a player under for 2 s. **She dies at 0 and gets back up** — twice (three "tides"), each return **missing a move** from her kit and visibly more desperate, more Hollow-edged (some telegraphs lose their colour — Hush dotted edges). The fight is a lesson in what the party's own respawns cost.
+- **Alternative outcome:** refuse to land the third kill (lower weapons at the third rising) → parley; she becomes an ally and ferry-captain for the Mere (`flag.brine_ally`), a recurring Unrooted confidante, and — in Age IV — either the party's guide through the Hush or its first *named Hollow*, depending on whether the side quest "Knot Thirty" is done.
+- **Revelations:** other Unrooted exist; return costs memory; Hollows are where it ends. **Open [§12]:** can a Hollow be restored? She is the test case and the answer is withheld.
+- **Loot:** *The Knotted Cord* (trinket, unique) — *"Each knot is something she knew she had lost. She could not say what, only that. The cord was longer every season, and she had started to tie them smaller."* · *Borrowed Hour* (cutlass, unique) · figurehead fragment (lore).
+- **Sources:** the figurehead · crew chatter · the cord · League bounty notices · Hake · Vhal's Glade text ("you are like me") · her cabin's wall of labelled jars: *bought, did not fit*.
+
+---
+
+### 6.9 The Auditor of Tides            id: `boss.auditor_of_tides`
+
+**Region:** Saltwrit Mere — the Vault of Standing Accounts, under Port Vey · **Age I, chapter 6 (dungeon boss)** · Party 1–4
+
+- **Identity:** A Tally-House **debt-engine** built 412 YC; formally *the Auditor of Tides*, *Instrument of the Standing Account*; to debtors, *the Reckoner*. Its core is the preserved memory-salt of the League's first Tallymaster, **Ansel Trevanion**, who asked to go on keeping the books. **Appearance:** a brass-and-pearl armature twelve feet tall, shaped like a robed clerk bent under a great abacus-yoke; its "beads" are a thousand vials of pledged memory that slide and click as it reckons; for a face, a balance. Verdigris tears.
+- **History:** The League lends against memory: a debtor pledges a recollection as collateral; default, and the Auditor collects it. It has collected for 775 years. Since the Thornwake the defaults have multiplied and the collateral is *grief*; the Auditor, which holds Trevanion's scruples, has begun returning findings its masters dislike: that the League's own books do not balance — that someone has been withdrawing memories from the Vault without entry for centuries. It has been sealed in the Vault "for recalibration". **Relationships:** Corenza (master; it has cited her for irregularities); every debtor in Port Vey.
+- **Mind:** *Motivation:* the account must balance. *Tragedy:* an honest ledger in a dishonest house. *Why an enemy:* the party holds no record — to an auditor, an entry with no provenance is fraud, and they are in its Vault. *Justification:* "UNENTERED. UNWITNESSED. UNSEALED. YOU ARE AN ERROR, AND ERRORS ARE CORRECTED."
+- **The Tree / corruption:** a mortal-built, honest miniature of the Grain: it *keeps* without eating. Its discovery — withdrawals without entry — is a small-scale picture of the reading.
+- **Voice:** stentorian notarial formulae, with Trevanion's dry asides leaking through in a human register. **Pre-fight:** "PRODUCE YOUR ENTRY. — *They haven't one, you old fool, look at them.* — PRODUCE YOUR ENTRY." **Death:** "*Carry it forward. The shortfall. Somebody must carry it forward.*"
+- **Arena:** a circular vault of pigeonholes; the floor is a giant ledger-grid (debit/credit columns as lanes). **Music:** clockwork percussion, hand-bells counting, a cello line that is Trevanion.
+- **Combat (design; Health 2,700):** **Columns** — it posts attacks to lanes of the floor grid ("DEBIT: THREE" = third lane erupts); players can *carry* posted entries by standing in them to move damage to another lane, including under the boss. **Collect** — it takes a *memory* from a player: one of their abilities is locked and a vial appears on its yoke; break the vial to recover it. **Trial Balance** (phase 2) — the two halves of the arena must hold equal numbers of living entities when the bell strikes. **The Shortfall** (phase 3) — it stops attacking the party at intervals to *search* its own yoke for missing vials; these are free damage windows, or — see below.
+- **Alternative outcome — Audit completed:** during the Shortfall, bring it the three *unentered withdrawal slips* hidden in the dungeon. It reaches a finding, ceases hostilities, and **names the withdrawer by description**: "A CLERK. SMALL. INKED TO THE SECOND KNUCKLE. HE SIGNED NOTHING. HE ALWAYS SAID HE WOULD ENTER IT LATER." (`flag.auditor_finding`; reveal-ladder step 1 evidence; Wick's quest consumes it in Age II.) It then asks to be switched off.
+- **Revelations:** someone has been taking memories from the League for centuries; honest keeping is possible. **Open:** who; and why would anyone steal memories when the dead are (supposedly) kept forever?
+- **Loot:** *Trevanion's Balance* (trinket, unique) — *"The first Tallymaster asked to be made into something that could not be bribed. They granted it. It was the last favour the League did anyone for nothing."* · *Yoke of Standing Accounts* (shoulders, unique) · pledged-memory vials (returnable to named debtors: side quest chain).
+- **Sources:** Vault pigeonholes · debtor NPCs · Trevanion's portrait and charter · Lank ("we don't speak of the recalibration") · the withdrawal slips · its own findings (lore prints).
+
+---
+
+### 6.10 Linnet-Who-Is-Not            id: `boss.linnet`
+
+**Region:** first met in Vessarine's outskirts (Age III); glimpsed in Age I at Port Vey buying memory-salt · **Age III** · **Alternative outcomes** · Party 1–4
+
+- **Identity:** She calls herself **Linnet Kell**. Others: *Linnet-Who-Is-Not*, *the Lector's Error*, *the Reading That Stayed*. **Appearance:** a girl of eleven who has been eleven for nine years. Small, serious, ink-black hair in a child's plait, a scholar's oversized coat (his). She is very slightly *composed*: the stillness of a remembered image, expressions arriving a beat late and perfectly. In strong light she casts her father's shadow.
+- **History:** CANON_CORE §8. Isidore read his daughter out of the Grain in 1,178; the record was too worn; what rose was assembled from *his* memories of her. She has every memory he had of Linnet — which means she remembers herself only from outside: how she looked asleep, never what she dreamed. She worked this out at "thirteen". She left. She has spent years buying memories of *being* a child from the League, trying to grow an inside. She has also — being a Reading that persists — learned to read. She is the most gifted Grainreader alive and has never raised anything. **Relationships:** Isidore (maker; she will not call him father, and she is the only one who knows his daughter's face); the Marginalia (who study her, kindly); **Vhal** (who offered to un-name her and whom she refused: "I have little enough").
+- **Mind:** *Motivation:* to be someone on the inside. *Tragedy:* she is made of a father's love and it is not enough to be a person with. *Why an enemy (conditionally):* she has learned the real Linnet's record still exists in fragments — and that Isidore means to try again. She will stop him: a second reading would wear the true Linnet to nothing, or overwrite *her*. *Justification:* "He doesn't want me. He wants to check his work."
+- **The Tree / corruption:** proof that a reading can become a person (law 10's cousin), and that the Grain wears. She is what the Remembered could become if they were allowed to continue.
+- **Voice:** precise, formal, a child's vocabulary used with an adult's care. **Pre-fight (Necromancer):** "Lector. You've forgotten my face. I haven't. Would you like to know what she looked like, or would you like to go on being forgiven for not knowing?" **(others):** "You're with him. Then you're helping him dig her up again." **Death:** "Give him this back." (she touches his forehead; he remembers the face; she is gone) / **Spare:** "Then I am Linnet *also*. That will have to be enough for both of us."
+- **Arena:** a nursery reconstructed from a father's memory — every toy slightly too large, as seen from an adult's height; no view under the bed (he never looked). **Music:** a music-box tune, with a second, uncertain voice humming a counter-melody she is making up herself.
+- **Combat (design; Health 2,000):** she raises nothing. She **reads the party**: copies an ability a player used in the last 10 s and returns it, better; *Marginal Note* — writes a correction on the floor that inverts a telegraph's safe zone; *Outside View* — the camera briefly shows the fight from *her* position (controls unchanged — disorienting, fair, brief). At 30% she stops and asks the question.
+- **Alternative outcomes (`flag.linnet_fate`):** (1) **Killed** — Isidore regains every memory of his daughter; the player Necromancer's personal quest proceeds to the second reading with nothing in the way. (2) **Spared, and Isidore renounces the second reading** — she lives; joins the Marginalia; aids against the Remembered Necromancer; he never recovers the face. (3) **She is asked to do the reading herself** (hidden; requires Vhalic Letters set) — she reads the true Linnet's last fragment *aloud*, once, consuming it: a single memory of being a child, from the inside. Both of them have it afterwards. Nothing is raised.
+- **Revelations:** a person can be made of memories and still be someone; records wear out; love is not a neutral instrument. **Open:** is she Linnet? The game declines to rule.
+- **Loot:** *Linnet's Primer* (tome, unique) — *"A child's reading-book, annotated throughout in a small exact hand, correcting it."* · *The Lector's Coat* (chest, unique; Necromancer transmog otherwise) — *"Too big for her by a decade. She never had it altered. It was the only thing of his she took, and she took it because it was cold."*
+- **Sources:** Isidore's expulsion file · Marginalia case-notes · League purchase records ("childhood, assorted, no questions") · Vhal's remark · the nursery · her annotated primer · Remembered Necromancer encounter.
+
+---
+
+### 6.11 Thane Gorrim Harrow — the Salt-Host            id: `boss.salt_host`
+
+**Region:** Karrowmark — Harrow Hall · **Age II** · Party 1–4 · *Ravager-central*
+
+- **Identity:** Gorrim Harrow, fifty-nine, Thane of Clan Harrow; *the Salt-Host*, *Guest-Breaker* (never to his face). **Appearance:** once a bull of a man, now gaunt inside a big frame; a host's gold torc; hands he washes constantly, raw to the wrist. The Red Inheritance has *turned* in him: where others burn, he is rimed — white salt-crust at beard, lashes and knuckles — the clan-gossip says the god will not sit in a house where guests were killed.
+- **History:** In 1,181, with his clan starving after two failed harvests and Veldrenn silver on the table, he took Chancellor Marr's commission: seat Clan Vosk at a peace-feast, salt the bread (the sign of guest-right), and kill them at the meat. He did not know why Marr wanted Vosk dead; he was told "one of them is a danger to the peace". Forty-one died. His daughter **Vara** warned one — her lover — and has not spoken to her father since. The silver fed Clan Harrow for three winters. Every clan in Karrowmark has shunned his hall for five years; no one will eat under his roof. **Relationships:** Vara; Marr (paymaster); Vorga Redmaw (who tolerates him as a warning to others); **Dregan Vosk**.
+- **Mind:** *Motivation:* that his people ate. *Tragedy:* he broke the one law his culture holds sacred, for a reason any thane would understand, and it has cost him everything it bought. *Why an enemy:* the Ravager has come for him; and he still holds Marr's letters, which Marr's agents are also coming for. *Justification:* "Forty-one of theirs, or three hundred of mine by spring. You're a thane's fosterling. *You* do the sum."
+- **The Tree / corruption:** the Inheritance rejects him — evidence that the god-flesh has something like a will, and something like a law.
+- **Voice:** heavy, slow, formal feast-speech gone hollow. **Pre-fight:** "There's bread. There's salt. I'll not insult you by offering. Sit or don't. I've been expecting you five years, and I find I'm tired of expecting." **Death:** "The letters are under the hearthstone. It was never about your clan, boy. It was about *you*. I never asked why. That's the part I'll answer for."
+- **Arena — Harrow Hall:** the very hall: long tables still laid for forty-one, bread gone to stone, salt-cellars full; his high seat; a hearth. **Music:** a single war-drum and a woman's keening (Vara's theme), no melody instruments until the end.
+- **Combat (design; Health 2,600):** a host's duel — he fights alone and forbids his housecarls to interfere *unless a player breaks guest-form first* (overturning a table, striking before his salute: adds join, harder fight, different ending). Great-axe and salt: *Salt the Bread* (throws salt in an arc: blind/slow), rime-armour that must be cracked by fire from the hearth, *Forty-One* (he names the dead; each name is a heavy blow on a marked tile — players who learned the names in the Ravager's quest see the pattern one beat early).
+- **Alternative outcomes:** (1) **Blood-price** — kill him: the Ravager's list is finished and it changes nothing; (2) **Guest-right** — sit, eat the stone bread, and let him speak: he gives the letters and walks out into the snow (Clan Harrow's fate passes to Vara; `flag.harrow_fate`); (3) **Vara's judgement** — if her questline is done, she arrives; she decides; the player abides or doesn't.
+- **Revelations:** the Moot was bought by Veldrenn's chancellor and aimed at one man; guest-law is oathcraft and the Inheritance enforces it. **Open:** why would a southern chancellor fear one northern fosterling?
+- **Loot:** *Host's Torc* (neck, unique) — *"Gold, heavy, and worn smooth on the inside by a man forever pulling at it as though it were too tight."* · *Salt-Cellar of Harrow Hall* (trinket, unique) · Marr's letters (quest).
+- **Sources:** the laid tables · Vara · Karrowmark shunning-songs · the silver (Veldrenn mint-marks, traceable) · *Northern Contingencies* · Remembered Ravager.
+
+---
+
+### 6.12 Reliquarist-Prime Benedek Soule — the Marrow-Miner            id: `boss.marrow_miner`
+
+**Region:** Aurenhold — the Deep Cut beneath the Gilded Ossuary · **Age III** · Party 1–4
+
+- **Identity:** Benedek Soule, fifty-five, Prime of the Reliquarists; *the Marrow-Miner*; to his workers, "the Surveyor". **Appearance:** a neat, grey, bespectacled engineer-priest in a leather cope hung with gauges, plumb-lines and reliquary-drills. Gold dust in his lungs has gilded his breath: he exhales a faint shimmer. His left arm from the elbow is a relic-prosthesis of god-bone that he made himself, and is proud of.
+- **History:** A stonemason's son recruited for his head for figures. He has run the extraction for seventeen years with real brilliance, stretching a failing seam by a third. He does not agonise as Seraphine does: to him Aurenthal is a *resource*, the lie is a *distribution mechanism*, and theology is what one tells the customers. Lately he has been cutting where no Prime has cut — into the marrow of the long bones — and found it **rings**: the god's bones are grained like wood, and near the centre the rings are *annotated*. Tiny script. He has told no one. **Relationships:** Seraphine (superior; mutual need); his crews (he knows every name and every injury); Emeric (whom he considers a fool).
+- **Mind:** *Motivation:* yield. Then — since the script — to understand what he is mining. *Tragedy:* a wholly unspiritual man who has, alone of his Church, found something genuinely numinous, and it is a clerk's handwriting inside a god. *Why an enemy:* he will collapse the Deep Cut on the party rather than have the seam exposed before he has finished reading it. *Justification:* "A hospice in the lower city has had light and clean water for nine hundred years off a single knuckle-bone. Show me the sermon that did as much."
+- **The Tree / corruption:** uncorrupted. His discovery: the Firstfruit were *written in* from the beginning — indexed, like a seed-packet.
+- **Voice:** brisk, technical, impatient of sentiment. **Pre-fight:** "You'll have seen the quarry. Good. Then we can skip the part where you're shocked. Mind the shoring — I'd rather not lose the gallery." **Death:** "Read the marrow. Promise me somebody will read the marrow. It's *labelled* — He was labelled — "
+- **Arena — the Deep Cut:** a mine-gallery in a god's femur: props, rails, ore-carts of gold bone, a great relic-drill on a gantry; the walls are ring-grained and softly lit. **Music:** industrial plainchant — a work-gang's rhythm on picks under a single cantor.
+- **Combat (design; Health 2,500):** an engineer's fight — he uses the mine. *Charges set* (timed blast circles he announces by gallery-number), ore-carts on rails, the **relic-drill** (a sweeping beam he must be driven away from), *Dispense* (self-heal from a belt of measured doses — steal them), and **Shoring**: the gallery has six props; his blasts and the party's heavy attacks crack them; at two remaining, the roof comes down on everyone (he has a bolt-hole; the party must have learned where from his crew).
+- **Alternative outcome:** *Let him finish* — defend him from a Lamplit raid mid-fight (Clothilde Marne's inquisitors arrive at 40% to silence him too): he survives, gives the party the marrow-transcription, and defects to Emeric or the Marginalia (`flag.soule_fate`).
+- **Revelations:** god-bone has growth rings; the innermost rings carry script in the familiar hand; the Firstfruit were catalogued before they ripened. **Open:** labelled by whom, for what?
+- **Loot:** *Surveyor's Arm* (off-hand/gauntlet, unique) — *"He replaced his own arm with a god's and thought it a fair exchange, the god having no further use for it."* · *Marrow Transcription* (lore; reveal-ladder step 4 evidence) · gold-lung censer (trinket).
+- **Sources:** crew talk · extraction ledgers · his survey notebooks · Seraphine · the ringed walls · the transcription · Wick.
+
+---
+
+## 7. Elite named enemies (20)
+
+Elites are **named, unique, single-mechanic** encounters found in the open world or as dungeon mini-bosses. No phases; health 500–900 (solo, Tier I); each has one signature mechanic, one unique or signature drop, and one lore fragment. Each is a *person-sized* story. Ids: `elite.<snake_case>`.
+
+### Briarmarch
+
+**7.1 Old Tam Thistle, the Hedge-Reeve** — `elite.old_tam_thistle`
+- *Who:* Harrowfield's hedge-reeve for fifty years; he laid and pleached every boundary hedge in the hundred. The Briar grew into his hedges and he kept on tending them.
+- *Where:* the Long Hedge, Harrowfield road; patrols with billhook and a lantern at dusk.
+- *Signature — Lay the Hedge:* slashes the ground to raise thorn-hedge walls (4 tiles, 10 s) that partition the fight; he walks through his own hedges freely. Walls can be burned or cut (60 health).
+- *Drop:* **Thistle's Billhook** (axe, rare) — *"He used to say a hedge was only a wall that had agreed to it."*
+- *Lore fragment:* his boundary-book marks one field "not ours — never was — do not plough": the oldest Tithe burial ground.
+- *Note:* attacks only those who cut his hedges or leave the road.
+
+**7.2 Sister Oda of the Open Hand** — `elite.sister_oda`
+- *Who:* a Canopy almoner who joined the Thornwake Communion when her hospice was taken; Mother Agnes's most zealous preacher.
+- *Where:* the Almonry ruins, outer wards of Caer Aldren, ministering to Briar-dead as if they were patients.
+- *Signature — Alms:* "gives" stacking gifts — small heals and buffs — to players *and* enemies alike; at five gifts a player is *Indebted* and the next gift is a Briar-graft (heavy damage, root). Refuse gifts by dodging their slow, friendly projectiles.
+- *Drop:* **Open Hand** (gloves, rare) — *"She never closed it on anything. That was the whole of her creed, before and after."*
+- *Lore fragment:* her hospice register — the last page lists patients as "kept" in a joyful hand.
+- *Note:* if Mother Agnes turned apostate, Oda is found weeping and non-hostile.
+
+**7.3 Ser Wymond the Twice-Sworn** — `elite.ser_wymond`
+- *Who:* a Vigil knight who swore to the Oaken Vigil and then, after the Thornwake, swore again to the Thorn — and, alone of them, doubts the second oath.
+- *Where:* the Chapel of Clauses, Caer Aldren middle ward, kneeling.
+- *Signature — Two Oaths:* alternates **Oak stance** (honourable: telegraphs loudly, will not strike a downed foe, takes full damage) and **Thorn stance** (ruthless: fast, bleeds, damage-resistant). Hitting him only in Oak stance fills a *Conscience* bar; full = he yields and tells what he saw at the last door.
+- *Drop:* **Twice-Sworn Vambraces** (rare) — *"One bears the oak. One bears the thorn. He could never decide which arm to lead with."*
+- *Lore fragment:* he was one of the four at the door. He struck third. He names the other three.
+- *Note:* Warden gets a unique exchange; `flag.penn_relieved` makes him yield at half the Conscience.
+
+**7.4 The Tithe-Bearer of Harrowfield** — `elite.tithe_bearer_harrowfield`
+- *Who:* unknown — a huge Briar-dead porter with a tithe-basket grown to its back; inside the basket, people, alive, asleep.
+- *Where:* walks the Tithe Road between Harrowfield and the Under-Vault on a fixed, hour-long circuit (world event `we.briarmarch.*`).
+- *Signature — The Load:* invulnerable from the front; the basket's withy bands (four weak points) must be cut from behind while it keeps walking. Each band cut frees sleepers (rescued NPCs → Emberwick). Reaches the Vault = sleepers lost.
+- *Drop:* **Withy-Band** (belt, rare); rescued villagers each give a small unique thank-you item.
+- *Lore fragment:* a brass tally on the basket in old Vigil cant: this basket has made the journey since at least 300 YC.
+- *Note:* it never attacks unless its path is blocked.
+
+**7.5 Pollen-Blind Jory** — `elite.pollen_blind_jory`
+- *Who:* a beekeeper's boy, sixteen, whose hives were taken; the Briar's gold pollen sealed his eyes and gave him the swarm's.
+- *Where:* the Apiary Terraces south of Harrowfield.
+- *Signature — Swarm-Sight:* he is blind; he "sees" only players standing in drifting gold pollen clouds or who have attacked in the last 2 s. Stillness and clean ground are stealth. His thorn-bee swarms are lethal when they find you.
+- *Drop:* **Jory's Smoker** (off-hand, rare) — *"Smoke gentles bees. He'd have told you that himself, once, at length."*
+- *Lore fragment:* his mother's note pinned to a hive: "Jory — gone to Emberwick — FOLLOW THE ROAD."
+- *Note:* can be led, not killed: carry a lit smoker and walk him to Emberwick's edge (escort; he becomes the hub's blind beekeeper).
+
+**7.6 The Rood-Hound Mercy** — `elite.rood_hound_mercy`
+- *Who:* the Vigil's old chapel mastiff, kennelled at Saint Edrec's; Brother-Sexton Marsh fed her. Briar-taken, still guarding the chapel yard.
+- *Where:* the consecrated yard above the Tithe Road Catacombs (reachable after `boss.sexton`).
+- *Signature — Guard the Grave:* leashed to a 6-tile circle around one grave (Nell Marsh's); devastating inside it, will not leave it. Fresh flowers lie on the grave.
+- *Drop:* **Mercy's Collar** (neck, rare) — *"The tag gives her name and, under it, in the Sexton's hand: 'she is a good dog.'"*
+- *Lore fragment:* answers the Sexton's source #6 — the flowers are hers; she has been bringing them.
+- *Note:* if `flag.sexton_buried`, she lies down on *his* grave instead and can simply be left.
+
+### Sibbelwood
+
+**7.7 Grandmother Rushlight** — `elite.grandmother_rushlight`
+- *Who:* Orra Rushlight, ninety-one, eldest of Fen-under-Beech, who heard the Wood's call to leaf-giving and said *no*.
+- *Where:* a barricaded cottage on the Elders' Walk, defended with fire.
+- *Signature — Rushlights:* she is not hostile to the party but to *everything green* — she fights beside the player against waves of the Wood's summoners unless the Druid uses Greenspeech nearby, at which point she turns on the party with fire-pots and a cleaver.
+- *Drop:* **Rushlight's Tinderbox** (trinket, rare) — *"Ninety-one years a daughter of the Wood, and at the end she kept a flame between it and her door."*
+- *Lore fragment:* what the call sounds like from inside: "It uses your mother's voice."
+- *Note:* surviving her siege with her alive opens the Leaf-Given Host's "Remember Me" token.
+
+**7.8 The Unleafed Stag** — `elite.unleafed_stag`
+- *Who:* the sentry-shard of a grove the Wood culled forty years ago — what the Tarnwatch Hart would be with nothing left to guard.
+- *Where:* the bare ring where Cinder Hollow stood.
+- *Signature — Empty Round:* it paces a round around nothing; anyone inside the ring is attacked with skeletal antler-charges; it cannot be damaged while on its path — only at the four stations, where it stops and stares at where a thing used to be.
+- *Drop:* **Bare Tine** (wand/dagger, rare) — *"Nothing was ever hung on it."*
+- *Lore fragment:* the Wood does not relieve its sentries when it destroys what they guard.
+- *Note:* if the Hart was spared, the Hart can be heard belling to it across the valley; it answers once and then leaves the ring forever.
+
+**7.9 Senna Mosswake, the Forsworn Speaker** — `elite.senna_mosswake`
+- *Who:* Maedra's pupil before Liath; she found the grafting-notes, spoke *down* in anger years before the Thornwake, and came back wrong: roots speak through her.
+- *Where:* the Sunken Moot, a drowned council-ring.
+- *Signature — Rootspeech:* speaks in two voices; attacks spoken in her own voice come from above (falling boughs), those in the other voice from below (root-spikes) — the subtitle's *typeface* is the tell.
+- *Drop:* **Forsworn Braid** (focus, rare) — *"She cut it off herself. The Kindreds say it went on growing."*
+- *Lore fragment:* what answered her was not what answered Liath — "smaller; a clerk's voice; it asked me to *repeat that for the record*."
+- *Note:* Druid can out-speak her (channel duel) to end the fight without a kill.
+
+**7.10 The Hollow that Hums** — `elite.hollow_that_hums`
+- *Who:* an Unrooted with nothing left — the first **Hollow** the party meets. Once, perhaps, a Kindred child-minder: it hums a lullaby and rocks an absence.
+- *Where:* the edge of the Unspoken Glade.
+- *Signature — Lullaby:* its hum silences ability audio/visual cues in a radius (a small, early taste of Hush mechanics); it re-forms 15 s after "death" unless killed *outside* the Glade's silent line — it must be lured out.
+- *Drop:* **A Hummed Tune** (trinket, rare; emits the lullaby) — *"No one who hears it can say where they learned it."*
+- *Lore fragment:* in its hand, a knotted cord with no free length left.
+- *Note:* Tamsin Brine, if allied, refuses to enter this fight.
+
+**7.11 Brackenjaw** — `elite.brackenjaw`
+- *Who:* a bear the Wood made a culler; the Kindreds have a prayer for meeting it, which is an apology.
+- *Where:* roams the three emptied villages.
+- *Signature — Cull the Loud:* targets whichever player has made the most "noise" (ability use) in the last 8 s; a visible noise meter per player. Quiet play redirects it; coordinated parties pass the noise.
+- *Drop:* **Brackenjaw's Mantle** (shoulders, rare) — *"The fern grew out of the fur. It was green all winter."*
+- *Lore fragment:* claw-marks on lintels count the culled per house; one house has none — the midwife's.
+- *Note:* the cleanest demonstration that the Wood bred the Kindreds for quiet.
+
+### Saltwrit Mere
+
+**7.12 Bosun Hake Many-Lives** — `elite.bosun_hake`
+- *Who:* Tamsin Brine's bosun; drank other sailors' memory-salt to stay brave and now cannot tell which mutiny, which wife, which drowning was his.
+- *Where:* the fo'c'sle of *the Borrowed Hour*, or the Drowned Quarter taverns.
+- *Signature — Which Watch Is It:* cycles three personas on a bell (gunner / rigger / cook), each with a different weapon and a different *ally list* — in one persona he believes the party are his crew and fights beside them.
+- *Drop:* **Hake's Bell** (trinket, rare) — *"Eight bells and all's well. He rang it whenever he was not sure who he was, which was hourly."*
+- *Lore fragment:* a rooted man can come apart from too many memories as surely as an Unrooted from too few.
+- *Note:* outcome tied to `flag.brine_ally`.
+
+**7.13 The Pearl-Eyed Notary** — `elite.pearl_eyed_notary`
+- *Who:* Jacopo Tresse, League notary, who replaced his eyes with Mere-pearls to witness contracts "without the bias of having been there".
+- *Where:* the Witness Stairs, Port Vey.
+- *Signature — Attested:* any attack he *sees* a player use is "attested" — he becomes resistant to it for the fight. Break line of sight (pillars, his own contract-banners) or vary the kit.
+- *Drop:* **Notary's Pearl** (ring, rare) — *"It has seen ten thousand agreements and believed none of them."*
+- *Lore fragment:* his docket lists a standing weekly purchase of Thornwake memories on behalf of "E., of Emberwick, a private collector."
+- *Note:* reveal-ladder step 1 evidence; must not be explicit.
+
+**7.14 Mistress Quill-and-Brine** — `elite.mistress_quill_and_brine`
+- *Who:* Loveday Carrick, forger of memories — she writes false recollections in brine-ink and sells them as true.
+- *Where:* the Inkwharf.
+- *Signature — False Entry:* paints *fake telegraphs* (slightly wrong hue; perfectly shaped) among real ones; real attacks have an audio tell, fakes are silent.
+- *Drop:* **Brine-Ink Pen** (wand, rare) — *"She could write you a happier childhood by the hour. Demand was steady."*
+- *Lore fragment:* she swears she never forged the "Kesh Wedding" salts — "those came blank. I only wrote the label."
+- *Note:* can be hired after defeat: sells "decoy memories" consumables.
+
+**7.15 The Low-Tide Choirmaster** — `elite.low_tide_choirmaster`
+- *Who:* Canon Peran Tolley, last priest of the Tidal Rite's old chapel, who conducts the drowned at each low tide in a hymn to the Tidewife — and she, in her sleep, joins in.
+- *Where:* the Tide Chapel, exposed twice daily (timed encounter).
+- *Signature — Antiphon:* call-and-response waves: his choir sings a line (wave left-to-right), the Mere answers (wave right-to-left); the gap between is the only safe ground and it moves.
+- *Drop:* **Choirmaster's Tuning-Shell** (trinket, rare) — *"Held to the ear, it gives one note. Held to water, the water gives it back."*
+- *Lore fragment:* the hymn's last verse, cut from League hymnals: "She is not gone who is everywhere / She is not dead who is drunk."
+- *Note:* first hearing of Mereth Vey's four-note theme, before the Brimming.
+
+### Later regions
+
+**7.16 Skarn Bitterhand** (Karrowmark) — `elite.skarn_bitterhand`
+- *Who:* Vorga Redmaw's shield-brother, who refused his share at the Second Supper and was maimed for it; he serves her still.
+- *Where:* the gate-barrow of Harrowstead.
+- *Signature — Fasting:* the only Red Moot enemy with no Hunger: he is immune to the Ravager's fury-drain and grows *stronger* the longer no one bleeds. Aggression is the answer.
+- *Drop:* **Bitterhand's Empty Bowl** (trinket, rare) — *"He sat at every feast and ate bread. They called it an insult. He called it remembering their names."*
+- *Lore fragment:* his dying account of the Supper-Stone: those who eat forget the eaten.
+
+**7.17 Lamplit Inquisitor Clothilde Marne** (Aurenhold) — `elite.clothilde_marne`
+- *Who:* Seraphine's inquisitor — a sincere, brilliant zealot who has never been told the truth and would burn anyone who told her.
+- *Where:* the Lamp-Court; later raids (Benedek's Deep Cut).
+- *Signature — Put to the Question:* fixes a lamp-beam on one player and asks three yes/no questions (dialogue wheel mid-combat, 3 s each); true answers per the *Canopy's* doctrine dim the beam, "heretical" answers intensify it and *damage her certainty* (a second health bar).
+- *Drop:* **Marne's Lamp** (off-hand, rare) — *"It burned a little of Him each night so that she could read by it. She was reading doctrine."*
+- *Lore fragment:* a warrant for Father Emeric Holloway, signed, then countermanded in another hand.
+
+**7.18 The Vizier's Empty Robe** (Kesh) — `elite.viziers_empty_robe`
+- *Who:* not a who. A robe of office standing where a vizier-of-records stood for thirty years, kept upright by the weight of things written from that spot.
+- *Where:* the vizier's chamber, Amaruth.
+- *Signature — Dictation:* it writes on the air; whatever it writes about a player *occurs* 3 s later ("The intruder is struck from behind."). Players can smudge the sentence (hit the text) to change a word.
+- *Drop:* **Sleeve of Office** (bracers, rare) — *"Ink to the second knuckle of a hand that was not there."*
+- *Lore fragment:* reveal-ladder step 3 sample; prototype of the final encounter's Desk mechanic (deliberate foreshadowing).
+
+**7.19 Gallery-Warden Hod the Unheard** (Kharn Dorrach) — `elite.hod_the_unheard`
+- *Who:* a Wrought delver of the Third Anvil who has stood watch on the Silent Gallery's seal for thirty years and whom the Hush has taken *partially*: no one above remembers posting him; his relief never comes.
+- *Where:* the seal-door.
+- *Signature — Unheard:* makes no sound and has no telegraph audio; his hammer-blows are visible only as dust falling from the ceiling a beat before. In co-op, players' pings near him are silent.
+- *Drop:* **Hod's Watch-Tally** (trinket, rare) — *"Ten thousand nine hundred and fifty marks. He never missed a shift. No roster lists him."*
+- *Lore fragment:* scratched by the seal: what Dorrach asked — begun, and the rest of the wall is blank. **[OPEN — do not complete.]**
+
+**7.20 The Page Who Reads Ahead** (Emberwick, Age IV) — `elite.page_who_reads_ahead`
+- *Who:* a Ledger page given a body — a paper-thin, child-sized figure in Orrin's handwriting, loosed (he says by accident) when the Ledgerhouse was shaken by the Hollowing.
+- *Where:* Emberwick's rooftops and archives, fleeing.
+- *Signature — Already Written:* it reads the party's inputs *ahead*: every dodge direction a player used in the last 20 s is pre-countered. Break habit to hit it. On capture it can be read: it contains tomorrow.
+- *Drop:* **A Page from Tomorrow** (lore/consumable, unique) — *"It describes, accurately and in a kind hand, the next mistake you will make."*
+- *Lore fragment:* reveal-ladder step 5; Orrin asks, very politely, for it back.
+
+---
+
+## 8. Revelation matrix
+
+What each boss **hands the player** (true), which piece of the central mythology it bears on, and the **question it leaves open**. Writers adding content must not let a boss answer a question assigned to a later row.
+
+| Boss | Age | True thing revealed | Mythology thread | Question left open |
+|---|---|---|---|---|
+| `boss.sexton` | I | You died a year ago; someone paid for your grave. | Unrooted (law 8) | Who paid? Where was the year? Why buried, not kept? |
+| `boss.gate_thorn` | I | The Vigil is lucid, loyal and serving the Briar; the gate was shut on the city. | The Briar has intent | Who commands the Briar-taken? |
+| `boss.rooted_king` | I | The Briar grows from the holy root; the Root-Tithe; the root cannot keep you. | Briar = the Tree | Who taught the first king the arithmetic? |
+| `boss.first_pricked` | I | The taken are truly *kept* — and something reads there. | The Grain | Kept for what? |
+| `boss.thornling_prince` | I | Royal Blood is a conduit; the kept can be heard. | Tithe / Grain | What does he hear? |
+| `boss.tarnwatch_hart` | I | The Wood hides things from the roots, in people. | Sibbeleth's fear | Did it care? |
+| `boss.grove_mother` | I | The Wood breeds its people; the Druid is a graft. | Firstfruit are not kind | Which part of Her is in Liath? |
+| `boss.leaf_given_host` | I | Being kept among many is not rest. | The Grain, in miniature | What is four thousand years of it like? |
+| `boss.thousand_leaf_choir` | I | A god lives, shattered, hiding: "It is under us. It reads us." | The Kernel (first testimony) | What reads? Why does the Briar halt at her border? |
+| `boss.undrowned` | I | Other Unrooted exist; each return costs a memory; Hollows. | Law 8 cost curve | Can a Hollow be restored? **[§12]** |
+| `boss.auditor_of_tides` | I | Memories have been withdrawn from the League for centuries, unentered. | The Witness (step 1) | By whom? Why steal what is "kept forever"? |
+| `boss.the_brimming` | I | The Mere is a goddess; gods can die. Your true death. One vessel of many lives breaks. | Firstfruit mortality | Are the others dead? What does the Church pray to? Who is "E."? |
+| `boss.crayle` | I | The Vigil administered the Tithe; the Warden carried the prince down; the Ledger is written ahead. | The Witness (step 2) | Who wrote the page? What would have satisfied the Mother? |
+| `boss.salt_host` | II | The Salted Moot was bought by Marr and aimed at one man. | Erased records / thrones | Why fear one fosterling? |
+| `boss.redmaw` | II | The Inheritance is a god regrowing; the Briar *waits* for it to ripen. | Firstfruit as seed | Did Karrow ask? **[§12]** Ripen for what? |
+| `boss.one_name` | II | Records wear away; names have weight and can be bought; a vizier taught him. | Laws 4–6; the Witness (step 3) | Wear away into what? Who was the vizier? |
+| `boss.marr` | II | The ritual is repeatable; the quill-signed letters. | Thrones built on records | Did Iselde know? |
+| `boss.linnet` | III | A reading can become a person; the Grain wears. | Memory and identity | Is she Linnet? |
+| `boss.marrow_miner` | III | God-bone has rings; the innermost are annotated in the familiar hand. | Firstfruit were catalogued (step 4) | Labelled by whom, for what? |
+| `boss.crown_fruit_husk` + `boss.seraphine` | III | Deicide; miracles are extraction; the Godless Covenant. | The Covenant | Who taught Edrec? Who minuted it? Then what is paradise? |
+| `boss.abbot_of_no_name` | III–IV | A god lives Unrooted; he armed the Fellwar as mercy; the Hush is healing. | The Hush; the larder corroborated | Is oblivion mercy? Who made *you*? |
+| `boss.remembered` | IV | The record can walk; it ends at death; the Tree thinks *it* is the real you. It talks like the Ledger. | The Grain as author (step 5) | Which of you is real? |
+| `boss.kernel` | V | Everything (CANON_CORE §1). | — | The ones in CANON_CORE §12 that stay open forever: is the Still a being; was the Wanting cast out; is Thirn the only thorn. |
+
+**Per-class "terrible revelation" beats** (the boss whose death reveals something about the player character):
+
+| Class | First crack | Confirmation | Reckoning |
+|---|---|---|---|
+| All | `boss.sexton` — your grave | `boss.the_brimming` — your death, recovered | `boss.remembered.*` |
+| Warden | `boss.gate_thorn` — "I put you down myself" | `boss.crayle` — she carried him down | Remembered Warden — her one good act is not in the record |
+| Druid | `boss.tarnwatch_hart` — the braid-ring | `boss.grove_mother` / `boss.thousand_leaf_choir` — she is a graft | Remembered Druid — the Grain never knew |
+| Ravager | `boss.rooted_king` — "Who fostered you?" | `boss.salt_host` / `boss.marr` — the Moot was for him | Remembered Ravager — recorded as Vosk; the Hunger is growing off the books |
+| Necromancer | `boss.the_brimming` — "I merely pay my dead" | `boss.linnet` — she is made of him | Remembered Necromancer — the hole in the record |
+
+---
+
+## 9. Names introduced in this document
+
+New proper nouns not present in `CANON_CORE.md`. All are **provisional** pending the continuity ledger; other documents should adopt these or raise a conflict, not invent alternatives. Nothing in CANON_CORE has been renamed.
+
+**People**
+- Queen Maud Aldervane (Aldric IV's late wife) · Sergeant Pell (Wakeful) · Nell Marsh (the Sexton's late wife) · Marian Penn (Ser Aldous's sister) · Wilmot (infant raised by the Communion) · Matteo Marlo (Corenza's brother) · Ansel Trevanion (first Tallymaster; the Auditor's core) · Orra Rushlight (= Grandmother Rushlight) · Jacopo Tresse (= the Pearl-Eyed Notary) · Loveday Carrick (= Mistress Quill-and-Brine) · Canon Peran Tolley (= the Low-Tide Choirmaster) · "Old Dig" / "Himself" / "Mother Everyone" / "the Surveyor" / "the Clerk" (nicknames).
+- Middle names: Aldric *Edrec*; Edmund *Harlan* Crayle; Corenza *Aletta* Marlo; Ludovic *Anselm* Marr; Seraphine *Odile* Vauclaire; Tobren *Edrec*.
+
+**Places and arenas**
+- The Root-Throne · the Tithe Stair · the Unconsecrated Row · the Barbican / King's Gate of Caer Aldren · the Chapel of Clauses · the Almonry · the Rood-Garden (Harrowfield) · Harrowfield (village; named in CANON_CORE only via an elite's title) · the Long Hedge · the Apiary Terraces · the Briar Nursery · the Stump of Saint Edrec.
+- The Singing Hollow · the Grafting-Hall · the Elders' Walk · Fen-under-Beech · Cinder Hollow · the Sunken Moot · Low Tarn's water-meadow and moot-tree.
+- The Counting Basin · the Drowned Quarter · Fishmarket Stairs · the Vault of Standing Accounts · the Witness Stairs · the Inkwharf · the Tide Chapel · *the Borrowed Hour* (ship).
+- The Hall of Uncarved Stelae · Amaruth (capital of Kesh-Amaruth) · the Second Inscription (stela-yard) · the Supper-Stone · Harrow Hall · the Gilded Ossuary · the Dispensary gallery · the Deep Cut · the Lamp-Court · Saint Maud's hospice (Aurenhold; a saint, not the queen) · the Unlit Abbey · the Root-Heart.
+
+**Terms, rites and events**
+- The Single Inscription (Kesh, 611 YC) · the Blanks · Name-letters / Unnamed (mechanic) · the Second Supper · Guest-Peace · the Tidal Rite · the Great Tithe's "tithe-posts" · the Fair Lists · the Count · Leaf-given (status) · the Thorn-Nurses · Thorn-Midwife · Communicants · the Inner Ring (of the Vigil) · Knight-Porter · the Dispensation · *The Same Hand* samples: "the Under-Scribe" (Witness alias at Tessaly's court) · difficulty tiers Wake / Thorned / Rooted / Hushed / Unrooted.
+
+**Items**
+- *Fealty* · the Hanging Crown · Tithe-Ledger Leaves · Kingsap · *Sevenmouth* · Wrong-Season Mantle · Pressed Leaves · Seed of the Thousand-Leaf · the Tallymistress's Seal · *Fair Weight* · *Mine (Probable)* · the One Name's Sceptre · Cartouche of the Small Chair · River-glass · Redmaw's Guest-Cup · Second Ribs · God-marrow · the Last Lamp · Mason's Grid · Crown-Fruit Ichor · *Silence* · *Obedience* · Marshal's Sash · Thornling's Circlet · the Privy Seal · *Northern Contingencies* · Seraphine's Crozier · Mended Vestment · the Clapperless Bell · Undyed Habit · Stillwater · Unbroken Oath · Spring That Never Happened · the Short List · *Lacuna* · the four ending keepsakes (the Shelved Ledger, a Thorn, the empty slot, the Pen).
+- *Last Kindness* · Your Grave-Tag · Tithe Road Burial Register · Penn's Counterweight · Knight-Porter's Keyring · *Standing Orders, King's Gate* · Midwife's Thread · the First Prick · the Other Horse · Grafting Knife of Low Tarn · Label-cord · Tine of Tarnwatch · Braid-Ring of Low Tarn · Lantern of the Elders' Walk · Shawl of Many Hands · the Knotted Cord · Trevanion's Balance · Yoke of Standing Accounts · Linnet's Primer · the Lector's Coat · Host's Torc · Salt-Cellar of Harrow Hall · Surveyor's Arm · Marrow Transcription · and the twenty elite drops listed in §7.
+
+**Music cue titles**
+- "Fealty" · "Seven Mouths" · "Fair Weight" · "The Single Inscription" · "Second Supper" · "He Is Risen (He Is Not)" · "The Third Clause" · "Northern Contingencies" · "Unwept" · "The Ledger" · "Six Foot and a Tag" · "None In, None Out" · "Dusk Round".
+
+**Flags introduced** (to be registered in `QUEST_ARCHITECTURE.md`)
+- `flag.sexton_buried` · `flag.penn_relieved` · `flag.tarrow_apostate` · `flag.tobren_fate` · `flag.posts_saved` · `flag.crayle_yielded` · `flag.hart_spared` · `flag.maedra_alive` · `flag.host_fate` · `flag.brine_ally` · `flag.auditor_finding` · `flag.brimming_spared` · `flag.one_name_seated` · `flag.redmaw_clean` · `flag.harrow_fate` · `flag.linnet_fate` · `flag.soule_fate` · `flag.seraphine_fate`.
+
+**Items for cross-document reconciliation**
+- This document assumes Aldric IV was crowned 1,155 YC and is 63; that Iselde was sent from the capital three days before the Thornwake; that Crayle delivered the four bodies to the Sexton; and that Orrin has been buying Thornwake memories from Port Vey ("E."). None contradicts CANON_CORE; all should be confirmed in `HISTORICAL_TIMELINE.md` / `CHARACTER_BIBLE.md`.
+- `boss.crayle`, `boss.marr`, `boss.seraphine`, `boss.abbot_of_no_name`, `boss.remembered(.class)` and `boss.kernel` are ids coined here for the story antagonists, who had no ids in CANON_CORE §11.
