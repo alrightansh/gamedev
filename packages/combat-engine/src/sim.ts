@@ -413,8 +413,11 @@ export class Sim {
     }
     if (owner?.kind === 'player') this.breakWalls(p);
     if (eff?.zoneAtEnd && owner) {
-      const d = toFp(eff.zoneAtEnd.distance);
-      this.spawnZone(eff.zoneAtEnd.zone, p.x + Math.trunc((p.dx * d) / FP), p.y + Math.trunc((p.dy * d) / FP), owner.id, owner.team, owner.room);
+      // Pull the zone back toward the caster until it sits on open floor (never inside a wall).
+      let d = toFp(eff.zoneAtEnd.distance);
+      const at = (): [number, number] => [p.x + Math.trunc((p.dx * d) / FP), p.y + Math.trunc((p.dy * d) / FP)];
+      while (d > 0 && this.blocked(at()[0], at()[1], 100)) d -= 64;
+      if (d > 0) this.spawnZone(eff.zoneAtEnd.zone, at()[0], at()[1], owner.id, owner.team, owner.room);
     }
   }
 

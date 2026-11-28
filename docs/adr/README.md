@@ -56,3 +56,4 @@ The concrete trigger that should reopen this decision.
 | [0006](0006-keycloak-bff-identity.md) | Keycloak identity with a backend-for-frontend | Proposed (Phase 0) |
 | [0007](0007-postgresql-drizzle-schema-per-module.md) | PostgreSQL 16, Drizzle migrations, schema and role per module | Proposed (Phase 0) |
 | [0008](0008-data-driven-content-zod.md) | Data-driven content validated with Zod | Proposed (Phase 0) |
+| [0009](0009-phase-1-implementation-deviations.md) | Phase 1 implementation deviations | Accepted |
