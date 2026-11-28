@@ -449,3 +449,417 @@ The Tree's Liath is the Liath of the last instant: kneeling, hands in the earth,
 **Mechanics as narrative.** Leaf, Fang and Thorn are what she was taught — the orthodox, upward Greenspeech. Root is what she is. The Sap economy makes the player *feel* the Kindred ethic (everything is fed by something) and Leaf-Giving makes them spend themselves on purpose. Rootspeech is the only launch ultimate that can hurt its user: the game never tells the player not to use it. It simply answers.
 
 ---
+
+# PART 4 — THE RAVAGER: DREGAN VOSK
+
+> *"Seven of the nine are dead and I feel exactly as I did before the first. Somebody tell me what that means. No — don't."*
+
+## 4.1 Dossier
+
+**1. Full name.** Dregan Vosk, called **the Oathless**. By Karrowmark usage, Dregan Harl's-son of Clan Vosk. By a parchment he has never seen: Dregan, natural son of Aldric IV Aldervane.
+
+**2. Age.** Thirty-four at death (born midwinter, 1,152 YC).
+
+**3. Origin.** Voskgarth, the hall of Clan Vosk on the Antler Water in southern Karrowmark. Born in Caer Aldren; he does not know it.
+
+**4. Physical appearance.** Big, rangy, long in the arm; a body that looks underfed and is not. Red-brown hair worn in the Vosk fashion, shaved at the sides, with the mourning-knots he has not cut out in five years. Grey eyes under a heavy, level brow — the **Aldervane brow**, though in the north they called it "his mother's southern look". A feast-brand on the right palm: the salt-scar of guest-right, given at the Salted Moot an hour before it was broken. Chain-gall on both wrists, fresh at death and never healed. Two bearded axes, mismatched: his own, and his brother Torv's. *Pixel-art read:* tall, forward-leaning silhouette; twin axes; rust-red hair and a red-stained wrap; the palm-brand glows faintly at high Hunger.
+
+**5. Personality.** Blunt, restless, quick to laugh and quicker to stop. He carries himself like a brawler and thinks like a hunter: patient about people, impatient about everything else. He is generous with food, uneasy at tables. He does not make promises — he says "I'll see" — and people take that for shiftiness when it is in fact the last scruple he has. Sober, he is better company than he believes. He hates being thanked.
+
+**6. Childhood.** Loud, crowded and happy. He was the middle child of Thane Harl's hearth: a big brother to copy, a small sister to carry about, a hall full of cousins. He was teased for his "southern face" and told his mother was a captive who died bearing him; he fought every boy who said it until they stopped. At nine he first felt the Hunger — at a boar-kill, a heat behind the breastbone that made the world slow and red — and his father watched him afterwards with an expression he took for pride.
+
+**7. Family history.** Clan Vosk were middling thanes on the Veldrenn border: tough, indebted, proud of an unbroken seat at the Red Moot since the Red Supper.
+- **Harl Vosk** — the man who raised him; thane; in truth his uncle. Died at the Salted Moot with a meat-knife in his hand.
+- **Ysra Vosk** — Harl's younger sister, sent to Caer Aldren at seventeen as a peace-hostage after a border war. The young King Aldric noticed her. She died within a month of Dregan's birth, of childbed fever or of convenience. **She is his mother.** In the north he was told she was "a southern thrall-wife"; the lie was arranged so that no one would count the months.
+- **Torv Vosk** — Harl's eldest son; brother in every way that matters; died at the Moot.
+- **Kessa Vosk** — Harl's daughter, sixteen at the Moot. She had saved him a seat.
+- **Aldric IV Aldervane** — his father. Paid Clan Vosk a silver-right for twenty years to keep the boy north and unremarked. The payments stopped in 1,180.
+- **Iselde Aldervane** — his half-sister. **Tobren** — his nephew. He knows of neither as kin.
+
+**8. Cultural background.** Karrowmark: clan, hall, blood-debt and **feast-law**. A guest who has taken salt is sacred; a host who breaks salt is lower than a beast. Disputes are spoken aloud before the moot, where a claimant must first state *where they stood* when the wrong was done — testimony is sworn standing in the place of one's own conduct. The clans descend from those who ate their god at the Red Supper and carry the **Red Inheritance**; they call it "the Bough in the blood" and treat it as both honour and livestock: something to be fed carefully and kept penned. Karrowmarkers speak short, feast long, and consider southern courtesy a form of lying.
+
+**9. Education and training.** Raised to the axe from six; blooded at fifteen in a cattle-raid; fought the full five years of the Thaneswar (1,176–81) as his father's left hand and came out of it with a name for ending fights quickly. Taught the **penning** of the Hunger by the clan's feast-warden, **Old Mother Garrun** — breath, salt on the tongue, counting one's kin by name until the red goes down. He can read tally-runes and no other script. He knows feast-law the way Maelis knows oaths.
+
+**10. Important relationships.**
+- **Vara Harrow** — daughter of the host-thane; his lover in secret for the last two years of the war, when a Vosk and a Harrow could have been killed for it by either side. She told him to go and see to his horse.
+- **Harl, Torv, Kessa** — the dead he counts when he pens the Hunger. He has started losing the order.
+- **Thane Gorrim Harrow** — the Salt-Host. The face on five years of hatred.
+- **Old Mother Garrun** — the feast-warden who taught him the penning; she survived the Moot by being too old to travel to it; she is the only living person who has seen the silver-right.
+- **Chancellor Ludovic Marr** — a name on a paymaster's seal. Not yet a face.
+- **Aldric IV** — a king he would have said he had never met.
+
+**11. Major personal tragedy.** **The Salted Moot** (autumn, 1,181). The peace-feast that was to end the Thaneswar, hosted by Gorrim Harrow at Harrowstead's lower hall. Salt was given and taken. Between the meat and the mead the doors were barred and the Harrows and their allies killed every Vosk in the hall — forty-one people, the whole of the clan's blood — and then *salted the bodies* so they could not be laid in barrow. Clan Vosk ended in the time it takes to eat a meal. Dregan was in the stable-yard.
+
+**12. Greatest achievement.** One he does not count. On the Thornwake he was chained twelfth of twelve in a Veldrenn prison-cart on the Tithe Road when the Briar came up through the cobbles. The Hunger let him snap his own shackle. He was clear, and the road north was open. He turned round and put both hands on the cart's ring-bolt and pulled until it came out of the oak or his heart stopped, and it was his heart. It was the first time since the Moot that he went back. Eleven died anyway. He says, when he says anything: "It didn't work."
+
+**13. Greatest failure.** He walked out of the hall and did not warn his kin. He stood by his horse and heard the bar drop, and heard it begin, and for the length of time it took he did not move.
+
+**14. Secrets.**
+- *Kept:* Vara warned him. He let the world believe he was late to the feast. Under feast-law he can never swear the blood-debt, because swearing requires stating where he stood — which is why he is **the Oathless**, why no clan may shelter him, and why every killing he has done since is, in law, plain murder.
+- *Kept:* he still loves her. He has spent five years killing her family.
+- *Not known to him:* he is Aldric Aldervane's son. The Moot was arranged by Chancellor Marr, through Harrow hands and Veldrenn silver, to end a bastard line the moment the king's payments — and the king's attention — lapsed. Forty-one people were killed to hide the death of one. He was the one, and he was not in the room.
+- *Not known to him:* his arrest in 1,186 was not chance either.
+
+**15. Internal conflicts.** Revenge against the suspicion that revenge is a way of not looking at the stable-yard. Loyalty to the dead against love for the living daughter of their killer. The Hunger as *his* strength against the Hunger as Karrow's appetite wearing his arms. And, when he learns it: a claim to the throne of the kingdom that murdered his clan, by blood of the king whose root ate the people chained beside him.
+
+**16. Motivations.** Finish the nine. Find whoever paid for it. Under that, unspoken: be made to say where he stood, by someone with the right to ask.
+
+**17. Fears.** Barred doors. The sound of a hall going quiet. That the Hunger was what kept him in the yard — that some old appetite in his blood *wanted* the feast to happen. That he will meet Vara. That he will not.
+
+**18. Moral beliefs.** Blood answers blood. A debt unpaid rots the debtor. Guests are sacred — he has never harmed anyone who shared food with him and it is the one law he has left. He believes he is past being a good man and has settled for being a useful one. He is wrong about the first part and the story will make him prove it.
+
+**19. Personal objectives.** (a) Kill Gorrim Harrow. (b) Follow the silver to its source. (c) Stand before the Red Moot. (d) Find Vara. (e) Decide what to do with a crown. (f) Find out whose the Hunger is.
+
+**20. Relationship with the World Tree.** Karrowmark's faith is not in the Tree but in what fell from it: Karrow, the Red Bough, eaten and carried. To Dregan the Rootmother is a southern thing, the god of tax-collectors. Yet he is tied to it twice over without knowing — by Aldervane blood, which the Root-Tithe has bound to the Caer Aldren root for eleven centuries, and by Karrow-flesh, which is Firstfruit. Unrooted, he has kept the Inheritance (it is in the meat of him, not the sap) and it has grown *louder*, because the Tree's damping hand is off it.
+
+**21. Relationship with the corruption.** He died in the Briar's first minute, chained among its intended meal; he has no reverence and no theory, only a clear memory of what it did to eleven strangers. He is the party's bluntest instrument against it. But the Briar *does not rise against him as it should* in the Under-Vault — the root knows Aldervane blood — and that is the first loose thread. The Hush he likes, at first, more than he should: it is quiet in there, and the Hunger goes still.
+
+**22. Hidden personal revelation.** In two strokes. *First* (Age I, the Rooted King): the dying king, looking up from his throne of root, says, "Ysra's boy. You have my brow," and the Briar draws back from Dregan's feet. He does not believe it until the silver-right is in his hand. *Second* (Age II, Marr): the Salted Moot was not a clan betrayal. It was a chancery matter — a line item. Gorrim Harrow was a hired knife who thought he was settling a war. Dregan has spent five years, and seven lives, on the wrong throats; and every person in that hall died because of who he was, while he stood outside because of who he loved.
+
+**23. Development across the campaign.**
+- *Age I.* A hunter with two names left on his list, dragged into something larger. Kills a king who calls him son. In Port Vey he finds that Vara Harrow sold her memory of the Moot — and that it can be bought. Ends Age I holding proof of his blood and no idea what to do with it.
+- *Age II.* The Forgotten Thrones is his Age. Karrowmark; Gorrim; the Red Moot; Marr. He must at last say where he stood. Vorga Redmaw wants what is in his veins: Bough-blood crossed with root-bound blood, the nearest thing alive to a vessel.
+- *Age III.* The truth of the Red Supper is disputed around him (never settled — CANON_CORE §12). Whether Karrow asked to be eaten matters to him for an obvious reason: he wants to know if a god can consent to what is done in its name.
+- *Age IV.* Meets **the Sworn Vosk**. The Hush offers quiet.
+- *Age V.* Decides what he is owed, and what he owes.
+
+**24. Possible endings.**
+- *Keep the Root — "The Thorn-Thane."* He takes the crown he despises, because someone will, and rules Veldrenn and the south-march as a king who knows precisely what thrones are built on. The Tithe ends in his reign. He never learns whether something else began.
+- *Unroot — "Salt on the Bough."* He lets the Hunger have everything, once, aimed at the root: Karrow's last meal. Nothing of the god or the man comes back from it.
+- *The Stillness — "The Yard."* He walks into the quiet. The Moot never happens, because nothing does. The ending plays the stable-yard, the horse, the open door — and no sound at all.
+- *The Graft — "The Long Table."* (Hidden.) He swears, finally — not a blood-debt but a guest-oath: a hall where anyone who takes salt is kin. Clan Vosk has forty-one empty seats; he fills them with the living. Requires: stating where he stood before the Moot (`pq.ravager.06`), Vara's memory witnessed rather than destroyed, the Hunger penned rather than fed at Redmaw's table.
+
+**25. Unique dialogue and quest interactions.**
+- **Karrowmark standing:** can invoke feast-law (guest-right, challenge, moot-speech) to open non-violent routes with Red Moot NPCs — and, as the Oathless, finds some doors barred that are open to everyone else.
+- **Feels the Hunger near god-relics:** an on-screen pulse near Firstfruit remains (Aurenthal's relics, memory-salt in quantity, Karrow-barrows) that reveals hidden caches and warns of Reliquary constructs.
+- **The root knows him:** in the Under-Vault and other Aldervane-bound places, certain Briar hazards are slower to trigger on him. Nobody comments in Age I except Liath.
+- Thorn Vigil and court NPCs occasionally misaddress him ("Your— …forgive me. Trick of the light.").
+- He will not attack an NPC with whom he has shared food; authored encounters respect this (some hostile NPCs offer bread precisely to bind him).
+- With Factor Piero Lank: follows coin, not clues — alternative investigation routes through ledgers.
+
+## 4.2 Voice guide
+
+**Register:** short, physical, northern. Verbs first. Jokes that are not quite jokes. Says "I'll see" for "yes". Never says "I promise", "I swear" or "on my word" — writers must not give him those phrases until `pq.ravager.06` permits it. Counts kin under his breath when holding the Hunger: *Harl. Torv. Kessa.*
+
+*Combat barks*
+1. "Mine."
+2. "Come on, then. I've eaten worse."
+3. (high Hunger) "Harl. Torv. Kessa. Harl. Torv—"
+4. (execute) "Supper."
+5. (ally downed) "Not again. *Not again.*"
+6. (Karrow Wakes) "It's not me you'll want to run from."
+7. (after rage ends) "…Who did I hit?"
+
+*Hub and travel*
+8. "I don't swear things. Ask me for something I can do with my hands."
+9. "Five years. Seven men. Still hungry. Funny, that."
+10. (to Jessamy Roake) "You feed four hundred people on turnips and spite. In my country you'd be a thane."
+11. (to Orrin Tallow) "Write what you like. Just don't read it back to me."
+12. (to Maelis) "You guarded a door for a man you never questioned. I walked out of one. I don't know which of us should be telling the other anything."
+
+*Confrontations*
+13. (to the Rooted King) "I had a father. He died with a meat-knife in his hand, facing the door. You're a thing in a chair."
+14. (to Gorrim Harrow) "You gave me salt. Look at my hand. *Look* at it."
+15. (to Vara, on seeing her) "…I saw to the horse."
+16. (to Vorga Redmaw) "You want what's in my blood? Every bastard does, apparently. Get in the queue."
+
+*Echo barks*
+17. "Well. One of us should've gone back in."
+18. "Did you stay in the yard too?" / "Aye." / "Thought so."
+
+## 4.3 Introduction — the Tithe Road Catacombs
+
+**Wakes:** in the paupers' gallery, stacked — one of twelve laid in a single long niche, head to foot, the other eleven now only shapes under sacking with thorn growing through. A length of chain is still on his wrist. In his right hand, which had to be buried as it was because it would not open, is an iron ring-bolt with a fist of oak still attached.
+
+**Remembers:** the cart; rain; a boy two places up the chain saying the Canopy prayers wrong; the cobbles lifting. Breaking his shackle. *Running.* (He remembers the intention as the act. The ring-bolt is how he learns otherwise — within the first hour, which is why his twist is not about false memory but about what he makes of a true one.)
+
+**The grave.** No stone. A tally-board at the mouth of the niche, twelve notches, eleven with small marks beside them where the Sexton learned or guessed a name. The twelfth:
+
+> TWELFTH MAN. NORTHERNER. NO NAME GIVEN.
+> *Came in holding the bolt. Was already free.*
+> Tithe-feast, 1,186
+
+Hollin Marsh's tally: *"Twelve off the tithe-cart. Eleven still locked on. One with his iron broke, and he'd come back and tore the whole anchor out the bed, and died of it by the look. I've buried soldiers who did less. I didn't have his name so I gave him the bolt."*
+
+**Class-specific beat:** Marsh, mid-fight: "You. The one who came back. Why'd you come back? I've wondered all year." Dregan's reply is the only intro line in which a player character has no answer: "…I'll see."
+
+## 4.4 Personal questline — `pq.ravager`
+
+| id | Title | Age | Summary | Key decision |
+|---|---|---|---|---|
+| `pq.ravager.01` | **Chain of Twelve** | I (launch) | The tally-board, the bolt, eleven names. Some have kin in Emberwick. | Carry word to the kin; keep the bolt (becomes an off-hand trinket) or leave it on the board. Whether he lets anyone call what he did brave (`flag.ravager_owns_the_bolt`). |
+| `pq.ravager.02` | **Thorn-Pennies** | I (launch) | The Harrows were paid in fresh Veldrenn silver. With Factor Piero Lank, follow the coin through Briarmarch pay-chests to a chancery seal. | Trade Lank a debt for the ledger, steal it, or pay in memory. |
+| `pq.ravager.03` | **The Horse at the Door** | I (launch) | Port Vey. Vara Harrow fled the north and sold the one thing she owned: her memory of the Salted Moot. It sits in a Tally-House vault with a price on it. She is in the city. | Buy and *witness* it (he sees the hall from inside, and himself leaving, through her eyes); destroy it unseen; or return it to her. Speak to her, or not. |
+| `pq.ravager.04` | **My Father's Brow** | I (launch) | After the Rooted King's words: Old Mother Garrun reaches Emberwick with the silver-right, twenty years of receipts, and Ysra Vosk's name. | Keep the parchment, burn it, or hand it to the court-in-exile's envoy. Tell the party, or tell no one (`flag.ravager_blood_known`). |
+| `pq.ravager.05` | **The Quiet Hand** | II | Marr. The Moot as a line of accounts. | Kill him, expose him, or — worst — bargain with him. |
+| `pq.ravager.06` | **Feast-Law** | II | Gorrim Harrow, and after him the Red Moot. To speak there he must state where he stood. | Say it — and swear at last — or remain Oathless and take what he wants by the axe. (Gate for the Graft variant.) |
+| `pq.ravager.07` | **The Supper-Table** | II–III | Vorga Redmaw sets him a place. His blood is the rarest dish in the north. | Feed the Hunger at her table; pen it; or turn the table over. |
+| `pq.ravager.08` | **The Vosk Who Swore** | IV | His Remembered holds a hall full of the Vosk dead, all seated, all waiting for him to sit. | Sit; fight; or name them, one by one, until they can leave. |
+| `pq.ravager.09` | **Oathless** | V | What he is owed and owes. | Determines his ending variant (4.1 §24). |
+
+## 4.5 Unique NPC relationships
+
+- **Captain Jessamy Roake** — mutual, immediate, insulting respect. She gives him work that needs doing and no speeches.
+- **Factor Piero Lank** — the merchant treats him as a man with an account to settle, which is the first time anyone has put it in terms he trusts.
+- **Brenna Colt** — reforges Torv's axe to match his own if asked. If he asks, he loses the mismatch and gains a set bonus; several NPCs notice either way.
+- **Old Mother Garrun** — arrives in `pq.ravager.04`; stays in Emberwick; the only person permitted to call him "boy".
+- **Vara Harrow** — see Part 8.
+- **Sister Penitent Ruth** — she was nearly on a tithe-cart; he died on one. They do not discuss it and sit near each other at meals.
+- **Maelis Corvane** — see Part 7. She escorted carts like his.
+
+## 4.6 Special boss interactions
+
+| Boss | Interaction |
+|---|---|
+| `boss.sexton` | Unique line (4.3). |
+| `boss.rooted_king` | The king recognises him. Root-hazards in the arena are measurably slower to target a Ravager. Unique death line ("Ysra's boy…"). If Maelis is also present she gets a reaction line — she has finally placed the brow. |
+| `boss.thornling_prince` | Tobren, half-lost, addresses him as "Grandfather?" for one line — the blood confuses the Briar in him. A Ravager who has `flag.ravager_blood_known` can use it to interrupt one phase transition. |
+| `boss.the_brimming` Corenza Marlo | Among her borrowed selves is Vara's sold memory. Mid-fight she speaks one line as Vara, to him. |
+| `boss.salt_host` Gorrim Harrow | Feast-law duel option: a Ravager may demand the fight be held at table, changing the arena and removing adds, at the cost of a harsher enrage. Gorrim's death reveals the paymaster — and that he believed, to the end, he was ending a war. |
+| `boss.redmaw` | She fights to *take* a Ravager, not kill him: a unique grab mechanic that drains Hunger. |
+| `elite.` Skarn Bitterhand | One of the nine. If killed by a Ravager at high Hunger, a different (worse) line plays. |
+
+## 4.7 Loss List
+
+1. *(after Ch. 1)* The prayer the boy on the chain was saying wrong.
+2. *(after Ch. 3)* The order of the names. He begins saying *Torv. Harl. Kessa.*
+3. *(after Ch. 5)* What Kessa's laugh sounded like.
+4. *(Age II)* The colour of the horse.
+5. *(Age III)* Harl's face — replaced, cruelly, by clear recall of Aldric's.
+6. *(Age IV)* Whether Vara said "go" or "stay". (Restored only by her memory, if it was witnessed.)
+
+## 4.8 The Remembered — **the Sworn Vosk**
+
+The Tree's Dregan died with the bolt in his hand and has never doubted why. He remembers the names in order, Kessa's laugh, the horse. And — because the Grain keeps what was, not what was said — he remembers the yard exactly, has stated it before a moot of the recorded dead, has *sworn the blood-debt*, and is therefore everything the living Dregan is not: lawful, sheltered, certain. He is also wholly the Hunger's, because a sworn blood-debt is the cleanest meal Karrow ever had. He sits at the head of a hall of forty-one. His offer: "They kept your seat. She kept your seat. Sit down, brother. All you have to do is say where you stood, and you already know I've said it for you."
+
+## 4.9 Gameplay identity
+
+**Combat fantasy.** The fastest way to end a fight, and the worst thing to be near when it will not end. A close-range skirmisher who chains kills into momentum, heals by finishing, and rides a rising red tide that makes him stronger and less his own.
+
+**Resource — Hunger.** Builds by dealing and taking damage; decays out of combat. Three bands: *Penned* (controlled; abilities have their utility effects), *Fed* (more damage, more lifesteal), *Loosed* (maximum damage; some abilities change behaviour — wider, wilder, less precise; he takes more damage). The player can spend Hunger deliberately to stay Penned or ride it up. A "penning" input (hold to count the names) bleeds Hunger down at a cost in time.
+
+**Signature abilities.**
+1. **Twin Reaping** — the two-axe attack chain; alternating hands; the last hit of a full chain applies a deep bleed.
+2. **Barrow-Leap** — a long gap-closing leap that staggers on landing; resets on a kill.
+3. **Salt the Wound** — detonates and renews all bleeds on a target; in Loosed band it spreads them.
+4. **Feast-Law** — marks one enemy as *host*: it must face him, and every blow it lands on him returns as healing when it dies. Guest-right, inverted.
+5. **Red Supper** — an execution on a weakened enemy that heals him and fills Hunger. Bosses cannot be supped upon; their adds can.
+6. **Karrow Wakes** *(ultimate)* — the god in the blood stands up. For its duration he is Loosed without the penalties, larger, and hits in arcs. When it ends he is briefly staggered and Hunger drops to nothing — the only moment the Ravager is truly quiet.
+
+**Skill-tree branches.** **Reaver** (bleeds, attack speed, mobility) · **Feaster** (sustain: lifesteal, executes, kill-chains) · **Bough** (the god: deeper Loosed band, transformation) · **Oathless** *(hidden fourth branch, opened by `pq.ravager.04`)* — the discipline of *not*: power from holding Hunger at the brink without crossing, from spending it on control and on allies.
+
+**Mechanics as narrative.** Hunger is the question of whose strength it is, asked sixty times a minute. Reaver and Feaster are the man; Bough is Karrow; Oathless is the refusal to be either a clan's weapon or a god's. The penning input — counting the dead to stay himself — is the only place in the launch game where a player holds a button to *remember*. His Loss List erodes the names he is counting.
+
+---
+
+# PART 5 — THE NECROMANCER: LECTOR ISIDORE KELL
+
+> *"I was told that grief is love with nowhere to go. I found it somewhere to go. That was the mistake."*
+
+## 5.1 Dossier
+
+**1. Full name.** Isidore Barnabas Kell, Lector; formerly Chair of Mortuary Letters in the Free Lectorate of Vessarine. Struck from the Lectorate's Index in 1,179; in Vessarine, to be struck from the Index is to have one's works shelved without a name on the spine.
+
+**2. Age.** Fifty-two at death (born 1,134 YC).
+
+**3. Origin.** Vessarine, the City of Indices — the Registry Ward, in a tall narrow house backing on the necropolis wall.
+
+**4. Physical appearance.** Tall, stooped, thin as a quill; long ink-stained fingers; a scholar's pallor gone grey in the last year. A fine, deeply lined face with a high forehead and pale, tired, very intelligent eyes behind round lenses of Vessarine glass, one cracked. Close-cropped white hair. He dresses in a lector's black with the Chair's braid unpicked from the sleeve — he did it himself, neatly, before they could. On the inside of his left forearm, in his own hand, tattooed with a pen-nib and lamp-black the night he died: a line of text (see 5.3). *Pixel-art read:* tall narrow silhouette; black robe, white head; lens-glint; a floating open book as his casting focus, pages turning.
+
+**5. Personality.** Precise, courteous, dryly witty, and tired to the bone. He lectures when nervous and goes silent when moved. He treats the dead with more ceremony than the living and treats everyone as a potential student. He is honest about facts and has been dishonest with himself about motives for fourteen years. Pedantry is his armour; when it drops he is unexpectedly gentle. He cannot abide vagueness, cruelty, or people who say "passed on".
+
+**6. Childhood.** Quiet and bookish among the dead. His father indexed burials for the Necropolis Registry and took him along; the boy learned his letters from tomb-plates and did his sums in the columns of the death-rolls. He was not morbid. He was *tidy*: it troubled him, from very young, when a slab had no name. He once spent a winter, aged ten, working out from parish tallies who was in an unmarked pauper vault, and presented the Registrar with forty-three names. The Registrar gave him a pen.
+
+**7. Family history.** A line of clerks. Father: **Barnabas Kell**, indexer of the Necropolis Registry, who believed that the only afterlife anyone could be sure of was an accurate entry. Mother: **Octavia Kell**, translator of Old Ysmaric contracts, from whom he had his languages. Wife: **Livia Kell**, born **Livia Sabine**, now Deputy Registrar of Vessarine; she left him in 1,178 on the night he brought the child home and has not spoken his name since. She is alive. *She remembers Linnet's face.* Daughter: **Linnet Kell**, born 1,162, died of the Grey Fever in the spring of 1,173, aged eleven.
+
+**8. Cultural background.** Vessarine: a secular scholar-city built on its own necropolis, governed by a Council of Chairs, proud of footnotes and suspicious of revelation. Its civic religion is **the Index** — the conviction that to be accurately recorded is the whole of what the living owe the dead. Vessarines argue for pleasure, sue for sport, and consider the Sevenfold Canopy a regrettable foreign enthusiasm. Mortuary scholarship is respectable; *practical* mortuary scholarship is the one thing the city will not forgive, because it suggests the Index is not enough.
+
+**9. Education and training.** The Lectorate from fourteen; a reader at twenty; Chair of Mortuary Letters at thirty-nine, the youngest in a century. His field was funerary script — epitaphs, death-rolls, the grammar of memorial. In the restricted stacks he assembled the scattered fragments of the **Vhalic Letters** and learned, first as philology and then not, the art they describe: **Grainreading**, the reading of the recorded dead. He reads Old Ysmaric fluently, Vhalic script uniquely well, and the recently dead as other people read a face.
+
+**10. Important relationships.**
+- **Linnet** — everything. A sharp, funny, argumentative child who corrected his Ysmaric at eight.
+- **Livia** — a marriage of two exact minds; she grieved by indexing, he by refusing to close the entry. He still writes to her. He has never sent one.
+- **Linnet-Who-Is-Not** — what he made. She called him "Father" for two years and then, one morning, "Lector".
+- **Provost Hesper Lune** — his former student, who presided over his striking with perfect procedure and tears in her eyes.
+- **Perpetua Sorn** — rival, correspondent, the Rubricator of the Marginalia (which he suspected and never confirmed). She tried to recruit him in 1,175. He declined, because he did not yet want to know what else had been erased.
+- **Brother-Sexton Hollin Marsh** — an unlikely friend of his last year: two men who believed the dead were owed careful work.
+- **Vhal** — the author. A dead god, he assumed.
+
+**11. Major personal tragedy.** Linnet's death; and then, worse because chosen, her return. The Grey Fever took her in nine days. He held the pen at her entry in the Registry and could not write the date.
+
+**12. Greatest achievement.** **The Named Pits.** In the Grey Fever of 1,172–73 Vessarine dug mass graves faster than the Registry could record. Kell — a senior lector with a dying daughter — organised three hundred students into shifts that walked the fever-wards with slates, so that not one of the nineteen thousand dead went into the ground without a name on the roll. Vessarine considers it the Lectorate's finest hour. He considers it the thing he did instead of sitting with her. His scholarly monument, the **Kell Concordance** of mortuary scripts, now sits on the shelves with a blank spine.
+
+**13. Greatest failure.** He raised her. He read his daughter out of the Grain, five years dead, and lent the reading a body — and never once, in the doing, asked whether the child on the table was someone he was rescuing or something he was making.
+
+**14. Secrets.**
+- The Concordance's last appendix, never published, is a working grammar of Grainreading.
+- He does not remember Linnet's face. He conceals this by describing her in words he wrote down years ago and has memorised.
+- He was in the Tithe Road Catacombs on the Thornwake by design: he had found, in Hollin Marsh's deepest gallery, a place thin enough to attempt a second and deeper descent.
+- He knows, from the note on his arm, that he learned something down there that he has forgotten, and he is afraid to recover it.
+
+**15. Internal conflicts.** The scholar's duty to know against the father's wish not to. Whether a person is their memories — and if so, whether Linnet-Who-Is-Not is his daughter, a stranger, or *him*. Whether raising the dead is rescue, theft or vandalism. Whether the truth about the Grain is owed to a world that would be destroyed by it. Whether his art, which wears the dead away with every reading, is any different in kind from what he saw feeding below.
+
+**16. Motivations.** Find her. Understand what he made. Recover what he saw. Finish the Concordance honestly — the last entry.
+
+**17. Fears.** That she is suffering. That she is not, and never needed him. Livia's handwriting. The blank where a face should be. Being right about the note on his arm.
+
+**18. Moral beliefs.** The dead are owed accuracy. Ignorance is not innocence. Consent matters, and the dead cannot give it — a principle he held, taught, and broke. He does not believe in forgiveness as a feeling; he believes in corrected entries.
+
+**19. Personal objectives.** (a) Read his own lost memory of the descent. (b) Find Linnet-Who-Is-Not. (c) Learn what she is made of. (d) Face Livia. (e) Meet the author of his art. (f) Decide whether to publish.
+
+**20. Relationship with the World Tree.** As a Vessarine he regarded the Tree as geography and the Canopy's heaven as folklore. As a Grainreader he learned the Grain is real: there *is* a record, and it can be read. He took that for vindication of his city's creed — the Index made cosmic. Unrooted, his own life will never be entered there. For a man who believes that to be recorded is the only afterlife, this is the precise shape of damnation; he made a dry joke about it in the first hour and has not made one since.
+
+**21. Relationship with the corruption.** Scholarly, at first: the Briar interests him. The Briar-dead are *legible* to him — he can read them, since the Briar keeps what it takes — and he is the first to observe that Briar victims are better recorded than those who die in bed. He does not yet see what that implies. The Hush horrifies him more than it does anyone else: a Hush-taken body is a blank page. There is nothing to read. It is the unmarked vault of his childhood, made law.
+
+**22. Hidden personal revelation.** In 1,178, when he reached into the Grain for Linnet, she was not there to be had. A child's record is a thin thing, and five years of the Kernel's slow reading had worn hers to a few bright scraps: a fever-dream, a blue cup, the corrected Ysmaric. What he drew up and gave a body was assembled almost entirely from **his own memories of her** — the Grainreading took the fuller record, and the fuller record was in him. Everything Linnet-Who-Is-Not remembers of being his daughter, he no longer does. That is why he cannot recall her face: *she has it.* She is not his daughter returned. She is his grief, given a child's body and a will of its own — and she worked this out before he did, which is why she left.
+
+And on the Thornwake, in the deep gallery, he went down again to find whatever of the true Linnet remained — and saw the Kernel reading. Saw what the Grain is for. Saw one of the last bright scraps of his real daughter turn over like a page and go dark. He came up long enough to write on his arm, and died.
+
+**23. Development across the campaign.**
+- *Age I.* A man with a note he does not understand and a made child loose in the world. Recovers fragments of the descent through memory-salt in Port Vey; finds Linnet-Who-Is-Not's trail. Learns from the Mere that gods die — and that a dissolved goddess can still be *drunk*, which is uncomfortably near his own art.
+- *Age II.* Kesh-Amaruth: a kingdom of people with no names in the Grain at all. The Named Pits, inverted. He cannot read a single one of them, and it nearly breaks him.
+- *Age III.* His Age. Vessarine, Livia, Lune, the Marginalia; Aurenhold and the Reliquarists, who do industrially what he did once; and Vhal — not dead — who wrote the Letters as a warning and has watched them used as a manual. He recovers the whole memory. Paradise is a larder. He knows it first and must decide who else should.
+- *Age IV.* Meets **the Chair**: the Isidore Kell who is still in the Grain, with all his memories, including the face.
+- *Age V.* The last entry.
+
+**24. Possible endings.**
+- *Keep the Root — "The Registrar of the Dead."* He tells no one. He descends and stays, a clerk at the Kernel's elbow, to do the one thing he can: keep the Index *accurate* as it is consumed, so that each life is read whole and in order and not gnawed at random. It is the Named Pits forever.
+- *Unroot — "The Closed Book."* He publishes. The world learns what heaven is and pulls the thorn. Every record ends, his art with it. His final act is to write the date in Linnet's entry.
+- *The Stillness — "The Blank Spine."* He lets the Hush have the Index. No one is eaten because no one was. He is the last to forget her, and then he does not know he had a daughter, and is, for a moment, at peace.
+- *The Graft — "The Living Index."* (Hidden.) He teaches Grainreading turned inside out: not the dead read by one reader, but the living reading each other — memory kept in people, on purpose, as a common discipline. Linnet-Who-Is-Not is its first Chair. Requires: her treated as a person with a claim to her own existence (`pq.necromancer.03`), the gap in his memory left honest or filled only by Livia's freely given account, the truth published with care rather than hidden or hurled.
+
+**25. Unique dialogue and quest interactions.**
+- **Reads the recently dead:** can interact with marked corpses for a short "Reading" — a line or image of their last minutes — yielding optional clues, shortcuts and a number of small tragedies no other class sees.
+- **Reads Vhalic script:** marginal glosses in catacombs, Reliquarist workings and Quietist chapels are legible to him alone; they form an optional lore chain (`lore.vhalic_glosses`).
+- **Cannot read the Hush-taken:** attempting it returns nothing, and he reacts. This is a diagnostic other characters learn to use ("Lector — is there anything in this one?" / "No.").
+- **Cannot read the Unrooted** — including himself and his companions. He tries once, on his own grave. Law 12.
+- With Tomasin Wick: a scholar's shorthand. Wick will show him documents he shows no one else, earlier.
+- With Orrin Tallow: he is the first to remark, as a professional courtesy, on the Ledger-Keeper's *hand* — "Remarkably consistent. No drift at all. Most people's script ages with them."
+
+## 5.2 Voice guide
+
+**Register:** educated, measured, subordinate clauses; dry. Uses exact words (*died*, *corpse*, *raise*). Addresses people by title. Apologises to the dead before using them and thanks them after. When distressed his sentences get shorter and more grammatical, not less.
+
+*Combat barks*
+1. "Your pardon. I need you for a moment longer."
+2. "Annotated."
+3. (raising) "Rise, and say what you were doing."
+4. (ally downed) "No. I have seen where that goes. Get up."
+5. (Vhal's Comma) "A pause. Not a stop."
+6. (Unwept Procession) "All of you. I am sorry. *All of you.*"
+7. (low health) "This is — familiar."
+
+*Hub and travel*
+8. "People say *passed on* as though someone had taken a message."
+9. "I did not want her back. I want to be very clear about that, because it is the only defence I have. I wanted her *not gone*. Those are different, and the difference is a person."
+10. (to Father Emeric) "I envy you, Father. You have a doctrine. I have an appendix."
+11. (to Orrin Tallow) "May I see your pen? …Curious. It doesn't seem to wear."
+12. (to Liath) "You believe you woke it. I believe I looked at it. We should compare notes, when either of us can bear to."
+
+*Confrontations*
+13. (to Hollin Marsh) "Hollin. You buried me exactly where I asked. You always did careful work. I am sorry for this."
+14. (to Linnet-Who-Is-Not) "I am not going to ask you to come home. I am going to ask you what you would like to be called."
+15. (to Benedek Soule) "I raised one child and it cost me my Chair, my wife and my daughter's face. You do this by the *cartload*, Prime. With a budget."
+16. (to Vhal) "I have read you for thirty years. I had a great many questions. I find I have one. — Did you know what we would do with it?"
+
+*Echo barks*
+17. "Ah. Good. A second opinion."
+18. "Do you remember her face?" / "No." / "No. I had hoped it was only me."
+
+## 5.3 Introduction — the Tithe Road Catacombs
+
+**Wakes:** in the deepest finished gallery, in a proper stone loculus beside an old stair that goes further down than the catacombs should. He is laid out with his lenses folded on his chest and a lamp, long cold, at his head. He chose the place himself, in writing, the week before he died.
+
+**Remembers:** the stair. Chalk circles. Hollin's voice above, saying he'd wait at the top with a rope. The descent beginning — and then nothing, a clean excision, and then his own arm, and ink.
+
+**The note,** on the inside of his left forearm, in his own exact hand, unfinished:
+
+> DO NOT GO DOWN AGAIN.
+> DO NOT LET THEM PRAY.
+> SHE IS NOT IN TH
+
+**The grave.** Cut neatly, by a man who was told what to cut:
+
+> ISIDORE KELL, LECTOR
+> *He asked to be put near the old stair.*
+> *He asked that the date be left for someone else to write.*
+
+There is no date. Hollin Marsh's tally: *"The Lector. Paid me a year's coin to work below after dark and never once disturbed a bone he didn't put back. Came up the stair on his own feet with his eyes gone white and wrote on himself and lay down. I left the date off like he wanted. I don't know who he thought was coming."*
+
+**Class-specific beat:** he may attempt to Read his own grave. Result: nothing. He understands what that means before any other character understands what they are. Marsh, mid-fight: "Lector — what was down there? You never said. *What was down there?*" — "I don't know, Hollin. I wrote it down so that I wouldn't have to."
+
+## 5.4 Personal questline — `pq.necromancer`
+
+| id | Title | Age | Summary | Key decision |
+|---|---|---|---|---|
+| `pq.necromancer.01` | **A Note in My Own Hand** | I (launch) | The grave, the note, the old stair — now choked with Briar and sealed. Hollin's rope is still tied at the top. | Write the date on his own stone, or leave it blank. Show the note to the hub, or keep his sleeve down (`flag.necro_note_shared`). |
+| `pq.necromancer.02` | **The Blank Spine** | I (launch) | Tomasin Wick has a copy of the Kell Concordance — with the unpublished appendix, in Perpetua Sorn's copying hand. Someone has been reading him. | Accept the Marginalia's correspondence, refuse it, or demand to know who else has the appendix. |
+| `pq.necromancer.03` | **Not-Linnet** | I (launch) | Port Vey. A child who is not a child buys memory-salt in small, regular quantities — to hold herself together, as his borrowed memories wear. Tied to `boss.linnet` (alternative outcomes). | Ask her name and accept the answer; try to bring her "home"; or — the old temptation — attempt to *correct* her. |
+| `pq.necromancer.04` | **The Face I Cannot** | I (launch) | Buying back the memory of his death returns the descent in shards. Separately: the Auditor of Tides holds a schoolfriend's sold memory of Linnet at ten. | Take a stranger's memory of his daughter's face to fill the gap; leave the gap honest; or give the memory to Linnet-Who-Is-Not instead. |
+| `pq.necromancer.05` | **Named Pits** | II | Kesh-Amaruth. A whole people, and not one legible. He tries anyway. | Attempt to rebuild a single Keshite name from physical evidence (a long optional puzzle chain), or accept that some entries cannot be corrected. |
+| `pq.necromancer.06` | **The Chair of Mortuary Letters** | III | Vessarine. Hesper Lune offers reinstatement in exchange for silence. Livia will see him once. | Take the Chair; refuse it; ask Livia to describe their daughter, or find he has no right to ask. |
+| `pq.necromancer.07` | **The Unwept** | III | Vhal. The Letters were a warning. The whole descent is recovered. | Publish what the Grain is; withhold it; or give it to one institution (Canopy, Lectorate, Marginalia) and let them decide. |
+| `pq.necromancer.08` | **The Lector Who Did Not Descend** | IV | His Remembered still holds the Chair, the marriage, the face. | Destroy the last complete memory of the true Linnet with him; yield; or ask him to describe her, once, and then decide. |
+| `pq.necromancer.09` | **Comma** | V | The last entry. | Determines his ending variant (5.1 §24). |
+
+## 5.5 Unique NPC relationships
+
+- **Tomasin Wick** — the boy is star-struck and trying to hide it; Kell is the scholar whose blank-spined book made Wick a copyist. Kell becomes, without intending it, his teacher — and thus a channel for *The Same Hand*.
+- **Father Emeric Holloway** — the richest hub relationship in the game for a Necromancer: a man of the Index and a man of faith, each of whom will lose the thing he believes in. Kell is the one person who could tell Emeric early. Whether he does is tracked (`flag.emeric_warned`).
+- **Perpetua Sorn** — by letter throughout Age I; adversarial, affectionate, exact.
+- **Livia Kell** — offstage until Age III. Letters he writes and does not send accumulate in his hub room as a readable collection.
+- **Linnet-Who-Is-Not** — see Part 8.
+- **Sister Penitent Ruth** — she asks him the question no one else dares: "The ones the Briar took. Are they all right, in there?" His honest Age I answer — "They are very well recorded" — is the worst comfort he ever gives.
+
+## 5.6 Special boss interactions
+
+| Boss | Interaction |
+|---|---|
+| `boss.sexton` Hollin Marsh | They were friends. Unique dialogue (5.3). After the fight a Necromancer may Read Marsh — the only boss Reading in Chapter 1 — and receive his last clear thought, which concerns a clerk with inky hands. |
+| `boss.auditor_of_tides` | Holds the schoolfriend's memory of Linnet (`pq.necromancer.04`). It offers him the face mid-fight in exchange for standing still. |
+| `boss.the_brimming` | He alone can tell which of Corenza's voices are borrowed and which is hers, and can call it out — a soft targeting hint during her identity-shuffle phase. |
+| `boss.linnet` | Entirely different encounter flow for a Necromancer: the non-lethal outcomes are available to all parties, but only he can open with a question instead of a blow. She fights with *his* early kit. |
+| `boss.marrow_miner` Benedek Soule | Kell can read the Reliquarist workings in the arena and disable one extraction engine before the fight. |
+| `boss.rooted_king` | He can Read the tithe-dead in the root and speak three of their names aloud; each name spoken briefly stills one of the king's limbs (law 6). Universal alternative: the same names can be found on the pilgrims' tally. |
+| `boss.one_name` Othmar Kesh | His Readings fail in the arena — there is nothing recorded but the king. His minion abilities are replaced for the fight by a temporary kit; he is the only class the boss addresses as "clerk". |
+| Vhal, the Abbot of No Name | Recognises his own art and corrects Kell's grammar. |
+
+## 5.7 Loss List
+
+His losses are distinct in kind: most of what he has lost was taken before he died, by the raising. The Unrooted losses take what is left *around* the hole.
+
+1. *(before the game)* Linnet's face, voice and laugh — held by Linnet-Who-Is-Not.
+2. *(after Ch. 1)* What was at the bottom of the stair — until recovered by other means.
+3. *(after Ch. 3)* His father's handwriting.
+4. *(after Ch. 5)* The blue cup. (One of the last true scraps; he notices its absence.)
+5. *(Age II)* The words of the description of Linnet he memorised. He must read it from the page.
+6. *(Age III)* Livia's maiden name, for a chapter.
+7. *(Age IV)* Why the date was left off his stone.
+
+## 5.8 The Remembered — **the Chair**
+
+The Tree's Isidore Kell is recorded as he was on the stair: before the sight, before the note. He is still, in his own mind, a wronged scholar on the brink of vindication — and because the Grain keeps a life entire, he holds every memory of Linnet that existed in Isidore at the *moment of recording*… which is to say, the hole is in him too, since the raising came before. What he does have is everything since: the cup, the handwriting, the memorised words — and the certainty that the Grain is the Index made perfect. He is the last true believer in Vessarine's creed, and he has been set to *guard the stacks*. His offer is the cruellest of the four, because it is false and he does not know it: "Come back in, colleague. She is here. I have not found the shelf yet, but she is here. Help me look."
+
+(The quest title *The Lector Who Did Not Descend* is the Chair's description of himself. The player's Kell knows better: nothing is on that shelf.)
+
+## 5.9 Gameplay identity
+
+**Combat fantasy.** A scholar conducting an argument with the battlefield's dead. A ranged controller who turns each kill into a tool, marks enemies for ruin with a pen-stroke, and at the limit raises everyone who has fallen here — and who pays for all of it with records that do not grow back.
+
+**Resource — Record.** Displayed as pages. He gains pages by **Reading** corpses (a quick channel on any recorded enemy's body) and spends them to raise and to curse. Briar-dead yield extra pages (they are well kept); Hushed enemies and Hollows yield none. A secondary reserve, **his own**, lets him cast from health when pages run out — the Descent branch builds on this.
+
+**Signature abilities.**
+1. **Bone Index** — a line of bone lances drawn up from the floor; his basic ranged attack; pierces.
+2. **Read the Dead** — raise a **Reading** from a corpse: a short-lived minion that re-enacts its last minute — a soldier fights, an archer shoots, a hound runs down whatever killed it.
+3. **Marginal Note** — annotate an enemy: it takes more damage from all sources, and if it dies annotated its Reading is stronger and lasts longer.
+4. **Vhal's Comma** — a pause placed on one enemy: stasis, briefly untargetable and unable to act. On bosses, a short stagger.
+5. **Exhume the Argument** — detonate a corpse or dismiss a Reading in a burst that spreads Marginal Notes to everything struck.
+6. **The Unwept Procession** *(ultimate)* — every corpse in a wide area rises at once and walks, for a few seconds, against the living enemy; when it ends they lie down for good and *cannot be read again*.
+
+**Kept Readings.** Named elites and certain bosses leave Readings that can be **kept** — a persistent, slotted summon with its own voice lines. Each time a kept Reading is called, it loses a line. A much-used Reading eventually stands silent, and then will not rise. The UI shows the count. The game never tells the player to stop.
+
+**Skill-tree branches.** **Lector** (annotation: curses, amplification, control) · **Exhumer** (Readings: more, longer, stronger; kept Readings) · **Descent** (himself as the page: health-as-resource, self-sacrifice, Vhal's Comma mastery) · **Erasure** *(hidden fourth branch, opened by `pq.necromancer.03`)* — the art of laying down: power from *ending* Readings, releasing kept ones, closing entries. Mercy as a build.
+
+**Mechanics as narrative.** Law 5 — *reading consumes* — is the Necromancer's entire kit. Every minion is someone's last minute spent; every kept Reading is a person the player wears down by finding them useful. It is the Kernel's relation to the world in miniature, placed in the hands of a man who is going to be horrified by the Kernel. The Erasure branch exists so that the player can, if they choose, play the argument against necromancy from inside it.
+
+---
