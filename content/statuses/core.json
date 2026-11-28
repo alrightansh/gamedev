@@ -1,0 +1,76 @@
+[
+  {
+    "id": "status.guarding",
+    "name": "status.guarding.name",
+    "kind": "buff",
+    "frontalBlockBp": 2000,
+    "speedBp": 4000
+  },
+  {
+    "id": "status.stagger",
+    "name": "status.stagger.name",
+    "kind": "control",
+    "stunned": true
+  },
+  {
+    "id": "status.knockup",
+    "name": "status.knockup.name",
+    "kind": "control",
+    "stunned": true
+  },
+  {
+    "id": "status.rooted",
+    "name": "status.rooted.name",
+    "kind": "control",
+    "rooted": true
+  },
+  {
+    "id": "status.slow",
+    "name": "status.slow.name",
+    "kind": "debuff",
+    "speedBp": 6000
+  },
+  {
+    "id": "status.bleed",
+    "name": "status.bleed.name",
+    "kind": "dot",
+    "tickEveryMs": 1000,
+    "dotDamage": 2
+  },
+  {
+    "id": "status.thornrot",
+    "name": "status.thornrot.name",
+    "kind": "dot",
+    "stacking": "stack",
+    "maxStacks": 5,
+    "tickEveryMs": 1000,
+    "dotDamage": 2,
+    "damageType": "thorn"
+  },
+  {
+    "id": "status.fortified",
+    "name": "status.fortified.name",
+    "kind": "buff",
+    "damageTakenBp": 6000,
+    "tickEveryMs": 500,
+    "resourcePerSecond": 6
+  },
+  {
+    "id": "status.clause_bound",
+    "name": "status.clause_bound.name",
+    "kind": "debuff",
+    "speedBp": 5000,
+    "damageTakenBp": 12000
+  },
+  {
+    "id": "status.tagged",
+    "name": "status.tagged.name",
+    "kind": "debuff"
+  },
+  {
+    "id": "status.overgrown",
+    "name": "status.overgrown.name",
+    "kind": "buff",
+    "damageTakenBp": 8500
+  }
+]

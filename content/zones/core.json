@@ -1,0 +1,88 @@
+[
+  {
+    "id": "zone.open_grave",
+    "name": "zone.open_grave.name",
+    "radius": 0.8,
+    "durationMs": 12000,
+    "affects": "players",
+    "onEnter": [
+      {
+        "status": "status.rooted",
+        "durationMs": 1500
+      }
+    ],
+    "tick": {
+      "everyMs": 500,
+      "damage": 3
+    },
+    "maxPerOwner": 6,
+    "onExpire": {
+      "summon": "enemy.thornhusk",
+      "requiresOwnerPhase": 2,
+      "cap": 3
+    }
+  },
+  {
+    "id": "zone.soft_earth",
+    "name": "zone.soft_earth.name",
+    "radius": 0.8,
+    "durationMs": 0,
+    "affects": "players",
+    "onEnter": [
+      {
+        "status": "status.rooted",
+        "durationMs": 1500
+      }
+    ]
+  },
+  {
+    "id": "zone.briar_patch",
+    "name": "zone.briar_patch.name",
+    "radius": 1.0,
+    "durationMs": 8000,
+    "affects": "players",
+    "onEnter": [
+      {
+        "status": "status.thornrot",
+        "durationMs": 4000
+      }
+    ],
+    "whileInside": [
+      {
+        "status": "status.slow",
+        "durationMs": 300
+      }
+    ],
+    "tick": {
+      "everyMs": 500,
+      "damage": 2,
+      "damageType": "thorn"
+    }
+  },
+  {
+    "id": "zone.oaken_ward",
+    "name": "zone.oaken_ward.name",
+    "radius": 2.5,
+    "durationMs": 6000,
+    "affects": "allies",
+    "whileInside": [
+      {
+        "status": "status.fortified",
+        "durationMs": 300
+      }
+    ]
+  },
+  {
+    "id": "zone.third_clause",
+    "name": "zone.third_clause.name",
+    "radius": 3.0,
+    "durationMs": 6000,
+    "affects": "enemies",
+    "whileInside": [
+      {
+        "status": "status.clause_bound",
+        "durationMs": 300
+      }
+    ]
+  }
+]

@@ -1,0 +1,211 @@
+[
+  {
+    "id": "ability.warden.strike_1",
+    "name": "ability.warden.strike.name",
+    "cast": {
+      "windupMs": 100,
+      "activeMs": 100,
+      "recoveryMs": 200,
+      "moveBp": 3000
+    },
+    "combo": {
+      "next": "ability.warden.strike_2",
+      "windowMs": 500
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 100,
+        "shape": {
+          "kind": "cone",
+          "range": 1.7,
+          "angleDeg": 110
+        },
+        "damage": 7,
+        "poise": 6,
+        "knockback": 0.3
+      }
+    ],
+    "tags": [
+      "melee",
+      "basic"
+    ]
+  },
+  {
+    "id": "ability.warden.strike_2",
+    "name": "ability.warden.strike.name",
+    "cast": {
+      "windupMs": 100,
+      "activeMs": 100,
+      "recoveryMs": 200,
+      "moveBp": 3000
+    },
+    "combo": {
+      "next": "ability.warden.strike_3",
+      "windowMs": 500
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 100,
+        "shape": {
+          "kind": "cone",
+          "range": 1.7,
+          "angleDeg": 110
+        },
+        "damage": 8,
+        "poise": 6,
+        "knockback": 0.3
+      }
+    ],
+    "tags": [
+      "melee",
+      "basic"
+    ]
+  },
+  {
+    "id": "ability.warden.strike_3",
+    "name": "ability.warden.strike.name",
+    "cast": {
+      "windupMs": 200,
+      "activeMs": 100,
+      "recoveryMs": 300,
+      "moveBp": 1500
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 200,
+        "shape": {
+          "kind": "cone",
+          "range": 1.9,
+          "angleDeg": 130
+        },
+        "damage": 13,
+        "poise": 14,
+        "knockback": 1.0
+      }
+    ],
+    "tags": [
+      "melee",
+      "basic",
+      "heavy"
+    ]
+  },
+  {
+    "id": "ability.warden.dodge",
+    "name": "ability.warden.dodge.name",
+    "cooldownMs": 900,
+    "cast": {
+      "windupMs": 0,
+      "activeMs": 300,
+      "recoveryMs": 100
+    },
+    "effects": [
+      {
+        "type": "dash",
+        "atMs": 0,
+        "distance": 3.0,
+        "durationMs": 300,
+        "iframesMs": 200
+      }
+    ],
+    "tags": [
+      "dodge"
+    ]
+  },
+  {
+    "id": "ability.warden.stand_the_gate",
+    "name": "ability.warden.stand_the_gate.name",
+    "cast": {
+      "windupMs": 0,
+      "activeMs": 0,
+      "recoveryMs": 0
+    },
+    "hold": {
+      "status": "status.guarding",
+      "parryMs": 200
+    },
+    "tags": [
+      "guard"
+    ]
+  },
+  {
+    "id": "ability.warden.edrecs_reproach",
+    "name": "ability.warden.edrecs_reproach.name",
+    "cooldownMs": 6000,
+    "cost": 20,
+    "cast": {
+      "windupMs": 150,
+      "activeMs": 100,
+      "recoveryMs": 250
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 150,
+        "shape": {
+          "kind": "cone",
+          "range": 1.8,
+          "angleDeg": 90
+        },
+        "damage": 20,
+        "poise": 30,
+        "knockback": 1.5,
+        "apply": [
+          {
+            "status": "status.stagger",
+            "durationMs": 1200
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "melee",
+      "control"
+    ]
+  },
+  {
+    "id": "ability.warden.oaken_ward",
+    "name": "ability.warden.oaken_ward.name",
+    "cooldownMs": 14000,
+    "cast": {
+      "windupMs": 200,
+      "activeMs": 100,
+      "recoveryMs": 200
+    },
+    "effects": [
+      {
+        "type": "spawnZone",
+        "atMs": 200,
+        "zone": "zone.oaken_ward",
+        "origin": "self"
+      }
+    ],
+    "tags": [
+      "ward"
+    ]
+  },
+  {
+    "id": "ability.warden.third_clause",
+    "name": "ability.warden.third_clause.name",
+    "cooldownMs": 16000,
+    "cost": 30,
+    "cast": {
+      "windupMs": 250,
+      "activeMs": 100,
+      "recoveryMs": 200
+    },
+    "effects": [
+      {
+        "type": "spawnZone",
+        "atMs": 250,
+        "zone": "zone.third_clause",
+        "origin": "target"
+      }
+    ],
+    "tags": [
+      "control"
+    ]
+  }
+]

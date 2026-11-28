@@ -1,0 +1,161 @@
+[
+  {
+    "id": "ability.prickling.lunge",
+    "name": "ability.enemy.name",
+    "cooldownMs": 1200,
+    "telegraph": true,
+    "cast": {
+      "windupMs": 500,
+      "activeMs": 100,
+      "recoveryMs": 400
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 500,
+        "shape": {
+          "kind": "cone",
+          "range": 1.2,
+          "angleDeg": 90
+        },
+        "damage": 6
+      }
+    ]
+  },
+  {
+    "id": "ability.thornhusk.overhead",
+    "name": "ability.enemy.name",
+    "cooldownMs": 2500,
+    "telegraph": true,
+    "cast": {
+      "windupMs": 800,
+      "activeMs": 150,
+      "recoveryMs": 700
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 800,
+        "shape": {
+          "kind": "rect",
+          "length": 2.0,
+          "width": 1.4
+        },
+        "damage": 14,
+        "knockback": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ability.briar_hound.pounce",
+    "name": "ability.enemy.name",
+    "cooldownMs": 3200,
+    "telegraph": true,
+    "cast": {
+      "windupMs": 450,
+      "activeMs": 250,
+      "recoveryMs": 450
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 450,
+        "shape": {
+          "kind": "rect",
+          "length": 3.5,
+          "width": 1.0
+        },
+        "damage": 10,
+        "apply": [
+          {
+            "status": "status.bleed",
+            "durationMs": 3000
+          }
+        ]
+      },
+      {
+        "type": "dash",
+        "atMs": 460,
+        "distance": 3.2,
+        "durationMs": 200
+      }
+    ]
+  },
+  {
+    "id": "ability.briar_hound.bite",
+    "name": "ability.enemy.name",
+    "cooldownMs": 1400,
+    "telegraph": true,
+    "cast": {
+      "windupMs": 400,
+      "activeMs": 100,
+      "recoveryMs": 350
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 400,
+        "shape": {
+          "kind": "cone",
+          "range": 1.1,
+          "angleDeg": 100
+        },
+        "damage": 7
+      }
+    ]
+  },
+  {
+    "id": "ability.tithe_bearer.censer",
+    "name": "ability.enemy.name",
+    "cooldownMs": 3500,
+    "telegraph": true,
+    "cast": {
+      "windupMs": 1100,
+      "activeMs": 200,
+      "recoveryMs": 600
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 1100,
+        "shape": {
+          "kind": "circle",
+          "radius": 1.6
+        },
+        "damage": 14,
+        "origin": "target",
+        "damageType": "thorn",
+        "apply": [
+          {
+            "status": "status.thornrot",
+            "durationMs": 4000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ability.tithe_bearer.shove",
+    "name": "ability.enemy.name",
+    "cooldownMs": 2500,
+    "telegraph": true,
+    "cast": {
+      "windupMs": 500,
+      "activeMs": 100,
+      "recoveryMs": 500
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 500,
+        "shape": {
+          "kind": "cone",
+          "range": 1.3,
+          "angleDeg": 120
+        },
+        "damage": 6,
+        "knockback": 2.0
+      }
+    ]
+  }
+]

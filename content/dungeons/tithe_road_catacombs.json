@@ -1,0 +1,19 @@
+{
+  "id": "dungeon.tithe_road_catacombs",
+  "name": "dungeon.tithe_road_catacombs.name",
+  "rooms": [
+    "room.tithe_road.combat_pillars", "room.tithe_road.combat_hall", "room.tithe_road.combat_cross", "room.tithe_road.combat_ossuary",
+    "room.tithe_road.hazard_grave_field", "room.tithe_road.hazard_briar_gallery",
+    "room.tithe_road.elite_chapel", "room.tithe_road.elite_colonnade",
+    "room.tithe_road.treasure_reliquary", "room.tithe_road.secret_tag_store",
+    "room.tithe_road.lore_chapel_of_clauses", "room.tithe_road.lore_tag_room", "room.tithe_road.lore_pilgrim_mural",
+    "room.tithe_road.rest_lamp_niche"
+  ],
+  "entryRoom": "room.tithe_road.entry",
+  "bossRoom": "room.tithe_road.boss_unconsecrated_row",
+  "boss": "boss.sexton",
+  "mainPath": { "min": 6, "max": 8 },
+  "branches": { "treasure": 1, "secret": 1, "lore": 2, "elite": 1 },
+  "encounterTable": "encounter.tithe_road",
+  "eliteAffixStatus": "status.overgrown"
+}

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "ability.sexton.spade_sweep",
+    "name": "ability.enemy.name",
+    "cooldownMs": 2000,
+    "telegraph": true,
+    "cast": {
+      "windupMs": 700,
+      "activeMs": 150,
+      "recoveryMs": 600
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 700,
+        "shape": {
+          "kind": "cone",
+          "range": 2.5,
+          "angleDeg": 120
+        },
+        "damage": 18
+      }
+    ]
+  },
+  {
+    "id": "ability.sexton.bury",
+    "name": "ability.enemy.name",
+    "cooldownMs": 6000,
+    "telegraph": true,
+    "cast": {
+      "windupMs": 1000,
+      "activeMs": 200,
+      "recoveryMs": 1000
+    },
+    "followUp": {
+      "ability": "ability.sexton.bury_again",
+      "chanceBp": 4000,
+      "minPhase": 1,
+      "rotate16": 2
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 1000,
+        "shape": {
+          "kind": "rect",
+          "length": 4.0,
+          "width": 1.0
+        },
+        "damage": 28,
+        "zoneAtEnd": {
+          "zone": "zone.open_grave",
+          "distance": 3.5
+        }
+      }
+    ]
+  },
+  {
+    "id": "ability.sexton.bury_again",
+    "name": "ability.enemy.name",
+    "telegraph": true,
+    "cast": {
+      "windupMs": 800,
+      "activeMs": 200,
+      "recoveryMs": 1500
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 800,
+        "shape": {
+          "kind": "rect",
+          "length": 4.0,
+          "width": 1.0
+        },
+        "damage": 28,
+        "zoneAtEnd": {
+          "zone": "zone.open_grave",
+          "distance": 3.5
+        }
+      }
+    ]
+  },
+  {
+    "id": "ability.sexton.toll",
+    "name": "ability.enemy.name",
+    "cooldownMs": 20000,
+    "cast": {
+      "windupMs": 1500,
+      "activeMs": 0,
+      "recoveryMs": 500
+    },
+    "effects": [
+      {
+        "type": "summon",
+        "atMs": 1500,
+        "enemy": "enemy.prickling",
+        "count": 2,
+        "perExtraPlayer": 1,
+        "marker": "plot",
+        "cap": 6
+      }
+    ]
+  },
+  {
+    "id": "ability.sexton.six_feet",
+    "name": "ability.enemy.name",
+    "cooldownMs": 14000,
+    "telegraph": true,
+    "untargetable": {
+      "fromMs": 600,
+      "toMs": 2600
+    },
+    "cast": {
+      "windupMs": 2600,
+      "activeMs": 200,
+      "recoveryMs": 1200
+    },
+    "effects": [
+      {
+        "type": "hitbox",
+        "atMs": 2600,
+        "shape": {
+          "kind": "circle",
+          "radius": 1.5
+        },
+        "damage": 30,
+        "origin": "tracked",
+        "showFromMs": 1400,
+        "lockMs": 2200,
+        "apply": [
+          {
+            "status": "status.knockup",
+            "durationMs": 600
+          }
+        ]
+      },
+      {
+        "type": "teleport",
+        "atMs": 2600
+      }
+    ]
+  },
+  {
+    "id": "ability.sexton.thorn_rows",
+    "name": "ability.enemy.name",
+    "cooldownMs": 9000,
+    "cast": {
+      "windupMs": 1200,
+      "activeMs": 300,
+      "recoveryMs": 800
+    },
+    "effects": [
+      {
+        "type": "script",
+        "atMs": 0,
+        "script": "grave_rows",
+        "params": {
+          "damage": 22,
+          "length": 20,
+          "width": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "ability.sexton.tag",
+    "name": "ability.enemy.name",
+    "cooldownMs": 8000,
+    "cast": {
+      "windupMs": 500,
+      "activeMs": 0,
+      "recoveryMs": 400
+    },
+    "effects": [
+      {
+        "type": "projectile",
+        "atMs": 500,
+        "speed": 9,
+        "radius": 0.3,
+        "lifetimeMs": 1500,
+        "damage": 6,
+        "apply": [
+          {
+            "status": "status.tagged",
+            "durationMs": 6000
+          }
+        ]
+      }
+    ]
+  }
+]

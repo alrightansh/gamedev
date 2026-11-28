@@ -1,0 +1,85 @@
+[
+  {
+    "id": "enemy.prickling",
+    "name": "enemy.prickling.name",
+    "hp": 40,
+    "speed": 3.6,
+    "radius": 0.3,
+    "archetype": "melee",
+    "preferredRange": 0.6,
+    "spawnMs": 1000,
+    "abilities": [
+      {
+        "ability": "ability.prickling.lunge",
+        "maxRange": 1.0,
+        "weight": 10
+      }
+    ],
+    "sprite": "prickling"
+  },
+  {
+    "id": "enemy.thornhusk",
+    "name": "enemy.thornhusk.name",
+    "hp": 110,
+    "speed": 2.4,
+    "radius": 0.45,
+    "armour": 20,
+    "archetype": "melee",
+    "preferredRange": 0.9,
+    "abilities": [
+      {
+        "ability": "ability.thornhusk.overhead",
+        "maxRange": 1.6,
+        "weight": 10
+      }
+    ],
+    "onDeathZone": "zone.briar_patch",
+    "sprite": "thornhusk"
+  },
+  {
+    "id": "enemy.briar_hound",
+    "name": "enemy.briar_hound.name",
+    "hp": 60,
+    "speed": 4.6,
+    "radius": 0.35,
+    "archetype": "flanker",
+    "preferredRange": 0.7,
+    "abilities": [
+      {
+        "ability": "ability.briar_hound.pounce",
+        "maxRange": 3.4,
+        "weight": 10,
+        "minRange": 1.6
+      },
+      {
+        "ability": "ability.briar_hound.bite",
+        "maxRange": 0.9,
+        "weight": 10
+      }
+    ],
+    "sprite": "briar_hound"
+  },
+  {
+    "id": "enemy.tithe_bearer",
+    "name": "enemy.tithe_bearer.name",
+    "hp": 70,
+    "speed": 2.6,
+    "radius": 0.4,
+    "archetype": "caster",
+    "preferredRange": 5,
+    "abilities": [
+      {
+        "ability": "ability.tithe_bearer.censer",
+        "maxRange": 7,
+        "weight": 10,
+        "minRange": 2
+      },
+      {
+        "ability": "ability.tithe_bearer.shove",
+        "maxRange": 1.1,
+        "weight": 10
+      }
+    ],
+    "sprite": "tithe_bearer"
+  }
+]

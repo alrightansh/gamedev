@@ -1,0 +1,15 @@
+{
+  "id": "encounter.tithe_road",
+  "enemies": [
+    { "enemy": "enemy.prickling", "cost": 1, "weight": 10, "minDepth": 0 },
+    { "enemy": "enemy.briar_hound", "cost": 2, "weight": 6, "minDepth": 1 },
+    { "enemy": "enemy.thornhusk", "cost": 3, "weight": 4, "minDepth": 1 },
+    { "enemy": "enemy.tithe_bearer", "cost": 3, "weight": 3, "minDepth": 2 }
+  ],
+  "budgets": {
+    "combat": { "base": 3, "perDepth": 1 },
+    "hazard": { "base": 2, "perDepth": 1 },
+    "elite": { "base": 2, "perDepth": 1 }
+  },
+  "elites": ["enemy.thornhusk", "enemy.tithe_bearer"]
+}

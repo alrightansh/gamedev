@@ -1,0 +1,101 @@
+{
+  "id": "boss.sexton",
+  "name": "boss.sexton.name",
+  "hp": 1800,
+  "speed": 2.2,
+  "radius": 0.8,
+  "archetype": "boss",
+  "spawnMs": 2000,
+  "sprite": "sexton",
+  "abilities": [
+    {
+      "ability": "ability.sexton.spade_sweep",
+      "maxRange": 2.5,
+      "weight": 40
+    },
+    {
+      "ability": "ability.sexton.bury",
+      "maxRange": 4.5,
+      "weight": 25
+    },
+    {
+      "ability": "ability.sexton.toll",
+      "maxRange": 99,
+      "weight": 100,
+      "priority": true,
+      "firstUseMs": 8000,
+      "phases": [
+        0,
+        1
+      ]
+    },
+    {
+      "ability": "ability.sexton.six_feet",
+      "maxRange": 99,
+      "weight": 30,
+      "phases": [
+        1,
+        2
+      ]
+    },
+    {
+      "ability": "ability.sexton.thorn_rows",
+      "maxRange": 99,
+      "weight": 35,
+      "phases": [
+        2
+      ]
+    },
+    {
+      "ability": "ability.sexton.tag",
+      "maxRange": 6,
+      "weight": 20,
+      "phases": [
+        2
+      ]
+    }
+  ],
+  "boss": {
+    "poiseMax": 100,
+    "poiseDecayPerSecond": 20,
+    "poiseDecayDelayMs": 3000,
+    "staggerMs": 2500,
+    "staggerDamageTakenBp": 12500,
+    "transitionMs": 3000,
+    "reselectMs": 2500,
+    "introDialogue": "boss.sexton.intro",
+    "retryDialogue": "boss.sexton.retry",
+    "deathDialogue": "boss.sexton.death",
+    "barks": [
+      "boss.sexton.bark.1",
+      "boss.sexton.bark.2",
+      "boss.sexton.bark.3",
+      "boss.sexton.bark.4"
+    ],
+    "barkEveryMs": 12000,
+    "phases": [
+      {
+        "id": "lie_still",
+        "untilHpPct": 60
+      },
+      {
+        "id": "deeper",
+        "untilHpPct": 25,
+        "cooldownMs": {
+          "ability.sexton.toll": 16000
+        },
+        "dialogue": "boss.sexton.phase2",
+        "flags": [
+          "zone:zone.soft_earth:headboard"
+        ]
+      },
+      {
+        "id": "the_rows",
+        "untilHpPct": 0,
+        "windupBp": 9000,
+        "speed": 2.6,
+        "dialogue": "boss.sexton.phase3"
+      }
+    ]
+  }
+}

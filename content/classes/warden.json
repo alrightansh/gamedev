@@ -1,0 +1,29 @@
+{
+  "id": "class.warden",
+  "name": "class.warden.name",
+  "characterName": "class.warden.character",
+  "hp": 130,
+  "speed": 4.0,
+  "radius": 0.35,
+  "armour": 10,
+  "critChanceBp": 1000,
+  "critMultBp": 17500,
+  "resource": {
+    "id": "oath",
+    "name": "resource.oath.name",
+    "max": 100,
+    "start": 0,
+    "onHit": 4,
+    "onBlock": 6,
+    "onParry": 20
+  },
+  "basic": "ability.warden.strike_1",
+  "dodge": "ability.warden.dodge",
+  "slots": [
+    "ability.warden.stand_the_gate",
+    "ability.warden.edrecs_reproach",
+    "ability.warden.oaken_ward",
+    "ability.warden.third_clause"
+  ],
+  "sprite": "warden"
+}
