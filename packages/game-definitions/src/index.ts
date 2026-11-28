@@ -21,7 +21,7 @@ export interface Definitions {
 
 export interface ContentIssue { where: string; message: string }
 
-function table<T extends { id: string }>(kind: string, schema: z.ZodType<T, z.ZodTypeDef, unknown>, raw: unknown[], issues: ContentIssue[]): Record<string, T> {
+function table<T extends { id: string }>(kind: string, schema: z.ZodType<T>, raw: unknown[], issues: ContentIssue[]): Record<string, T> {
   const out: Record<string, T> = {};
   raw.forEach((r, i) => {
     const res = schema.safeParse(r);

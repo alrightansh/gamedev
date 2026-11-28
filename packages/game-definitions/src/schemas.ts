@@ -46,7 +46,7 @@ export const EffectSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('spawnZone'), atMs: ms, zone: id, origin: z.enum(['self', 'target']).default('self') }),
   z.object({ type: z.literal('summon'), atMs: ms, enemy: id, count: z.number().int().positive(), perExtraPlayer: z.number().int().default(0), marker: z.string(), cap: z.number().int().positive() }),
   z.object({ type: z.literal('teleport'), atMs: ms }),
-  z.object({ type: z.literal('script'), atMs: ms, script: z.string(), params: z.record(z.number()).default({}) }),
+  z.object({ type: z.literal('script'), atMs: ms, script: z.string(), params: z.record(z.string(), z.number()).default({}) }),
   z.object({ type: z.literal('modifyResource'), atMs: ms, amount: z.number().int() }),
 ]);
 export type Effect = z.infer<typeof EffectSchema>;
@@ -113,7 +113,7 @@ export const BossPhaseSchema = z.object({
   untilHpPct: z.number().int().min(0).max(100),
   windupBp: bp.default(10000),
   speed: z.number().positive().optional(),
-  cooldownMs: z.record(ms).default({}),
+  cooldownMs: z.record(z.string(), ms).default({}),
   dialogue: z.string().optional(),
   flags: z.array(z.string()).default([]),
 });
@@ -169,7 +169,7 @@ export type RoomDef = z.infer<typeof RoomSchema>;
 export const EncounterTableSchema = z.object({
   id,
   enemies: z.array(z.object({ enemy: id, cost: z.number().int().positive(), weight: z.number().int().positive(), minDepth: z.number().int().default(0) })).min(1),
-  budgets: z.record(RoomTypeSchema, z.object({ base: z.number().int(), perDepth: z.number().int() })),
+  budgets: z.partialRecord(RoomTypeSchema, z.object({ base: z.number().int(), perDepth: z.number().int() })),
   elites: z.array(id).default([]),
 });
 export type EncounterTableDef = z.infer<typeof EncounterTableSchema>;
