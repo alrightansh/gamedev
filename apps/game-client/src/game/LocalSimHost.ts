@@ -13,6 +13,8 @@ export class LocalSimHost {
   private freeze = 0;
   /** Development-only time scale (automated tests fast-forward the simulation). */
   speed = 1;
+  /** Cinematics hold the simulation still. */
+  paused = false;
   /** Positions at the previous tick, for render interpolation. */
   readonly prev = new Map<number, { x: number; y: number }>();
 
@@ -26,8 +28,9 @@ export class LocalSimHost {
   /** Advance by real time. `sample` is called once per tick so taps between ticks are not lost. Returns events. */
   update(dtMs: number, sample: () => Intent): SimEvent[] {
     const events: SimEvent[] = [];
+    if (this.paused) return events;
     if (this.freeze > 0) { this.freeze -= dtMs; return events; }
-    this.acc = Math.min(this.acc + dtMs * this.speed, TICK_MS * 5 * this.speed);
+    this.acc = Math.min(this.acc + dtMs * this.speed, TICK_MS * 5 * Math.max(1, this.speed));
     while (this.acc >= TICK_MS) {
       this.acc -= TICK_MS;
       this.prev.clear();
@@ -38,5 +41,5 @@ export class LocalSimHost {
     return events;
   }
 
-  get alpha(): number { return this.freeze > 0 ? 1 : this.acc / TICK_MS; }
+  get alpha(): number { return this.freeze > 0 || this.paused ? 1 : Math.min(1, this.acc / TICK_MS); }
 }

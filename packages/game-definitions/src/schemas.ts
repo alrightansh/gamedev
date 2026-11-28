@@ -53,6 +53,8 @@ export type Effect = z.infer<typeof EffectSchema>;
 
 export const AbilitySchema = z.object({
   id, name: z.string(),
+  /** HUD icon key (client maps keys to artwork). */
+  icon: z.string().optional(),
   cooldownMs: ms.default(0),
   cost: z.number().int().nonnegative().default(0),
   cast: z.object({ windupMs: ms, activeMs: ms, recoveryMs: ms, moveBp: bp.default(0) }),

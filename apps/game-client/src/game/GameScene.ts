@@ -2,8 +2,8 @@ import Phaser from 'phaser';
 import { FP, TICK_HZ, dist, type Actor, type Intent, type Pending, type SimEvent } from '@tw/combat-engine';
 import { dungeonBotIntent, parityRun } from '@tw/combat-engine/testing';
 import { TILE_CRACKED, TILE_FLOOR, TILE_WALL, type DungeonLayout } from '@tw/game-definitions';
-import { defs, t } from '../content';
-import { hud, signals } from '../store';
+import { defs, PROTOTYPE, t } from '../content';
+import { cine, hud, signals } from '../store';
 import { Sfx } from './audio';
 import { InputCollector, loadBindings, toIntent, type Bindings } from './input';
 import { depthOf, worldToScreen } from './iso';
@@ -13,6 +13,8 @@ import { buildTextures } from './textures';
 export interface SceneInit { layout: DungeonLayout; seed: number; classId: string }
 
 interface ActorView { sprite: Phaser.GameObjects.Image; shadow: Phaser.GameObjects.Image; bar: Phaser.GameObjects.Graphics; flashUntil: number; def: string; lastX: number }
+/** One beat of a cutscene: optional setup, optional per-frame animation over `ms`. */
+interface Beat { ms: number; start?: () => void; frame?: (k: number) => void }
 interface Fx { until: number; from: number; draw: (g: Phaser.GameObjects.Graphics, k: number) => void }
 
 const ZONE_STYLE: Record<string, { fill: number; alpha: number; line: number }> = {
@@ -42,6 +44,10 @@ export class GameScene extends Phaser.Scene {
   private hudAt = 0;
   private camX = 0; private camY = 0;
   private autopilot = false;
+  private noCine = false;
+  private scene_: { beats: Beat[]; i: number; t: number; end: () => void } | null = null;
+  private focus: { x: number; y: number } | null = null;
+  private zoomMul = 1; private zoomCur = 1; private baseZoom = 1;
   private mapBox = { x: 0, y: 0, w: 1, h: 1 };
 
   constructor() { super('game'); }
@@ -64,6 +70,8 @@ export class GameScene extends Phaser.Scene {
     this.camX = s.x; this.camY = s.y;
     this.scale.on('resize', () => this.applyZoom());
     this.applyZoom();
+    const query = new URLSearchParams(location.search);
+    this.noCine = query.has('skip') || query.has('autopilot');
     this.events.once('shutdown', () => { this.collector.destroy(); activeInput = null; });
     const x0 = Math.min(...this.layout.rooms.map((r) => r.x)), y0 = Math.min(...this.layout.rooms.map((r) => r.y));
     this.mapBox = { x: x0, y: y0, w: Math.max(...this.layout.rooms.map((r) => r.x + r.w)) - x0, h: Math.max(...this.layout.rooms.map((r) => r.y + r.h)) - y0 };
@@ -76,11 +84,14 @@ export class GameScene extends Phaser.Scene {
       if (this.autopilot) { p.hp = p.maxHp = 100000; }
     }
     hud.reset();
+    cine.reset();
+    hud.set({ location: t(defs.dungeons[this.layout.dungeonId]!.name) });
+    if (!this.noCine) this.playOpening();
   }
 
   private applyZoom(): void {
-    const z = Phaser.Math.Clamp(Math.floor(Math.min(this.scale.width / 640, this.scale.height / 360)), 1, 6);
-    this.cameras.main.setZoom(z).setRoundPixels(true);
+    this.baseZoom = Phaser.Math.Clamp(Math.floor(Math.min(this.scale.width / 640, this.scale.height / 360)), 1, 6);
+    this.cameras.main.setZoom(this.baseZoom * this.zoomCur).setRoundPixels(true);
   }
 
   // ---------------------------------------------------------------- static map
@@ -119,7 +130,9 @@ export class GameScene extends Phaser.Scene {
 
   override update(time: number, delta: number): void {
     const sim = this.host.sim;
+    this.runCutscene(delta);
     const events = this.host.update(delta, () => { const i = this.sampleIntent(); this.collector.endTick(); return i; });
+    if (this.host.paused) this.collector.endTick();
     for (const e of events) this.onEvent(e, time);
     const alpha = this.host.alpha;
 
@@ -134,10 +147,12 @@ export class GameScene extends Phaser.Scene {
 
     const me = sim.player();
     if (me) {
-      const pos = this.lerp(me, alpha);
+      const pos = this.focus ?? this.lerp(me, alpha);
       const s = worldToScreen(pos.x, pos.y);
-      const k = 1 - Math.exp(-delta / 90);
+      const k = 1 - Math.exp(-delta / (this.focus ? 260 : 90));
       this.camX += (s.x - this.camX) * k; this.camY += (s.y - 14 - this.camY) * k;
+      this.zoomCur += (this.zoomMul - this.zoomCur) * (1 - Math.exp(-delta / 320));
+      this.cameras.main.setZoom(this.baseZoom * (Math.abs(this.zoomCur - 1) < 0.004 ? 1 : this.zoomCur));
       this.cameras.main.centerOn(Math.round(this.camX), Math.round(this.camY));
     }
     if (time >= this.hudAt) { this.hudAt = time + 80; this.pushHud(time); }
@@ -155,6 +170,68 @@ export class GameScene extends Phaser.Scene {
       const w = this.walls.get((py + oy) * this.layout.width + px + ox);
       if (w && w.texture.key !== 'wall_low') { w.setAlpha(0.35); this.faded.push(w); }
     }
+  }
+
+  // ---------------------------------------------------------------- cutscenes
+
+  /** Play a sequence of beats under letterbox. `end` always runs, whether the scene finishes or is skipped. */
+  private playCutscene(beats: Beat[], opts: { pause: boolean; end?: () => void }): void {
+    if (this.noCine) { opts.end?.(); return; }
+    this.scene_?.end();
+    this.host.paused = opts.pause;
+    cine.set({ bars: true, skippable: true });
+    this.scene_ = { beats, i: -1, t: 0, end: () => {
+      this.scene_ = null; this.focus = null; this.zoomMul = 1; this.host.paused = false; this.host.speed = Math.max(1, this.host.speed);
+      cine.set({ bars: false, fade: 0, card: null, narration: null, skippable: false });
+      opts.end?.();
+    } };
+  }
+
+  private runCutscene(delta: number): void {
+    const sc = this.scene_;
+    if (!sc) return;
+    if (['Escape', 'Enter'].some((k) => this.collector.tapped.has(k))) { sc.end(); return; }
+    sc.t += delta;
+    while (sc.i < 0 || sc.t >= sc.beats[sc.i]!.ms) {
+      if (sc.i >= 0) { sc.beats[sc.i]!.frame?.(1); sc.t -= sc.beats[sc.i]!.ms; }
+      if (++sc.i >= sc.beats.length) { sc.end(); return; }
+      sc.beats[sc.i]!.start?.();
+    }
+    const b = sc.beats[sc.i]!;
+    b.frame?.(Math.min(1, sc.t / b.ms));
+  }
+
+  private playOpening(): void {
+    this.zoomCur = this.zoomMul = 1.7;
+    cine.set({ fade: 1 });
+    const beats: Beat[] = [{ ms: 600 }];
+    for (const line of PROTOTYPE.intro) beats.push({ ms: 3600 + t(line).length * 28, start: () => cine.set({ narration: t(line) }) });
+    beats.push({ ms: 700, start: () => cine.set({ narration: null }) });
+    beats.push({ ms: 3800, start: () => { cine.set({ card: { kicker: t(PROTOTYPE.chapter.kicker), title: t(PROTOTYPE.chapter.title), sub: t(PROTOTYPE.chapter.sub) } }); this.zoomMul = 1; }, frame: (k) => cine.set({ fade: 1 - Math.min(1, k * 1.4) }) });
+    beats.push({ ms: 500, start: () => cine.set({ card: null }) });
+    this.playCutscene(beats, { pause: true });
+  }
+
+  private playBossIntro(boss: Actor): void {
+    const def = defs.enemies[boss.def]!;
+    this.playCutscene([
+      { ms: 1300, start: () => { this.focus = { x: boss.x / FP, y: boss.y / FP }; this.zoomMul = 1.35; } },
+      { ms: 3400, start: () => cine.set({ card: { kicker: t(PROTOTYPE.bossTitles[boss.def] ?? ''), title: t(def.name), sub: '', upper: true } }) },
+      { ms: 900, start: () => { cine.set({ card: null }); this.focus = null; this.zoomMul = 1; } },
+    ], { pause: true });
+  }
+
+  private playBossDeath(boss: Actor): void {
+    this.host.speed = 0.3;
+    this.playCutscene([
+      { ms: 2600, start: () => { this.focus = { x: boss.x / FP, y: boss.y / FP }; this.zoomMul = 1.4; } },
+      { ms: 3000, start: () => { this.host.speed = 1; cine.set({ card: { kicker: t(defs.enemies[boss.def]!.name), title: t('ui.boss.fallen'), sub: '', upper: true } }); }, frame: (k) => cine.set({ fade: Math.sin(Math.min(1, k * 1.5) * Math.PI) * 0.35 }) },
+      { ms: 2200, start: () => {
+        cine.set({ card: null, fade: 0 }); this.zoomMul = 1.15;
+        const board = this.layout.rooms[boss.room]?.interactables.find((it) => it.kind === 'headboard');
+        if (board) this.focus = { x: board.x, y: board.y };
+      } },
+    ], { pause: false, end: () => { this.host.speed = Math.max(1, this.host.speed); } });
   }
 
   private lerp(a: Actor, alpha: number): { x: number; y: number } {
@@ -346,7 +423,8 @@ export class GameScene extends Phaser.Scene {
       case 'death':
         this.burst(e.x, e.y, e.kind === 'player' ? 0xd8cfc0 : 0x6b4a2b, 14);
         this.sfx.play('death');
-        if (e.kind === 'player') { hud.set({ dead: true }); this.toast(t('ui.died'), time); }
+        if (e.kind === 'player') hud.set({ dead: true });
+        else { const b = sim.actor(e.actor); if (b?.boss) this.playBossDeath(b); }
         break;
       case 'respawn': hud.set({ dead: false }); break;
       case 'roomSealed': this.toast(t('ui.room.sealed'), time); this.sfx.play('seal'); break;
@@ -360,6 +438,7 @@ export class GameScene extends Phaser.Scene {
       case 'bossPhase': this.cameras.main.flash(350, 217, 178, 74); this.cameras.main.shake(400, 0.006); break;
       case 'bossStagger': { const b = sim.actor(e.actor); if (b) this.floatText(b.x, b.y, 'STAGGERED', '#9db8ff', 12); this.sfx.play('parry'); break; }
       case 'bossDefeated': this.sfx.play('bossDown'); break;
+      case 'spawn': { const a = sim.actor(e.actor); if (a?.boss) this.playBossIntro(a); break; }
       case 'dialogue': this.say(t(e.speaker), t(e.text), time); break;
       case 'interact':
         this.sfx.play('read');
@@ -388,6 +467,8 @@ export class GameScene extends Phaser.Scene {
     hud.set({
       hp: me.hp, maxHp: me.maxHp, resource: me.resource, resourceMax: cls.resource.max,
       cooldowns: [...cls.slots.map(frac), frac(cls.dodge)],
+      cooldownSecs: [...cls.slots, cls.dodge].map((id) => Math.max(0, ((me.cd[id] ?? 0) - tick) / TICK_HZ)),
+      objective: t(sim.state.bossDead ? PROTOTYPE.objective.read : bossActor ? PROTOTYPE.objective.boss : PROTOTYPE.objective.descend),
       affordable: cls.slots.map((s) => me.resource >= defs.abilities[s]!.cost),
       statuses: me.statuses.map((s) => t(defs.statuses[s.id]!.name)),
       boss: bossActor ? { name: t(defs.enemies[bossActor.def]!.name), hp: bossActor.hp, maxHp: bossActor.maxHp, phase: bossActor.boss!.phase, poise: bossActor.boss!.poise / defs.enemies[bossActor.def]!.boss!.poiseMax, staggered: tick < bossActor.boss!.staggerUntil } : null,

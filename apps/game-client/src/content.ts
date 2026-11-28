@@ -25,4 +25,7 @@ export function t(id: string, ...args: string[]): string {
 }
 
 /** Which class, dungeon and intro the prototype launches. Configuration, not code. */
-export const PROTOTYPE = { classId: 'class.warden', dungeonId: 'dungeon.tithe_road_catacombs', intro: ['intro.warden.1', 'intro.warden.2', 'intro.warden.3', 'intro.warden.4'], headboard: 'headboard.warden', headboardReaction: 'headboard.warden.reaction' };
+export const PROTOTYPE = { classId: 'class.warden', dungeonId: 'dungeon.tithe_road_catacombs', intro: ['intro.warden.1', 'intro.warden.2', 'intro.warden.3', 'intro.warden.4'], headboard: 'headboard.warden', headboardReaction: 'headboard.warden.reaction',
+  chapter: { kicker: 'chapter.a1.01.kicker', title: 'chapter.a1.01.title', sub: 'location.tithe_road.sub' },
+  bossTitles: { 'boss.sexton': 'boss.sexton.title' } as Record<string, string>,
+  objective: { title: 'objective.title', descend: 'objective.descend', boss: 'objective.boss', read: 'objective.read' } };

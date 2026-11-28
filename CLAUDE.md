@@ -4,7 +4,24 @@ Working title **THORNWAKE: The Age of the Unrooted** — a free-to-play, browser
 
 ## Current state
 
-**Phase 0 — Creative & Technical Foundation.** Documentation only. No game code exists yet. Implementation (Phase 1) must not begin until the Phase 0 documents are approved by the project owner. Live status: `PROJECT_STATUS.md`.
+**Phase 1 — Gameplay Prototype.** A playable single-player slice exists: Warden, Briar-dead enemies, the Tithe Road Catacombs, boss Brother-Sexton Hollin Marsh, with HUD and in-engine cutscenes. Art and sound are procedural placeholders. No backend, accounts or multiplayer yet. Live status: `PROJECT_STATUS.md`.
+
+## Commands
+
+`pnpm dev` (game at :5173) · `pnpm check` (lint, typecheck, tests, content validation) · `pnpm e2e` (browser tests) · `pnpm build`.
+Dev URL options: `?seed=N`, `?arena=boss`, `?skip`, `?autopilot&speed=8`.
+
+## Code map
+
+| Path | What |
+|---|---|
+| `packages/game-definitions` | Zod schemas for all content, cross-reference checks, the `DungeonLayout` contract |
+| `packages/combat-engine` | Deterministic 30 Hz simulation (no DOM, no clock, no `Math.random`); `src/testing` has arenas and scripted bots |
+| `packages/dungeon-gen` | Seeded graph-then-layout dungeon generator and layout validator |
+| `packages/content-validation` | Disk loader and `validate` CLI |
+| `apps/game-client` | Phaser scene (`src/game`), React HUD/cutscenes/screens (`src/ui`), placeholder art (`textures.ts`) |
+| `content/` | All game data and display text as JSON; no proper nouns in code |
+| `tests/e2e` | Playwright tests |
 
 ## Document map
 
@@ -17,7 +34,8 @@ Working title **THORNWAKE: The Age of the Unrooted** — a free-to-play, browser
 | Narrative systems | `docs/creative/QUEST_ARCHITECTURE.md`, `NARRATIVE_CONTINUITY.md` |
 | Engineering | `docs/technical/TECHNICAL_ARCHITECTURE.md`, `SECURITY_ARCHITECTURE.md`, `ACCOUNT_ARCHITECTURE.md`, `DATABASE_DESIGN.md` |
 | Business | `docs/business/MONETIZATION_STRATEGY.md`, `LIVE_OPERATIONS_PLAN.md` |
-| Decisions | `docs/adr/` (one file per architectural decision) |
+| Decisions | `docs/adr/` (one file per architectural decision; 0009 lists Phase 1 deviations) |
+| Room authoring | `docs/technical/ROOM_AUTHORING.md` |
 
 ## Working rules
 
@@ -28,6 +46,7 @@ Working title **THORNWAKE: The Age of the Unrooted** — a free-to-play, browser
 5. Server is authoritative. Clients send inputs, never damage, loot, currency, roles or ownership.
 6. No hardcoded credentials. No real payment or ad provider integration without explicit owner approval.
 7. Run tests after every significant change; prefer deterministic (seeded) tests.
+   Presentation follows action-RPG genre conventions with THORNWAKE's own look; do not copy another game's artwork, layout or names.
 8. Update `PROJECT_STATUS.md` and add an ADR whenever architecture changes.
 9. Content (quests, dialogue, enemies, loot, events) is data, validated by schema — not scattered through code.
 10. Commits: plain messages, no AI co-author or attribution lines.

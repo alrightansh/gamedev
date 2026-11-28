@@ -1,8 +1,92 @@
 # THORNWAKE — Project Status
 
 **Last updated:** 2026-11-28
-**Current phase:** Phase 0 — Creative & Technical Foundation
-**Phase state:** Drafted (Canon v0.1). **Awaiting owner approval.** Phase 1 has not started and must not start before approval.
+**Current phase:** Phase 1 — Gameplay Prototype
+**Phase state:** Playable vertical slice built and automatically tested. **Not yet exit-ready:** needs human playtesting, real art and audio, and device performance checks (see "Remaining work").
+
+## How to run
+
+```
+pnpm install
+pnpm dev            # http://localhost:5173
+pnpm check          # lint, typecheck, unit/integration tests, content validation
+pnpm e2e            # browser tests (starts the dev server itself)
+```
+
+Development URL options: `?seed=N` fixed dungeon · `?arena=boss` start in the boss arena · `?skip` skip title and cutscenes · `?autopilot&speed=8` let the scripted bot play (dev builds only).
+
+## Phase 1 report
+
+### Work completed
+
+| Milestone | State | Notes |
+|---|---|---|
+| M1.1 Repository skeleton | Done | pnpm + Turborepo, strict TypeScript, ESLint purity rules for simulation packages, CI workflow file |
+| M1.2 Isometric rendering | Done (placeholder art) | Projection and inverse with tests; depth sorting; tall/low wall rule; occluding walls fade. Rooms are JSON grids, not Tiled; floors are batched, not baked |
+| M1.3 Simulation core | Done | 30 Hz fixed step, fixed-point positions, seeded RNG substreams, snapshot/restore/hash, local host with interpolation |
+| M1.4 Input and movement | Done | Keyboard/mouse, touch stick and buttons, bindings persisted. No rebinding screen yet; touch not tried on a real phone |
+| M1.5 Combat fundamentals | Done | Data-driven ability timelines, combo chain, hit shapes, crits, armour, knockback, hit-stop, damage numbers |
+| M1.6 Dodge, statuses, telegraphs | Done | I-frames, perfect-dodge event, input buffer, DoT snapshotting, stacking, ground telegraphs, zones |
+| M1.7 Warden kit | Done | Strike chain, Dodge, Stand the Gate (guard + parry), Edrec's Reproach, The Oaken Ward, The Third Clause; Oath resource |
+| M1.8 Briar-dead family | Done | Prickling, Thornhusk, Briar-hound, Tithe-bearer; attack tokens; flow-field pathing; one elite affix. No 60-actor performance test |
+| M1.9 Tithe Road Catacombs | Done | 16 authored rooms, graph-then-layout generator, encounter budgets, hazards, sealing doors, secret room, lore chambers, waystone, minimap |
+| M1.10 Boss: Brother-Sexton Hollin Marsh | Mostly done | Three phases, all six attacks, graves, adds, stagger, dialogue, death, headboard reveal. Missing: bell-ring secret, Tagged targeting, "fill the grave" act, higher-tier mechanics |
+| M1.11 Polish and playtest | Partly done | Title, opening cutscene, boss introduction and death cutscenes, headboard reveal, end card, action-RPG HUD. Missing: settings screen, quality tiers, external playtest, `AUDIO_DIRECTION.md` |
+
+Presentation added on request: an original dark-fantasy HUD in the action-RPG convention (life and Oath orbs, icon skill bar with cooldown sweeps, boss bar with phase gates and stagger meter, framed minimap, objective tracker) and in-engine cutscenes (letterbox, camera direction, narration, chapter and name cards, slow-motion boss death; skippable with Esc).
+
+### Architecture changes
+
+See `docs/adr/0009-phase-1-implementation-deviations.md`. In short: plain-struct entities, JSON room grids, 640×360 base view, JSON snapshots, four planned packages deferred until needed.
+
+### Files created
+
+`apps/game-client/`, `packages/{game-definitions,combat-engine,dungeon-gen,content-validation}/`, `content/`, `tests/e2e/`, `.github/workflows/ci.yml`, root tooling, `docs/technical/ROOM_AUTHORING.md`, `docs/adr/0009-*`.
+
+### Tests executed and results
+
+| Suite | Result |
+|---|---|
+| combat-engine (22) | Pass — determinism, snapshot/restore, wall safety, room sealing, dodge window, guard/parry, kit, telegraph rule, attack tokens, boss phases/gates/reset, full-dungeon clears on 3 seeds |
+| dungeon-gen (25) | Pass — includes a 5,000-seed sweep with zero invalid layouts |
+| content-validation (6) | Pass — shipped content valid; seeded errors are caught |
+| game-client (9) | Pass — projection and input mapping |
+| Browser e2e (5) | Pass — opening cutscene and movement; skip and boss introduction; bot reaches the boss; boss kill → headboard → end card; Node/Chromium hash parity |
+| Lint, typecheck, production build | Pass |
+
+The CI workflow has not yet run on GitHub; it is unverified there.
+
+### Deviations from the boss acceptance criteria
+
+- "A perfect-dodge bot takes zero damage in phase 1": the scripted bot never dies in phase 1 and is flawless on some seeds, but not all (it takes 0–16 damage per run). The test asserts that weaker statement. Every attack is individually avoidable.
+- "Median solo clear 2–4 minutes, ≤ 3 attempts": not measured — needs human testers.
+
+### Security implications
+
+Client-only prototype with no network, accounts or persistence beyond key bindings in `localStorage`. The development hooks (`window.__tw`, autopilot, speed) exist only in dev builds. `pnpm audit` runs in CI.
+
+### Known issues
+
+1. All art and sound are procedural placeholders; nothing is final quality.
+2. Combat balance is tuned by bot and by reasoning, not by people. Expect to retune after playtests.
+3. Performance was only observed in a software-rendered headless browser (about 30–40 FPS there, which is not representative). No measurement on real desktop or mobile hardware.
+4. Cutscene zoom is non-integer, so pixels soften slightly during camera moves.
+5. Enemy pathing uses a flow field without smoothing; enemies can bunch at corners.
+6. Bundle is about 1.8 MB (435 KB gzipped), mostly Phaser; no code-splitting yet.
+7. Phase 0 known issues (continuity ledger merges, cross-document read-through) are still open.
+
+### Remaining work for Phase 1 exit
+
+- Human playtest (≥ 5 people) and a combat-feel verdict.
+- Real art for the Warden, four enemies, the boss and one tileset; audio direction document and first sounds.
+- Performance capture on a mid-range desktop and phone; 60-actor stress test.
+- Settings screen (audio, bindings, quality), the boss's remaining secrets, Tiled import if wanted.
+
+### Infrastructure costs and dependencies
+
+Still none. Runtime dependencies: Phaser 3, React 18, Zod. Dev: Vite, Vitest, Playwright, ESLint, Turborepo.
+
+---
 
 ## Phase 0 report
 
@@ -80,10 +164,11 @@ Current cost: none. Planned tiers are estimated in `TECHNICAL_ARCHITECTURE.md` (
 
 ## Next phase
 
-**Phase 1 — Gameplay Prototype** (after approval): Warden (Maelis), the Briar-dead enemy family, the Tithe Road Catacombs, boss Brother-Sexton Hollin Marsh; single-player, built on the shared deterministic combat engine. Milestones M1.1–M1.11 are in `docs/DEVELOPMENT_ROADMAP.md`.
+**Phase 2 — Account and Backend Foundation**, after Phase 1 exit criteria are met and the owner gives a continue / iterate / revise verdict on combat.
 
 ## Phase log
 
 | Date | Phase | Event |
 |---|---|---|
 | 2026-11-28 | 0 | Repository audited (empty apart from README). Canon v0.1 and all Phase 0 documents drafted. |
+| 2026-11-28 | 0 → 1 | Phase 0 approved by owner. Phase 1 vertical slice built; HUD and cutscenes reworked at owner's request. |

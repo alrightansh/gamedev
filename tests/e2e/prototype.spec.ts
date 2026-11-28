@@ -12,21 +12,38 @@ function watchErrors(page: Page): string[] {
   return errors;
 }
 
-test('title → intro → dungeon: the simulation runs and the player moves', async ({ page }) => {
+test('title → opening cinematic → dungeon: narration and chapter card play, then the player moves', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/?seed=7');
   await expect(page.getByTestId('title')).toBeVisible();
   await page.getByTestId('start').click();
-  for (let i = 0; i < 4; i++) await page.getByTestId('intro').click();
-  await page.waitForFunction(() => (window as unknown as { __tw?: Tw }).__tw !== undefined);
+  await expect(page.getByTestId('narration')).toBeVisible({ timeout: 15_000 });
+  await page.waitForFunction(() => (window as unknown as { __tw?: Tw & { host: { paused: boolean } } }).__tw?.host.paused === true);
+  const frozen = await state(page);
+  await expect(page.getByTestId('card')).toBeVisible({ timeout: 60_000 });
+  expect((await state(page)).tick).toBe(frozen.tick); // the simulation holds still during the scene
+  await page.waitForFunction(() => (window as unknown as { __tw: { host: { paused: boolean } } }).__tw.host.paused === false, undefined, { timeout: 30_000 });
   const before = await state(page);
   await page.keyboard.down('KeyD');
   await page.waitForFunction((t0) => (window as unknown as { __tw: Tw }).__tw.host.sim.state.tick > t0 + 20, before.tick, { timeout: 30_000 });
   await page.keyboard.up('KeyD');
   const after = await state(page);
-  expect(after.tick).toBeGreaterThan(before.tick + 10);
   expect(Math.abs(after.x - before.x) + Math.abs(after.y - before.y)).toBeGreaterThan(256);
   await expect(page.getByTestId('hp')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('cinematics can be skipped; the boss is introduced by name before the fight', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/?seed=7&arena=boss');
+  await page.getByTestId('start').click();
+  await expect(page.getByTestId('narration')).toBeVisible({ timeout: 15_000 });
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('narration')).toBeHidden();
+  await expect(page.getByTestId('card')).toContainText(/hollin marsh/i, { timeout: 30_000 });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => (window as unknown as { __tw: { host: { paused: boolean } } }).__tw.host.paused === false, undefined, { timeout: 15_000 });
+  await expect(page.getByTestId('boss-hp')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
