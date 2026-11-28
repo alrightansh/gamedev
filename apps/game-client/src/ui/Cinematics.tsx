@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from 'react';
 import { t } from '../content';
+import { activeInput } from '../game/GameScene';
 import { cine, hud } from '../store';
 import { C } from './theme';
 
 /** Letterbox, title and name cards, narration, fades, subtitles and the death veil. Drawn above the game canvas. */
-export function CinematicLayer(): JSX.Element {
+export function CinematicLayer({ touch = false }: { touch?: boolean }): JSX.Element {
   const c = useSyncExternalStore(cine.subscribe, cine.get);
   const subtitle = useSyncExternalStore(hud.subscribe, () => hud.get().subtitle);
   const dead = useSyncExternalStore(hud.subscribe, () => hud.get().dead);
@@ -26,7 +27,7 @@ export function CinematicLayer(): JSX.Element {
         </div>
       )}
       {subtitle && (
-        <div key={subtitle.text} className="tw-fadein" style={{ position: 'absolute', left: '14%', right: '14%', bottom: c.bars ? '14vh' : 176, textAlign: 'center', zIndex: 7, fontFamily: 'Georgia, serif', fontSize: 'clamp(14px, 1.35vw, 19px)', lineHeight: 1.5, textShadow: '0 2px 5px #000, 0 0 2px #000', whiteSpace: 'pre-line' }}>
+        <div key={subtitle.text} className="tw-fadein" style={{ position: 'absolute', left: touch ? '6%' : '14%', right: touch ? '6%' : '14%', ...(c.bars ? { bottom: '14vh' } : touch ? { top: window.innerHeight > window.innerWidth ? 214 : 96 } : { bottom: 176 }), textAlign: 'center', zIndex: 7, fontFamily: 'Georgia, serif', fontSize: touch ? 13 : 'clamp(14px, 1.35vw, 19px)', lineHeight: 1.5, textShadow: '0 2px 5px #000, 0 0 2px #000', whiteSpace: 'pre-line' }}>
           {subtitle.speaker && <div className="tw-caps" style={{ fontSize: 11, color: C.goldHi, marginBottom: 4 }}>{subtitle.speaker}</div>}
           <span style={{ background: 'rgba(0,0,0,0.5)', padding: '3px 10px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone', fontStyle: subtitle.speaker ? 'normal' : 'italic' }}>{subtitle.text}</span>
         </div>
@@ -38,7 +39,10 @@ export function CinematicLayer(): JSX.Element {
           <div className="tw-fadein" style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic', color: C.dim, animationDelay: '700ms' }}>{t('ui.died')}</div>
         </div>
       )}
-      {c.skippable && <div className="tw-caps" style={{ position: 'absolute', right: 22, bottom: '4vh', fontSize: 10, color: C.dim, zIndex: 9 }}>{t('cine.skip')}</div>}
+      {c.skippable && (
+        <div className="tw-caps" data-testid="skip" onPointerDown={(e) => { e.preventDefault(); activeInput?.press('Escape'); }}
+          style={{ position: 'absolute', right: 14, bottom: '2.5vh', fontSize: 11, color: C.dim, zIndex: 9, pointerEvents: 'auto', padding: '10px 14px', cursor: 'pointer' }}>{t(touch ? 'cine.skip.touch' : 'cine.skip')}</div>
+      )}
     </div>
   );
 }

@@ -4,7 +4,7 @@
   "ui.start": "Wake",
   "ui.continue": "Continue",
   "ui.controls": "WASD move · Mouse aim · Left click strike · Space dodge · Q guard (hold) · E / R / F abilities · G interact · Esc skips scenes",
-  "ui.controls.touch": "Left stick to move · buttons to fight",
+  "ui.controls.touch": "Left thumb moves · right thumb fights · hold the shield to guard · best in landscape",
   "ui.prototype": "Phase 1 prototype — placeholder art and sound",
   "ui.died": "You return. Something is missing.",
   "ui.interact": "G — {0}",
@@ -82,5 +82,6 @@
   "objective.read": "Read the headboard of the open grave",
   "ui.lmb": "LMB",
   "ui.space": "SPACE",
-  "ui.life": "Life"
+  "ui.life": "Life",
+  "cine.skip.touch": "Skip ›"
 }

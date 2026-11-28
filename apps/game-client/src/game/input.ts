@@ -62,7 +62,9 @@ export class InputCollector {
     };
     on(window, 'keydown', (e) => { if (!e.repeat) this.press(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); });
     on(window, 'keyup', (e) => this.release(e.code));
-    on(target, 'mousedown', (e) => this.press(`Mouse${e.button}`));
+    // Touch browsers also emit emulated mouse events; ignore them so a tap on the playfield is not an attack.
+    this.usingTouch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    on(target, 'mousedown', (e) => { if (!this.usingTouch) this.press(`Mouse${e.button}`); });
     on(window, 'mouseup', (e) => this.release(`Mouse${e.button}`));
     on(target, 'contextmenu', (e) => e.preventDefault());
     on(window, 'blur', () => this.held.clear());

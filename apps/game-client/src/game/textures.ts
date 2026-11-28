@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { DIRS, FRAMES_PER_DIR, SKINS, renderSheet } from './rig';
 
 /**
  * Placeholder art, drawn procedurally so the prototype ships with no external or unlicensed assets.
@@ -72,35 +73,13 @@ export function buildTextures(scene: Phaser.Scene): void {
   make(scene, 'shadow', 32, 16, (c) => { c.fillStyle = 'rgba(0,0,0,0.38)'; c.beginPath(); c.ellipse(16, 8, 14, 6, 0, 0, Math.PI * 2); c.fill(); });
   make(scene, 'pixel', 2, 2, (c) => { c.fillStyle = '#fff'; c.fillRect(0, 0, 2, 2); });
 
-  figure(scene, 'warden', 28, 40, [
-    [-6, 0, 5, 12, '#2a2d3a'], [1, 0, 5, 12, '#2a2d3a'], [-7, 12, 14, 13, '#5d6f8f'], [-7, 12, 14, 3, '#3b4660'], [-2, 14, 4, 9, '#c9b26a'],
-    [-5, 25, 10, 9, '#9aa3b5'], [-5, 29, 10, 2, '#1b1d26'], [-3, 34, 6, 3, '#7b8496'],
-    [-13, 9, 7, 15, '#6b4a2b'], [-12, 11, 5, 11, '#8a6238'], [-10, 15, 2, 3, '#c9b26a'], [8, 10, 2, 22, '#d5dbe6'], [7, 20, 4, 2, '#8a6238'],
-  ]);
-  figure(scene, 'prickling', 18, 20, [
-    [-5, 0, 3, 6, '#3a2a22'], [2, 0, 3, 6, '#3a2a22'], [-6, 6, 12, 8, '#55402f'], [-4, 13, 8, 5, '#6b5a45'], [-3, 15, 2, 2, '#e0b84a'], [1, 15, 2, 2, '#e0b84a'],
-    [-8, 9, 2, 4, '#a3282d'], [6, 10, 2, 5, '#a3282d'], [-2, 18, 2, 2, '#a3282d'], [2, 17, 2, 3, '#4c7a35'],
-  ]);
-  figure(scene, 'thornhusk', 32, 42, [
-    [-9, 0, 7, 12, '#2f2219'], [2, 0, 7, 12, '#2f2219'], [-12, 12, 24, 18, '#4a3526'], [-10, 14, 20, 3, '#33241a'], [-7, 30, 14, 8, '#5b4433'],
-    [-4, 33, 3, 2, '#f0c24f'], [2, 33, 3, 2, '#f0c24f'], [-15, 14, 4, 14, '#3d2b1f'], [11, 14, 4, 14, '#3d2b1f'],
-    [-14, 28, 3, 6, '#a3282d'], [12, 27, 3, 7, '#a3282d'], [-3, 38, 3, 4, '#a3282d'], [4, 37, 2, 4, '#4c7a35'], [-8, 20, 3, 3, '#4c7a35'],
-  ]);
-  figure(scene, 'briar_hound', 34, 20, [
-    [-12, 0, 3, 7, '#30231b'], [-6, 0, 3, 7, '#30231b'], [5, 0, 3, 7, '#30231b'], [10, 0, 3, 7, '#30231b'],
-    [-13, 7, 26, 7, '#4f3a2a'], [9, 10, 8, 7, '#5f4835'], [14, 12, 2, 2, '#f0c24f'], [15, 8, 3, 2, '#d9d0c0'],
-    [-8, 14, 2, 4, '#a3282d'], [-2, 14, 2, 5, '#a3282d'], [4, 14, 2, 3, '#a3282d'], [-16, 9, 4, 2, '#4f3a2a'],
-  ]);
-  figure(scene, 'tithe_bearer', 24, 40, [
-    [-7, 0, 14, 24, '#4b2f3a'], [-8, 0, 16, 4, '#38212a'], [-6, 24, 12, 6, '#5a3946'], [-5, 30, 10, 7, '#2a1820'], [-3, 32, 6, 3, '#c9b89a'],
-    [8, 14, 2, 14, '#7a6a4a'], [6, 8, 6, 6, '#b08a2e'], [7, 9, 4, 4, '#ffe08a'], [-10, 12, 3, 10, '#4b2f3a'], [-2, 10, 4, 10, '#6b1f26'],
-  ]);
-  figure(scene, 'sexton', 44, 60, [
-    [-10, 0, 8, 14, '#2a2119'], [2, 0, 8, 14, '#2a2119'], [-14, 14, 28, 24, '#5a4630'], [-14, 14, 28, 4, '#3d2f20'], [-3, 16, 6, 18, '#7a6a4a'],
-    [-9, 38, 18, 10, '#6a553c'], [-7, 48, 14, 9, '#b9a58a'], [-7, 53, 14, 4, '#4a3a28'], [-4, 50, 3, 2, '#e9c458'], [2, 50, 3, 2, '#e9c458'],
-    [-19, 16, 5, 20, '#4a3a28'], [14, 16, 5, 20, '#4a3a28'], [17, 4, 3, 44, '#6b4a2b'], [14, 44, 9, 12, '#8d949c'], [15, 54, 7, 3, '#aeb5bd'],
-    [-18, 36, 6, 5, '#a3282d'], [12, 38, 5, 4, '#a3282d'], [-12, 44, 4, 5, '#4c7a35'], [8, 46, 3, 5, '#4c7a35'], [-20, 22, 4, 6, '#b08a2e'],
-  ]);
+  // Characters: procedural 8-direction rig sheets, one frame per (direction, animation frame).
+  for (const skin of SKINS) {
+    if (scene.textures.exists(skin.key)) continue;
+    const [cw, ch] = skin.cell;
+    const tex = scene.textures.addCanvas(skin.key, renderSheet(skin))!;
+    for (let d = 0; d < DIRS; d++) for (let f = 0; f < FRAMES_PER_DIR; f++) tex.add(`${d}_${f}`, 0, f * cw, d * ch, cw, ch);
+  }
 
   const icon = (key: string, parts: Part[]) => figure(scene, key, 24, 28, parts);
   icon('it_lore', [[-7, 0, 14, 18, '#6f6a78'], [-5, 3, 10, 12, '#8d8796'], [-3, 6, 6, 1, '#2a2730'], [-3, 9, 6, 1, '#2a2730'], [-3, 12, 4, 1, '#2a2730']]);

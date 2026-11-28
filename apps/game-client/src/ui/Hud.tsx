@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { defs, PROTOTYPE, t } from '../content';
 import { activeInput } from '../game/GameScene';
 import { DEFAULT_BINDINGS, type Action } from '../game/input';
@@ -33,7 +33,7 @@ function Slot({ abilityId, keyLabel, frac, secs, affordable = true, small = fals
   );
 }
 
-function Minimap(): JSX.Element {
+function Minimap({ compact, bare }: { compact: boolean; bare: boolean }): JSX.Element {
   const m = useSyncExternalStore(hud.subscribe, () => hud.get().minimap);
   const location = useSyncExternalStore(hud.subscribe, () => hud.get().location);
   const objective = useSyncExternalStore(hud.subscribe, () => hud.get().objective);
@@ -53,25 +53,27 @@ function Minimap(): JSX.Element {
     c.strokeStyle = C.goldHi; c.stroke();
   }, [m]);
   return (
-    <div style={{ position: 'absolute', top: 14, right: 14, width: 184, textAlign: 'right' }}>
+    <div style={{ position: 'absolute', top: compact ? 8 : 14, right: compact ? 8 : 14, width: 184, textAlign: 'right', transform: compact ? 'scale(0.62)' : undefined, transformOrigin: 'top right' }}>
       <div className="tw-plate" style={{ padding: 7, transform: 'rotate(0deg)' }}>
         <canvas ref={ref} width={168} height={168} style={{ display: 'block', background: 'radial-gradient(circle, #1a1518 0%, #070607 100%)', transform: 'rotate(45deg) scale(0.68)', borderRadius: 2 }} />
       </div>
+      {!bare && (<>
       <div className="tw-caps" style={{ fontSize: 11, marginTop: 8, color: C.goldHi, textShadow: '0 1px 3px #000' }}>{location}</div>
       <div style={{ marginTop: 10, borderRight: `2px solid ${C.blood}`, paddingRight: 9, textShadow: '0 1px 3px #000' }}>
         <div className="tw-caps" style={{ fontSize: 10, color: C.gold }}>{t(PROTOTYPE.objective.title)}</div>
         <div style={{ fontFamily: 'Georgia, serif', fontSize: 13, marginTop: 3 }}>◆ {objective}</div>
       </div>
+      </>)}
     </div>
   );
 }
 
-function BossBar(): JSX.Element | null {
+function BossBar({ top, wide, small }: { top: number; wide: boolean; small: boolean }): JSX.Element | null {
   const boss = useSyncExternalStore(hud.subscribe, () => hud.get().boss);
   if (!boss) return null;
   return (
-    <div className="tw-fadein" style={{ position: 'absolute', left: '50%', top: 18, width: 'min(680px, 56vw)', transform: 'translateX(-50%)', textAlign: 'center' }}>
-      <div className="tw-caps" style={{ fontSize: 15, textShadow: '0 2px 4px #000', marginBottom: 6 }}>{boss.name}</div>
+    <div className="tw-fadein" style={{ position: 'absolute', left: '50%', top, width: wide ? '86vw' : 'min(680px, 52vw)', transform: 'translateX(-50%)', textAlign: 'center' }}>
+      <div className="tw-caps" style={{ fontSize: small ? 10 : 15, textShadow: '0 2px 4px #000', marginBottom: small ? 3 : 6, whiteSpace: 'nowrap' }}>{boss.name}</div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <div className="tw-diamond on" />
         <div className="tw-bar" style={{ flex: 1 }}>
@@ -90,6 +92,7 @@ function BossBar(): JSX.Element | null {
 
 function TouchControls(): JSX.Element {
   const stick = useRef<{ id: number; x: number; y: number } | null>(null);
+  const [knob, setKnob] = useState<{ x: number; y: number; dx: number; dy: number } | null>(null);
   const press = (a: Action) => (e: React.PointerEvent) => { e.preventDefault(); if (activeInput) { activeInput.usingTouch = true; activeInput.press(DEFAULT_BINDINGS[a][0]!); } };
   const release = (a: Action) => () => activeInput?.release(DEFAULT_BINDINGS[a][0]!);
   const cls = defs.classes[PROTOTYPE.classId]!;
@@ -101,11 +104,17 @@ function TouchControls(): JSX.Element {
   );
   return (
     <>
-      <div style={{ position: 'absolute', left: 0, bottom: 0, width: '42%', height: '60%', pointerEvents: 'auto' }}
-        onPointerDown={(e) => { stick.current = { id: e.pointerId, x: e.clientX, y: e.clientY }; if (activeInput) activeInput.usingTouch = true; }}
-        onPointerMove={(e) => { const s = stick.current; if (s && s.id === e.pointerId && activeInput) activeInput.stick = { x: Math.max(-1, Math.min(1, (e.clientX - s.x) / 50)), y: Math.max(-1, Math.min(1, (e.clientY - s.y) / 50)) }; }}
-        onPointerUp={() => { stick.current = null; if (activeInput) activeInput.stick = null; }}
-        onPointerCancel={() => { stick.current = null; if (activeInput) activeInput.stick = null; }} />
+      <div style={{ position: 'absolute', left: 0, bottom: 0, width: '45%', height: '70%', pointerEvents: 'auto', touchAction: 'none' }}
+        onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); stick.current = { id: e.pointerId, x: e.clientX, y: e.clientY }; setKnob({ x: e.clientX, y: e.clientY, dx: 0, dy: 0 }); if (activeInput) activeInput.usingTouch = true; }}
+        onPointerMove={(e) => { const s = stick.current; if (s && s.id === e.pointerId && activeInput) { const x = Math.max(-1, Math.min(1, (e.clientX - s.x) / 50)), y = Math.max(-1, Math.min(1, (e.clientY - s.y) / 50)); activeInput.stick = { x, y }; setKnob({ x: s.x, y: s.y, dx: x * 40, dy: y * 40 }); } }}
+        onPointerUp={() => { stick.current = null; setKnob(null); if (activeInput) activeInput.stick = null; }}
+        onPointerCancel={() => { stick.current = null; setKnob(null); if (activeInput) activeInput.stick = null; }} />
+      {knob ? (
+        <>
+          <div style={{ position: 'fixed', left: knob.x - 52, top: knob.y - 52, width: 104, height: 104, borderRadius: '50%', border: `1px solid ${C.gold}`, background: 'rgba(0,0,0,0.35)' }} />
+          <div style={{ position: 'fixed', left: knob.x + knob.dx - 24, top: knob.y + knob.dy - 24, width: 48, height: 48, borderRadius: '50%', background: 'rgba(216,207,192,0.5)', border: '1px solid #000' }} />
+        </>
+      ) : <div style={{ position: 'absolute', left: 46, bottom: 46, width: 104, height: 104, borderRadius: '50%', border: `1px dashed rgba(201,162,58,0.45)`, background: 'rgba(0,0,0,0.2)' }} />}
       {btn('attack', cls.basic, 22, 26, 78)}{btn('dodge', cls.dodge, 112, 18)}{btn('a1', cls.slots[0]!, 26, 116)}{btn('a2', cls.slots[1]!, 94, 92)}{btn('a3', cls.slots[2]!, 160, 66)}{btn('a4', cls.slots[3]!, 182, 6)}{btn('interact', null, 30, 186, 44)}
     </>
   );
@@ -113,43 +122,54 @@ function TouchControls(): JSX.Element {
 
 export function Hud({ touch }: { touch: boolean }): JSX.Element {
   const s = useSyncExternalStore(hud.subscribe, hud.get);
+  const [size, setSize] = useState({ w: window.innerWidth, h: window.innerHeight });
+  useEffect(() => { const f = (): void => setSize({ w: window.innerWidth, h: window.innerHeight }); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   const cls = defs.classes[PROTOTYPE.classId]!;
   const low = s.hp / s.maxHp < 0.3;
+  const compact = touch || size.w < 900 || size.h < 520;
+  const portrait = size.h > size.w;
+  const orbs = (scale: number): JSX.Element => (
+    <div style={{ display: 'flex', alignItems: 'flex-end', transform: `scale(${scale})`, transformOrigin: touch ? 'top left' : 'bottom center' }}>
+      <div style={{ marginRight: touch ? 10 : -14, zIndex: 2 }}><Orb value={s.hp} max={s.maxHp} label={t('ui.life')} colours={['#d2404a', '#5a0e14']} testId="hp" /></div>
+      {!touch && (
+        <div className="tw-plate" style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '12px 30px 18px', marginBottom: 6 }}>
+          <Slot abilityId={cls.basic} keyLabel={t('ui.lmb')} frac={0} secs={0} />
+          <div style={{ width: 1, alignSelf: 'stretch', background: `linear-gradient(180deg, transparent, ${C.gold}, transparent)`, margin: '0 3px' }} />
+          {cls.slots.map((id, i) => <Slot key={id} abilityId={id} keyLabel={KEYS[i]!} frac={s.cooldowns[i] ?? 0} secs={s.cooldownSecs[i] ?? 0} affordable={s.affordable[i]} />)}
+          <div style={{ width: 1, alignSelf: 'stretch', background: `linear-gradient(180deg, transparent, ${C.gold}, transparent)`, margin: '0 3px' }} />
+          <Slot abilityId={cls.dodge} keyLabel={t('ui.space')} frac={s.cooldowns[4] ?? 0} secs={s.cooldownSecs[4] ?? 0} />
+        </div>
+      )}
+      <div style={{ marginLeft: touch ? 0 : -14, zIndex: 2 }}><Orb value={s.resource} max={s.resourceMax} label={t(cls.resource.name)} colours={['#f3d26a', '#6b4a12']} /></div>
+    </div>
+  );
   return (
     <div className="tw-root" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
       <div className="tw-vignette" style={{ boxShadow: low ? `inset 0 0 140px rgba(163,40,45,0.55)` : undefined, transition: 'box-shadow 400ms' }} />
-      <div style={{ position: 'absolute', left: 16, top: 14, textShadow: '0 1px 3px #000' }}>
-        <div className="tw-caps" style={{ fontSize: 13 }}>{t(cls.characterName)}</div>
-        <div className="tw-caps" style={{ fontSize: 9, color: C.gold, marginTop: 2 }}>{t(cls.name)}</div>
-      </div>
-      <Minimap />
-      <BossBar />
-      {s.toast && <div className="tw-caps tw-fadein" style={{ position: 'absolute', left: 0, right: 0, top: '24%', textAlign: 'center', fontSize: 15, textShadow: '0 2px 6px #000' }}>{s.toast}</div>}
+      {!touch && (
+        <div style={{ position: 'absolute', left: 16, top: 14, textShadow: '0 1px 3px #000' }}>
+          <div className="tw-caps" style={{ fontSize: 13 }}>{t(cls.characterName)}</div>
+          <div className="tw-caps" style={{ fontSize: 9, color: C.gold, marginTop: 2 }}>{t(cls.name)}</div>
+        </div>
+      )}
+      <Minimap compact={compact} bare={touch} />
+      <BossBar top={touch && portrait ? 142 : compact ? 8 : 18} wide={touch && portrait} small={compact} />
+      {s.toast && <div className="tw-caps tw-fadein" style={{ position: 'absolute', left: 0, right: 0, top: '30%', textAlign: 'center', fontSize: compact ? 12 : 15, textShadow: '0 2px 6px #000' }}>{s.toast}</div>}
       {s.prompt && (
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: touch ? 250 : 168, textAlign: 'center' }}>
-          <span className="tw-plate tw-caps" style={{ padding: '7px 16px', fontSize: 11, color: C.goldHi }}>{s.prompt}</span>
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: touch ? '52%' : 168, textAlign: 'center' }}>
+          <span className="tw-plate tw-caps" style={{ padding: '7px 16px', fontSize: 11, color: C.goldHi }}>{touch ? s.prompt.replace(/^G\s*—\s*/, '') : s.prompt}</span>
         </div>
       )}
       {s.statuses.length > 0 && (
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: touch ? 150 : 132, display: 'flex', justifyContent: 'center', gap: 6 }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, ...(touch ? { top: portrait ? 196 : 78 } : { bottom: 132 }), display: 'flex', justifyContent: 'center', gap: 6 }}>
           {s.statuses.map((name, i) => <span key={i} className="tw-caps" style={{ fontSize: 9, padding: '3px 8px', background: 'rgba(0,0,0,0.7)', border: `1px solid ${C.ironHi}` }}>{name}</span>)}
         </div>
       )}
-      <div style={{ position: 'absolute', left: '50%', bottom: touch ? 8 : 14, transform: `translateX(-50%) ${touch ? 'scale(0.72)' : ''}`, transformOrigin: 'bottom center', display: 'flex', alignItems: 'flex-end' }}>
-        <div style={{ marginRight: -14, zIndex: 2 }}><Orb value={s.hp} max={s.maxHp} label={t('ui.life')} colours={['#d2404a', '#5a0e14']} testId="hp" /></div>
-        {!touch ? (
-          <div className="tw-plate" style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '12px 30px 18px', marginBottom: 6 }}>
-            <Slot abilityId={cls.basic} keyLabel={t('ui.lmb')} frac={0} secs={0} />
-            <div style={{ width: 1, alignSelf: 'stretch', background: `linear-gradient(180deg, transparent, ${C.gold}, transparent)`, margin: '0 3px' }} />
-            {cls.slots.map((id, i) => <Slot key={id} abilityId={id} keyLabel={KEYS[i]!} frac={s.cooldowns[i] ?? 0} secs={s.cooldownSecs[i] ?? 0} affordable={s.affordable[i]} />)}
-            <div style={{ width: 1, alignSelf: 'stretch', background: `linear-gradient(180deg, transparent, ${C.gold}, transparent)`, margin: '0 3px' }} />
-            <Slot abilityId={cls.dodge} keyLabel={t('ui.space')} frac={s.cooldowns[4] ?? 0} secs={s.cooldownSecs[4] ?? 0} />
-          </div>
-        ) : <div style={{ width: 40 }} />}
-        <div style={{ marginLeft: -14, zIndex: 2 }}><Orb value={s.resource} max={s.resourceMax} label={t(cls.resource.name)} colours={['#f3d26a', '#6b4a12']} /></div>
-      </div>
+      {touch
+        ? <div style={{ position: 'absolute', left: 8, top: 8 }}>{orbs(0.56)}</div>
+        : <div style={{ position: 'absolute', left: '50%', bottom: 14, transform: 'translateX(-50%)' }}>{orbs(size.w < 900 ? Math.max(0.55, size.w / 900) : 1)}</div>}
       {touch && <TouchControls />}
-      <div style={{ position: 'absolute', left: 14, bottom: 6, font: '10px Georgia, serif', opacity: 0.4 }}>{t('ui.prototype')} · {s.fps} fps</div>
+      <div style={{ position: 'absolute', left: touch ? undefined : 14, right: touch ? 8 : undefined, bottom: 4, font: '9px Georgia, serif', opacity: 0.35 }}>{s.fps} fps</div>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { CinematicLayer } from './ui/Cinematics';
 import { Hud } from './ui/Hud';
 import { C, GLOBAL_CSS } from './ui/theme';
 
+const screen_ = window.screen;
 type Screen = 'title' | 'game' | 'headboard' | 'end';
 const params = new URLSearchParams(location.search);
 const full: React.CSSProperties = { position: 'absolute', inset: 0 };
@@ -62,7 +63,7 @@ export function App(): JSX.Element {
   const [screen, setScreen] = useState<Screen>(params.has('skip') ? 'game' : 'title');
   const [run, setRun] = useState(0);
   const seed = useMemo(() => Number(params.get('seed')) || (Math.floor(Math.random() * 1e9) ^ run) >>> 0, [run]);
-  const touch = useMemo(() => 'ontouchstart' in window && matchMedia('(pointer: coarse)').matches, []);
+  const touch = useMemo(() => params.has('touch') || matchMedia('(pointer: coarse)').matches, []);
   const bars = useSyncExternalStore(cine.subscribe, () => cine.get().bars);
   useEffect(() => { document.title = t('game.title'); }, []);
   useEffect(() => signals.on((s) => setScreen(s.type === 'headboard' ? 'headboard' : 'end')), []);
@@ -74,8 +75,14 @@ export function App(): JSX.Element {
       <style>{GLOBAL_CSS}</style>
       {playing && <GameView seed={seed} key={run} dimmed={screen === 'headboard'} />}
       {screen === 'game' && <div style={{ ...full, opacity: bars ? 0 : 1, transition: 'opacity 500ms', pointerEvents: 'none' }}><Hud touch={touch} /></div>}
-      {screen === 'game' && <CinematicLayer />}
-      {screen === 'title' && <Title touch={touch} onStart={() => setScreen('game')} />}
+      {screen === 'game' && <CinematicLayer touch={touch} />}
+      {screen === 'title' && <Title touch={touch} onStart={() => {
+        // On phones, go fullscreen and prefer landscape where the browser allows it. Both are best-effort.
+        if (touch) {
+          try { void document.documentElement.requestFullscreen?.().then(() => (screen_ as unknown as { orientation?: { lock?: (o: string) => Promise<void> } }).orientation?.lock?.('landscape')).catch(() => undefined); } catch { /* not supported */ }
+        }
+        setScreen('game');
+      }} />}
       {screen === 'headboard' && (
         <div style={{ ...centre, cursor: 'pointer' }} data-testid="headboard" onClick={() => setScreen('end')}>
           <div className="tw-letterbox" style={{ top: 0 }} /><div className="tw-letterbox" style={{ bottom: 0 }} />

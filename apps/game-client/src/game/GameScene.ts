@@ -8,6 +8,7 @@ import { Sfx } from './audio';
 import { InputCollector, loadBindings, toIntent, type Bindings } from './input';
 import { depthOf, worldToScreen } from './iso';
 import { LocalSimHost } from './LocalSimHost';
+import { ANIMS, SKIN_BY_KEY, anchorOf, dirIndex, frameIndex, type Anim } from './rig';
 import { buildTextures } from './textures';
 
 export interface SceneInit { layout: DungeonLayout; seed: number; classId: string }
@@ -61,7 +62,6 @@ export class GameScene extends Phaser.Scene {
     buildTextures(this);
     this.collector = new InputCollector(this.game.canvas);
     activeInput = this.collector;
-    this.input.once('pointerdown', () => { this.collector.usingTouch = this.input.activePointer.wasTouch; });
     this.buildMap();
     this.ground = this.add.graphics().setDepth(-5);
     this.overlay = this.add.graphics().setDepth(1e6);
@@ -267,7 +267,7 @@ export class GameScene extends Phaser.Scene {
     const spriteKey = a.kind === 'player' ? defs.classes[a.def]!.sprite : defs.enemies[a.def]!.sprite;
     let v = this.views.get(a.id);
     if (!v) {
-      v = { shadow: this.add.image(0, 0, 'shadow'), sprite: this.add.image(0, 0, spriteKey).setOrigin(0.5, 1), bar: this.add.graphics(), flashUntil: 0, def: a.def, lastX: 0 };
+      v = { shadow: this.add.image(0, 0, 'shadow'), sprite: this.add.image(0, 0, spriteKey, '0_0').setOrigin(anchorOf(SKIN_BY_KEY[spriteKey]!).x, anchorOf(SKIN_BY_KEY[spriteKey]!).y), bar: this.add.graphics(), flashUntil: 0, def: a.def, lastX: 0 };
       if (a.boss) v.shadow.setScale(2.2);
       else v.shadow.setScale(Math.max(0.6, (a.r / FP) * 2.4));
       if (a.elite) v.sprite.setScale(1.2);
@@ -279,21 +279,27 @@ export class GameScene extends Phaser.Scene {
     const hidden = tick < a.untargetableUntil || (a.kind === 'player' && a.respawnAt > 0);
     const depth = depthOf(pos.x, pos.y);
     v.shadow.setPosition(s.x, s.y).setDepth(depth - 0.3).setVisible(!hidden);
-    const moving = Math.abs(s.x - v.lastX) > 0.05;
+    const prev = this.host.prev.get(a.id);
+    const moving = prev !== undefined && (prev.x !== a.x || prev.y !== a.y) && a.kbTicks === 0;
     v.lastX = s.x;
-    let lift = moving ? Math.abs(Math.sin(time / 70 + a.id)) * 2 : 0;
-    let sx = a.elite ? 1.2 : 1, sy = sx;
-    if (a.cast) {
+    // Choose the animation from simulation state; the rig sheet supplies eight facings of each.
+    let anim: Anim = 'idle', frame = Math.floor(time / 220);
+    let lift = 0;
+    if (a.cast && !a.dash && this.host.sim.abilityTicks(a.cast.ability).windup + this.host.sim.abilityTicks(a.cast.ability).active > 0 && !defs.abilities[a.cast.ability]!.tags.includes('dodge')) {
       const ca = sim.abilityTicks(a.cast.ability);
-      const e = tick - a.cast.start;
-      if (e < ca.windup) { sy *= 0.92; sx *= 1.06; } else if (e < ca.windup + ca.active + 2) { sy *= 1.08; lift += 2; }
-    }
+      const e = tick - a.cast.start + alpha;
+      anim = 'attack';
+      frame = e < ca.windup ? Math.min(1, Math.floor((e / Math.max(1, ca.windup)) * 2)) : e < ca.windup + ca.active + 2 ? 2 + Math.min(1, Math.floor(((e - ca.windup) / (ca.active + 2)) * 2)) : 4 + Math.min(1, Math.floor(((e - ca.windup - ca.active - 2) / Math.max(1, ca.recovery - 2)) * 2));
+    } else if (a.dash || moving) { anim = 'run'; frame = Math.floor(time / (a.dash ? 45 : 85) + a.id); }
+    else if (sim.hasStatus(a, 'status.guarding') || (a.kind === 'enemy' && a.target !== 0) || a.boss) { anim = 'battle'; frame = Math.floor(time / 200); }
     if (a.dash) lift += 3;
+    v.sprite.setFrame(`${dirIndex(a.fx, a.fy)}_${frameIndex(anim, ((frame % ANIMS[anim]) + ANIMS[anim]) % ANIMS[anim])}`);
+    const scale = a.elite ? 1.2 : 1;
     const spawning = tick < a.spawnUntil;
     const rise = spawning ? Math.max(0, a.spawnUntil - tick) / 30 : 0;
     const dying = a.boss?.dyingUntil ? Math.max(0, (a.boss.dyingUntil - tick) / 90) : 1;
-    v.sprite.setPosition(s.x, s.y + 4 - lift + rise * 16).setDepth(depth).setVisible(!hidden).setScale(sx, sy * (0.25 + 0.75 * dying))
-      .setFlipX(a.fx - a.fy < 0).setAlpha((a.dash ? 0.55 : 1) * (spawning ? 0.6 : 1) * (0.3 + 0.7 * dying));
+    v.sprite.setPosition(s.x, s.y - lift + rise * 16).setDepth(depth).setVisible(!hidden).setScale(scale, scale * (0.25 + 0.75 * dying))
+      .setAlpha((a.dash ? 0.55 : 1) * (spawning ? 0.6 : 1) * (0.3 + 0.7 * dying));
     if (time < v.flashUntil) v.sprite.setTintFill(0xffffff);
     else if (a.boss && tick < a.boss.staggerUntil) v.sprite.setTint(0x9db8ff);
     else if (a.boss && tick < a.boss.transitionUntil) v.sprite.setTint(0xffd27a);
@@ -304,7 +310,7 @@ export class GameScene extends Phaser.Scene {
 
     v.bar.clear();
     if (a.kind === 'enemy' && !a.boss && a.hp < a.maxHp && !hidden) {
-      const w = 22, top = s.y - v.sprite.height - 6;
+      const w = 22, top = s.y - v.sprite.height + 4;
       v.bar.setDepth(depth + 0.5).fillStyle(0x000000, 0.7).fillRect(s.x - w / 2 - 1, top - 1, w + 2, 4).fillStyle(a.elite ? 0xe0b84a : 0xa3282d, 1).fillRect(s.x - w / 2, top, Math.max(0, (w * a.hp) / a.maxHp), 2);
     }
   }
