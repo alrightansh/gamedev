@@ -868,7 +868,7 @@ The Tree's Isidore Kell is recorded to his last breath — with one excision. Th
 
 The core campaign is identical for every class. What differs is what each character *makes* of it. For each shared moment below, the four readings are authored as: one or two unique lines at the moment, a distinct Ledger entry, and (where noted) a class-only optional follow-up. None is required to progress.
 
-### 6.1 Your own grave (`mq.a1.01`, *The Man Who Buried You*)
+### 6.1 Your own grave (Age I, Chapter 1, *The Man Who Buried You*)
 
 | | Reading |
 |---|---|
@@ -877,7 +877,7 @@ The core campaign is identical for every class. What differs is what each charac
 | **Dregan** | Reads the bolt in his hand. He is less interested in being dead than in the evidence that he went back, which he cannot make fit his opinion of himself. "Twelfth man. Fair enough." |
 | **Isidore** | Reads the absence. He tries to Read himself and gets nothing, and so is the first of the four to grasp the metaphysics: *I am not entered.* For a Vessarine this is the real death, and it has already happened. |
 
-### 6.2 Receiving the Ledger from Orrin Tallow (`mq.a1.02`, *Emberwick*)
+### 6.2 Receiving the Ledger from Orrin Tallow (Age I, Chapter 2, *Emberwick*)
 
 | | Reading |
 |---|---|
@@ -886,7 +886,7 @@ The core campaign is identical for every class. What differs is what each charac
 | **Dregan** | Cannot read it. Asks what it says about him; Orrin reads a passage aloud; Dregan asks him not to do that again. (His Ledger UI is voiced/illustrated in tally-runes with Orrin's transcription beneath.) |
 | **Isidore** | Professional admiration, then professional unease: the hand has no drift, the ink no fade, and one entry concerns a conversation he has not yet had. He says nothing. He begins keeping his own notes in the margins. (Supports reveal-ladder step 1.) |
 
-### 6.3 The holy root bears the Briar (`mq.a1.04`, *The Under-Vault*)
+### 6.3 The holy root bears the Briar (Age I, Chapter 4, *The Under-Vault*)
 
 | | Reading |
 |---|---|
@@ -895,7 +895,7 @@ The core campaign is identical for every class. What differs is what each charac
 | **Dregan** | A tithe is a tithe. The south fed its own to a tree and called northerners savages for eating a god who asked. He is angrier about the hypocrisy than the horror — until the root draws back from his feet. |
 | **Isidore** | The tithe-dead in the root are the best-preserved records he has ever read. The Tree is not *destroying* them; it is *filing* them. He is briefly, appallingly, impressed. He will remember being impressed. |
 
-### 6.4 The Unspoken Glade — the first Hush (`mq.a1.05`, *The Thousand-Leaf*)
+### 6.4 The Unspoken Glade — the first Hush (Age I, Chapter 5, *The Thousand-Leaf*)
 
 | | Reading |
 |---|---|
@@ -904,7 +904,7 @@ The core campaign is identical for every class. What differs is what each charac
 | **Dregan** | The Hunger goes silent for the first time since he was nine. He stands in the glade longer than is safe and has to be called twice. "It's quiet." He means it as praise. |
 | **Isidore** | Tries to Read a body. Blank. Tries the houses, the hearth-stones, a child's toy. Blank. "This is not death. Death leaves an entry." The most frightened he is in Age I. |
 
-### 6.5 A goddess in the water (`mq.a1.06`, *Salt and Memory*)
+### 6.5 A goddess in the water (Age I, Chapter 6, *Salt and Memory*)
 
 | | Reading |
 |---|---|
@@ -913,7 +913,7 @@ The core campaign is identical for every class. What differs is what each charac
 | **Dregan** | No shock at all. "Ours died too. We just didn't lie about it." Then, drinking from the Mere, the Hunger *reaches* — god-flesh knows god-flesh — and he spits it out. |
 | **Isidore** | The League does with a goddess what he did with a child: takes a record and puts it in bodies. Memory-salt is commercial Grainreading. He had thought himself a singular criminal. He is a small practitioner of a large trade. |
 
-### 6.6 Buying back the memory of your death (`mq.a1.06`)
+### 6.6 Buying back the memory of your death (Age I, Chapter 6)
 
 | | Reading |
 |---|---|
@@ -922,7 +922,7 @@ The core campaign is identical for every class. What differs is what each charac
 | **Dregan** | His own memory is true and he does not want it. The salt worth buying is Vara's (`pq.ravager.03`). |
 | **Isidore** | Receives the stair, in shards, and one image from the bottom he cannot hold: something vast, attentive, and turning a page. |
 
-### 6.7 The fate of Tobren (`mq.a1.07`, *The Wake*)
+### 6.7 The fate of Tobren (Age I, Chapter 7, *The Wake*)
 
 | | Reading |
 |---|---|

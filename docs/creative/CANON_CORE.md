@@ -196,4 +196,4 @@ He is not a liar in the ordinary sense, and he is not cruel. He is the most afra
 
 ## 13. Content id conventions
 
-`region.*` `faction.*` `npc.*` `boss.*` `elite.*` `enemy.*` `item.*` `lore.*` `dlg.*` `flag.*`. Quests: `mq.a<age>.<nn>` (main), `fq.<faction>.<nn>` (faction), `pq.<class>.<nn>` (personal; classes `warden` `druid` `ravager` `necromancer`), `sq.<region>.<nn>` (side), `we.<region>.<nn>` (world event). Lowercase snake_case, never reused, never renamed after ship.
+`region.*` `loc.*` `faction.*` `npc.*` `boss.*` `elite.*` `enemy.*` `enc.*` `item.*` `lore.*` `jrn.*` `dlg.*` `rt.*` `flag.*`. Quests: `mq.a<age>.<nn>` (main), `fq.<faction>.<nn>` (faction), `pq.<class>.<nn>` (personal; classes `warden` `druid` `ravager` `necromancer`), `sq.<region>.<nn>` (side), `we.<region>.<nn>` (world event). Lowercase snake_case, never reused, never renamed after ship.
