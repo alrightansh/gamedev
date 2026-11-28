@@ -89,9 +89,9 @@
 |---|---|---|---|
 | I | **Wake** | baseline | Full telegraphs, generous recoveries. |
 | II | **Thorned** | health +25%, damage +15% | Each boss gains its listed **Tier II mechanic** (usually an arena hazard that persists between phases). |
-| III | **Rooted** | health +50%, damage +30%, windups −10% (floor T2) | Each boss gains its **Tier III mechanic** (usually a rule that changes target priority) and its hidden phase if any. |
-| IV | **Hushed** | as III | A **Hush modifier** rotates weekly: e.g. *Unnamed* (ally nameplates/health bars hidden), *Unsequenced* (one phase order is shuffled), *Unheard* (audio tells removed; visual tells brightened). Briar bosses fight "in a thinning place". |
-| V | **Unrooted** | as III, no downed state | Boss-specific **truth mechanic**: the encounter's lore conceit is turned fully against the party (listed per boss for launch bosses). |
+| III | **Overgrown** | health +50%, damage +30%, windups −10% (floor T2) | Each boss gains its **Tier III mechanic** (usually a rule that changes target priority) and its hidden phase if any. |
+| IV | **Quieted** | as III | A **Hush modifier** rotates weekly: e.g. *Unnamed* (ally nameplates/health bars hidden), *Unsequenced* (one phase order is shuffled), *Unheard* (audio tells removed; visual tells brightened). Briar bosses fight "in a thinning place". |
+| V | **Unrecorded** | as III, no downed state | Boss-specific **truth mechanic**: the encounter's lore conceit is turned fully against the party (listed per boss for launch bosses). |
 
 Each launch boss dossier lists its Tier II, III and V additions.
 
@@ -138,11 +138,11 @@ Loot table convention: **G** guaranteed · **C** common (≈35%) · **U** uncomm
 #### Identity
 - **Full name:** Aldric Edrec Aldervane, fourth of his name.
 - **Titles:** King of Veldrenn; Anointed of the Crown-Fruit; Keeper of the Three Clauses. After the Thornwake: *the Rooted King*, *the Last Tithe-Payer*.
-- **Original identity:** A competent, unloved, dutiful monarch of sixty-three who inherited a secret at his coronation and paid it for thirty-one years without once pretending to himself that it was anything but murder.
+- **Original identity:** A competent, unloved, dutiful monarch of sixty-three who inherited a secret at his coronation and paid it for twenty-seven years without once pretending to himself that it was anything but murder.
 - **Physical description:** A tall old man grown *into* his throne. The Root-Throne — a knuckle of living root the width of a house — has taken him from the hips down and along the left arm; bark climbs his ribs in neat courses like masonry. His right arm is free and still strong, and holds the greatsword *Fealty*. The crown has been lifted off his brow by thorn-growth and hangs a hand's breadth above his head on a lattice of briar, so he appears perpetually mid-coronation. Crimson sap runs where a man would sweat. His eyes are entirely clear. He is not mad, and that is the horror of him.
 
 #### History
-- **Background:** Crowned 1,155 YC. On the night of his coronation the Vigil-Marshal of the day took him down the Tithe Stair and showed him the root, the ledger of names, and the arithmetic: so many lives a generation, and the fields do not fail and the line does not break. He asked how many kings had refused. The answer was two, and the famines that followed each are in every Veldrenn schoolbook under other causes. He paid. He kept the count low. He chose the tithed himself rather than let clerks do it, and he read every name.
+- **Background:** Crowned 1,159 YC. On the night of his coronation the Vigil-Marshal of the day took him down the Tithe Stair and showed him the root, the ledger of names, and the arithmetic: so many lives a generation, and the fields do not fail and the line does not break. He asked how many kings had refused. The answer was two, and the famines that followed each are in every Veldrenn schoolbook under other causes. He paid. He kept the count low. He chose the tithed himself rather than let clerks do it, and he read every name.
 - **The Thornwake:** When the Briar came up through the city he understood it as a demand for arrears. The Vigil's oldest instruction said that in extremity the root would accept *Blood* — an Aldervane — in place of many. He ordered his grandson carried down. Ser Maelis Corvane carried the boy, turned at the last door, and was killed; Tobren went through; the king sat down on the root himself to complete the payment with his own body. It was late and wrong. The city fell anyway. The root kept him.
 - **Family & relationships:** Late wife **Queen Maud** (d. 1,169); daughter **Iselde** (Princess-Regent in exile), whom he sent away from the capital three days before the Thornwake without explanation; grandson **Tobren** (the Thornling Prince); a bastard son fostered north as an infant, whom he has never seen and has thought about every day (**Dregan Vosk** — the king knows the name the boy was given). **Edmund Crayle**, his Vigil-Marshal, is the only living man who has seen him weep.
 - **Affiliations:** `faction.aldervane` (head), `faction.vigil` (liege), `faction.canopy` (anointed lay patron).
@@ -207,8 +207,8 @@ Loot table convention: **G** guaranteed · **C** common (≈35%) · **U** uncomm
 **Co-op notes:** With 3–4 players two channels' worth of Tithe-bearers spawn on opposite sides, forcing a split. Solo: stelae topple in 1.0 s and one Wakeful NPC, **Sergeant Pell**, holds the stair and will body-block one bearer per wave.
 
 - **Tier II (Thorned):** Dammed channels re-open after 40 s.
-- **Tier III (Rooted):** *Blood for Blood* — one player is marked "Heir" each phase; Tithe-bearers path to them instead; if three reach the Heir, the Heir is carried to the throne (must be freed in 5 s or is "paid": downed, king heals 8%).
-- **Tier V (Unrooted) truth mechanic:** *The Unfinished Name* — the last stela's *Aldr—* must be completed. A player must stand at the stela and channel 6 s (cutting the king's name) during phase 3 or the root cannot die (health floor 1%). Completing a king's name on the tithe-stone is the kill.
+- **Tier III (Overgrown):** *Blood for Blood* — one player is marked "Heir" each phase; Tithe-bearers path to them instead; if three reach the Heir, the Heir is carried to the throne (must be freed in 5 s or is "paid": downed, king heals 8%).
+- **Tier V (Unrecorded) truth mechanic:** *The Unfinished Name* — the last stela's *Aldr—* must be completed. A player must stand at the stela and channel 6 s (cutting the king's name) during phase 3 or the root cannot die (health floor 1%). Completing a king's name on the tithe-stone is the kill.
 
 #### After
 - **Death sequence:** The root releases him all at once. He falls forward off the throne — a small old man — and the crown stays where it was, hanging in the briar over an empty seat. The sap in the channels turns clear and drains. Behind the throne the wall has split: beyond it the root goes *down*, lit from below with a slow gold pulse like breathing. Crayle's voice from the gallery above: "He paid everything he had. You have just made it worth nothing." Crayle leaves with the Thornling Prince; pursuit is blocked by regrowth.
@@ -764,8 +764,8 @@ Extraction ledgers (items) · the drawers (environment) · Emeric's crisis dialo
 **Co-op notes:** Phase 2 activates two posts at a time with 3–4 players. Solo: posts activate every 35 s and **Captain Jessamy Roake** fights at the pens, breaking one ring per two activations.
 
 - **Tier II (Thorned):** Thorn Vigil knights from phase 1 return in phase 3 in pairs.
-- **Tier III (Rooted):** *Chain of Command* — *Commanded* and *Silenced* spread to players within 3 tiles of an afflicted player.
-- **Tier V (Unrooted) truth mechanic:** *Keep the Silence* — the fight is fought under the Third Clause: **no pings, no ability-name callouts in the UI, boss cast bar hidden**; and *The Order* in phase 3 targets whoever dealt the killing blow to the Rooted King in this party's history (tracked), or the Warden if present.
+- **Tier III (Overgrown):** *Chain of Command* — *Commanded* and *Silenced* spread to players within 3 tiles of an afflicted player.
+- **Tier V (Unrecorded) truth mechanic:** *Keep the Silence* — the fight is fought under the Third Clause: **no pings, no ability-name callouts in the UI, boss cast bar hidden**; and *The Order* in phase 3 targets whoever dealt the killing blow to the Rooted King in this party's history (tracked), or the Warden if present.
 
 #### After
 - **Death sequence:** He goes to one knee, then sits back on his heels, parade-neat even now, hands on his thighs. He speaks his death line. The briar sash flowers once, all at once, and sheds. *Silence* stays upright in the earth. Tobren, on the Stump, is still tethered to the root; the **decision** (below) is made here, in play, with the townsfolk watching.
@@ -792,11 +792,13 @@ Extraction ledgers (items) · the drawers (environment) · Emeric's crisis dialo
 #### Threads
 - **Quests:** `mq.a1.07` (*The Wake*). Consequences of `mq.a1.03`–`06` feed the fight: each chapter's optional "Emberwick defence" objective pre-breaks one post.
 - **Persistent consequences:** each post that pays removes its NPCs from the hub **permanently** (vendors are redundantly staffed so no function is ever lost; the *people* are). `flag.posts_saved` (0–9) is read by Ages II–V.
-- **The Tobren decision** (`flag.tobren_fate`), after the kill:
-  1. **Cut him free** — he lives, thorn-scarred, mute; goes to Iselde (Court-in-Exile gains a living heir; Marr gains a conduit). 
-  2. **Let the root keep him** — the Briar's advance on Emberwick halts for a year, as Crayle promised it would; the boy is *kept*. The Warden cannot choose this without a confirmation prompt that quotes her oath.
-  3. **Sever him** (hidden; requires `pq.necromancer.*` or Quietist knowledge found in the Unspoken Glade) — make the boy Unrooted. He will not die and will not be recorded. No one yet knows what that does to a child.
-  4. If `boss.thornling_prince` was fought and killed earlier (§6.4), this decision is replaced by what to do with the Circlet.
+- **The Tobren decision** (`flag.a1.tobren_fate`, values owned by `QUEST_ARCHITECTURE.md` `mq.a1.33`), after the kill:
+  1. **`freed`** — cut the graft. He lives, thorn-scarred and near-mute; he goes to Iselde (the Court-in-Exile gains a living heir; Marr gains a conduit). The root under Emberwick dies back.
+  2. **`rooted`** — let the root keep him, by his own choice. The Briar holds quiet around Emberwick, as Crayle promised it would; the boy is *kept*. The Warden cannot choose this without a confirmation prompt that quotes her oath.
+  3. **`given_to_wood`** — (requires a Kindred ally) the Kindreds take him east. The Wood wants him very much.
+  4. **`mercy`** — he asks, once, if it can stop. You make it stop.
+  5. If `boss.thornling_prince` was fought and killed earlier (§6.4), this decision is replaced by what to do with the Circlet and the flag is set to `mercy`.
+  - *Reserved, not in Age I:* severing a child from the Tree (making Tobren Unrooted) is a hook for later Ages only; Age I offers knowledge that it might be possible, never the option.
 - **Alternative outcome — Yield (`flag.crayle_yielded`):** if **all nine posts are saved** and the Warden is in the party *or* the party carries Maelis's split shield from the Under-Vault, at 5% he can be offered the shield. He takes it, reads the inside, and yields. He is not forgiven. He is taken by the Wakeful; in Age II he is a prisoner who can be questioned (the best living source on the Tithe's history) and whose trial is a faction questline. Killing him forfeits that source.
 - **Class interactions:** per Voice. *Warden*: this is "the boss whose death reveals something terrible about the player character" for her — the confirmation that she carried Tobren down. Her Oathbreak tree unlocks its capstone here regardless of outcome.
 
@@ -868,7 +870,7 @@ Extraction ledgers (items) · the drawers (environment) · Emeric's crisis dialo
 *The Privy Seal* (ring, unique) — *"He sealed the order for the Moot and the order for the orphans' grain on the same morning, with the same wax, and saw no contradiction; both were for Veldrenn."* · *Northern Contingencies* (lore ledger, G) · *The Quiet Hand's Gloves* (unique) — *"Ink never reached his fingers. He was particular about that."* · River-glass (G).
 
 #### Threads
-- **Quests:** `mq.a2.*`; `pq.ravager.*` (revenge finally correctly aimed — and unsatisfying); `fq.aldervane.*` (Iselde's reckoning; reads `flag.tobren_fate` and the Rooted King message flag).
+- **Quests:** `mq.a2.*`; `pq.ravager.*` (revenge finally correctly aimed — and unsatisfying); `fq.aldervane.*` (Iselde's reckoning; reads `flag.a1.tobren_fate` and the Rooted King message flag).
 - **Alternative outcome:** He cannot be saved in phase 3. But **arrest before the fight** is possible if the party brings Iselde the *Northern Contingencies* ledger and enough stood-down guards: he is tried instead; the Second Inscription never begins; the Ravager is denied his kill and chooses how to live with that.
 - **Class interactions:** *Ravager* — central. *Warden* — "You kept the Silence. He kept the books. Which of you knew more?" *Necromancer* — fellow rationalist; Marr attempts to hire him. *Druid* — he asks, sincerely, whether forests keep accounts.
 
@@ -1251,8 +1253,8 @@ Rules: phase gates are checked at the end of ACTIVE (a gate reached mid-attack d
 
 **Tier additions**
 - **Tier II (Thorned):** Open Graves last 20 s and *connect*: two adjacent graves merge into a trench.
-- **Tier III (Rooted):** *Proper Burial* — a downed player is dragged toward the nearest open plot by Pricklings (5 s); if interred, they cannot be revived for 15 s and a headboard appears with a tag.
-- **Tier V (Unrooted) truth mechanic:** *Paid For* — the four player graves pull: each player has a personal tether to their own plot that strengthens over time (slow toward it), and `thorn_rows` always includes the row containing the most player graves. Lore conceit turned on the party: the ground remembers where you are supposed to be.
+- **Tier III (Overgrown):** *Proper Burial* — a downed player is dragged toward the nearest open plot by Pricklings (5 s); if interred, they cannot be revived for 15 s and a headboard appears with a tag.
+- **Tier V (Unrecorded) truth mechanic:** *Paid For* — the four player graves pull: each player has a personal tether to their own plot that strengthens over time (slow toward it), and `thorn_rows` always includes the row containing the most player graves. Lore conceit turned on the party: the ground remembers where you are supposed to be.
 
 **Prototype acceptance criteria (Phase 1 exit):**
 1. Deterministic: with a fixed seed and scripted inputs the fight produces identical event logs on repeated runs (`combat-engine` test).
@@ -1752,8 +1754,8 @@ New proper nouns not present in `CANON_CORE.md`. All are **provisional** pending
 - "Fealty" · "Seven Mouths" · "Fair Weight" · "The Single Inscription" · "Second Supper" · "He Is Risen (He Is Not)" · "The Third Clause" · "Northern Contingencies" · "Unwept" · "The Ledger" · "Six Foot and a Tag" · "None In, None Out" · "Dusk Round".
 
 **Flags introduced** (to be registered in `QUEST_ARCHITECTURE.md`)
-- `flag.sexton_buried` · `flag.penn_relieved` · `flag.tarrow_apostate` · `flag.tobren_fate` · `flag.posts_saved` · `flag.crayle_yielded` · `flag.hart_spared` · `flag.maedra_alive` · `flag.host_fate` · `flag.brine_ally` · `flag.auditor_finding` · `flag.brimming_spared` · `flag.one_name_seated` · `flag.redmaw_clean` · `flag.harrow_fate` · `flag.linnet_fate` · `flag.soule_fate` · `flag.seraphine_fate`.
+- `flag.sexton_buried` · `flag.penn_relieved` · `flag.tarrow_apostate` · `flag.a1.tobren_fate` · `flag.posts_saved` · `flag.crayle_yielded` · `flag.hart_spared` · `flag.maedra_alive` · `flag.host_fate` · `flag.brine_ally` · `flag.auditor_finding` · `flag.brimming_spared` · `flag.one_name_seated` · `flag.redmaw_clean` · `flag.harrow_fate` · `flag.linnet_fate` · `flag.soule_fate` · `flag.seraphine_fate`.
 
 **Items for cross-document reconciliation**
-- This document assumes Aldric IV was crowned 1,155 YC and is 63; that Iselde was sent from the capital three days before the Thornwake; that Crayle delivered the four bodies to the Sexton; and that Orrin has been buying Thornwake memories from Port Vey ("E."). None contradicts CANON_CORE; all should be confirmed in `HISTORICAL_TIMELINE.md` / `CHARACTER_BIBLE.md`.
+- This document assumes Aldric IV was crowned 1,159 YC and is 63; that Iselde was sent from the capital three days before the Thornwake; that Crayle delivered the four bodies to the Sexton; and that Orrin has been buying Thornwake memories from Port Vey ("E."). None contradicts CANON_CORE; all should be confirmed in `HISTORICAL_TIMELINE.md` / `CHARACTER_BIBLE.md`.
 - `boss.crayle`, `boss.marr`, `boss.seraphine`, `boss.abbot_of_no_name`, `boss.remembered(.class)` and `boss.kernel` are ids coined here for the story antagonists, who had no ids in CANON_CORE §11.

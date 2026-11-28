@@ -168,7 +168,7 @@ Stat scaling per tier is deliberately modest and capped. Each tier adds a **rule
 
 | Tier (working name) | Fiction | Mechanical addition |
 |---|---|---|
-| **I — Wakeful** | The world as found | Baseline. |
+| **I — Wake** | The world as found | Baseline. |
 | **II — Thorned** | The Briar is thicker here | Elites gain a second affix; Briar growth hazards spread over time in long fights. |
 | **III — Overgrown** | The Tree is paying attention | Enemy families mix; rooms have objectives (protect, interrupt, burn the growth) that alter boss arenas. |
 | **IV — Quieted** | The Hush has touched this place | Silence zones suppress one ability slot while inside; enemies lose telegraph *sound* (visual telegraphs remain — fairness rule). |
